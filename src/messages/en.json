@@ -78,7 +78,7 @@
     "cookies": "Cookies",
     "contact": "Contact",
     "donation": "Support the project",
-    "status": "Phase 2: the tool catalogue, search and the first working tool are ready."
+    "status": "Phase 3: 22 local PDF, image and text tools are ready. No uploads."
   },
   "Common": {
     "seeAllFaq": "See all questions",
@@ -203,7 +203,7 @@
     "subtitle": "Everyday PDF, image and data jobs, done in your browser instead of someone else's server.",
     "primaryCta": "Browse the tools",
     "secondaryCta": "How it works",
-    "status": "Phase 2 is ready: the catalogue, search and a working word counter. Local tools run in your browser.",
+    "status": "Phase 3 is ready: 22 local PDF, image and text tools. Files stay in your browser.",
     "card": {
       "title": "This device is the whole pipeline",
       "subtitle": "There is no upload step to disable. It does not exist.",
@@ -513,7 +513,7 @@
     "buildTitle": "How it is being built",
     "buildBody": "In phases, with tests. PDF work uses pdf-lib and pdf.js; shaping uses HarfBuzz; OCR uses Tesseract. All are MIT or Apache-2.0 licensed. MuPDF is AGPL and is deliberately not used. Every phase ends with lint, type checks, unit tests and a production build.",
     "statusTitle": "Where it is now",
-    "statusBody": "Phase 2 is complete: the typed tool registry, catalogue, search and the first working tool (word count). Next come the PDF and image tools.",
+    "statusBody": "Phase 3 is complete: 22 local tools, including PDF merge, compression, protection, image resize and PDF text extraction. The file/data tools and the PDF editor arrive in Phase 4.",
     "cta": "Browse the tools"
   },
   "Contact": {
@@ -685,5 +685,424 @@
     "noteBody": "Donations never unlock features. Every tool stays available to everyone on the same terms.",
     "cta": "Support the project",
     "unavailable": "The support link is not ready yet. This page is optional; every tool will stay free."
+  },
+  "JobTool": {
+    "sourceTitle": "Selected files",
+    "addFiles": "Add files",
+    "replaceFile": "Choose another file",
+    "chooseFiles": "Choose files",
+    "dropActive": "Release to add these files",
+    "reading": "Reading on this device…",
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "dimensions": "{width} × {height} px",
+    "encrypted": "Password-protected",
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "removeFile": "Remove {name}",
+    "workingTitle": "Working on this device…",
+    "workingHint": "Everything stays on this device while the job runs.",
+    "cancel": "Cancel",
+    "errorTitle": "That did not work",
+    "retry": "Try again",
+    "doneTitle": "Your files are ready",
+    "sizeChange": "{before} → {after}",
+    "multipleHint": "Multiple files are ready. Download each one separately.",
+    "textPreview": "Text preview",
+    "download": "Download",
+    "downloadFile": "Download {name}",
+    "startOver": "Start over",
+    "errors": {
+      "wrongType": "That file type is not supported here.",
+      "tooLarge": "This file is too large for the browser to handle safely.",
+      "tooMany": "Too many files were selected for this tool.",
+      "empty": "Add a file to continue.",
+      "invalidPdf": "This file is not a readable PDF.",
+      "invalidImage": "This image could not be read. Try a JPG, PNG or WebP file.",
+      "encrypted": "This PDF is password-protected. Unlock it first.",
+      "wrongPassword": "That password did not open the PDF.",
+      "outOfMemory": "This job ran out of memory. Try fewer pages or a smaller file.",
+      "unsupported": "This document uses a feature this tool cannot change.",
+      "unsupportedText": "This text uses characters the built-in PDF fonts cannot draw yet.",
+      "invalidRange": "Enter page numbers that exist in this document.",
+      "invalidOrder": "Use each page number once, within the document.",
+      "noPages": "No pages would remain.",
+      "tooManyOutputs": "This would create too many files. Use fewer pages.",
+      "passwordRequired": "Enter a password first.",
+      "failed": "The job stopped unexpectedly. Try again."
+    }
+  },
+  "PdfTools": {
+    "summary": {
+      "files": "{count, plural, one {# file} other {# files}}",
+      "pages": "{count, plural, one {# page} other {# pages}}"
+    },
+    "validation": {
+      "tooManyOutputs": "This would create more than 100 files. Use fewer pages or wider ranges.",
+      "invalidRange": "Enter page numbers between 1 and {count}.",
+      "emptyOrder": "Keep at least one page in the order.",
+      "invalidOrder": "Use each page once, within this document.",
+      "invalidSettings": "Check the size and margin values."
+    },
+    "fields": {
+      "rangePlaceholder": "e.g. 1-3, 5, 8-10",
+      "pagesSelected": "{count, plural, one {# page selected} other {# pages selected}}",
+      "groupsSelected": "{count, plural, one {# output file} other {# output files}}",
+      "invalidRange": "Use page numbers from 1 to {count}, separated by commas."
+    },
+    "order": {
+      "label": "Page order",
+      "hint": "Use the arrows to reorder. Remove a page to leave it out of the new file.",
+      "reset": "Reset order",
+      "moveUp": "Move page {page} up",
+      "moveDown": "Move page {page} down",
+      "remove": "Remove page {page}",
+      "summary": "Keeping {kept}; removing {removed}.",
+      "invalid": "This page order is not valid."
+    },
+    "preview": {
+      "caption": "Placement preview, not the final page.",
+      "pagePreview": "First page preview",
+      "loading": "Loading preview…",
+      "unavailable": "Preview unavailable. The file can still be processed.",
+      "firstPage": "First page (preview)"
+    },
+    "merge": {
+      "dropTitle": "Drop PDFs to merge",
+      "dropHint": "Up to 20 PDFs, 100 MB each. They are joined in the order shown.",
+      "optionsTitle": "Merge order",
+      "orderHint": "Use the arrows beside each file to change its place in the final document.",
+      "run": "Merge PDFs"
+    },
+    "split": {
+      "dropTitle": "Drop a PDF to split",
+      "dropHint": "Choose page ranges or make one file for every page.",
+      "optionsTitle": "How to split",
+      "modeLabel": "Split method",
+      "mode": {
+        "ranges": "By page ranges",
+        "each": "One file per page"
+      },
+      "modeHint": {
+        "ranges": "Each comma-separated range becomes its own PDF.",
+        "each": "Every page becomes a separate PDF."
+      },
+      "rangesLabel": "Ranges for each output",
+      "rangesHint": "Separate output files with commas. Example: 1-3, 4-6, 7.",
+      "eachHint": "This will create {count} files, one for each page.",
+      "run": "Split PDF"
+    },
+    "removePages": {
+      "dropTitle": "Drop a PDF to remove pages",
+      "dropHint": "The original stays untouched; you download a new copy.",
+      "optionsTitle": "Pages to remove",
+      "pagesLabel": "Remove these pages",
+      "pagesHint": "Use commas for separate pages and hyphens for ranges.",
+      "preview": "Keeping {kept} pages; removing {removed}.",
+      "removeAllError": "Keep at least one page in the new PDF.",
+      "run": "Remove pages"
+    },
+    "extractPages": {
+      "dropTitle": "Drop a PDF to extract pages",
+      "dropHint": "Selected pages become one new PDF.",
+      "optionsTitle": "Pages to keep",
+      "pagesLabel": "Extract these pages",
+      "pagesHint": "Use commas for separate pages and hyphens for ranges.",
+      "preview": "The new PDF will contain {count} pages.",
+      "run": "Extract pages"
+    },
+    "organise": {
+      "dropTitle": "Drop a PDF to organise",
+      "dropHint": "Reorder or remove pages, then export a clean copy.",
+      "optionsTitle": "Page order",
+      "run": "Save new order"
+    },
+    "rotate": {
+      "dropTitle": "Drop a PDF to rotate",
+      "dropHint": "Rotate every page or only the ones you choose.",
+      "optionsTitle": "Rotation",
+      "angleLabel": "Turn pages",
+      "angles": {
+        "90": "90° right",
+        "180": "180°",
+        "270": "90° left"
+      },
+      "pagesLabel": "Pages to rotate",
+      "pagesHint": "Use commas for separate pages and hyphens for ranges.",
+      "hint": "Rotation is added on top of each page’s current direction.",
+      "run": "Rotate PDF"
+    },
+    "pageNumbers": {
+      "dropTitle": "Drop a PDF to add page numbers",
+      "dropHint": "Choose a position, format and starting number.",
+      "optionsTitle": "Number settings",
+      "positionLabel": "Position",
+      "positions": {
+        "bottom-left": "Bottom left",
+        "bottom-center": "Bottom centre",
+        "bottom-right": "Bottom right",
+        "top-left": "Top left",
+        "top-center": "Top centre",
+        "top-right": "Top right"
+      },
+      "formatLabel": "Format",
+      "formats": {
+        "number": "Number only",
+        "numberOfTotal": "Number of total"
+      },
+      "startLabel": "Start at",
+      "sizeLabel": "Font size (pt)",
+      "pagesLabel": "Pages to number",
+      "pagesHint": "Use commas for separate pages and hyphens for ranges.",
+      "previewLabel": "Page 1",
+      "run": "Add page numbers"
+    },
+    "watermark": {
+      "dropTitle": "Drop a PDF to watermark",
+      "dropHint": "Add diagonal or straight text with your chosen opacity.",
+      "optionsTitle": "Watermark",
+      "textLabel": "Watermark text",
+      "textHint": "Latin text is supported now. Bengali watermark fonts arrive in Phase 5.",
+      "textPlaceholder": "For example: Draft or your company name",
+      "textRequired": "Enter the watermark text.",
+      "textTooLong": "Keep the watermark under 120 characters.",
+      "sizeLabel": "Text size",
+      "angleLabel": "Angle",
+      "angleValue": "{angle}°",
+      "opacityLabel": "Opacity",
+      "colorLabel": "Colour",
+      "pagesLabel": "Pages to watermark",
+      "pagesHint": "Use commas for separate pages and hyphens for ranges.",
+      "previewLabel": "Watermark",
+      "run": "Add watermark"
+    },
+    "protect": {
+      "dropTitle": "Drop a PDF to protect",
+      "dropHint": "Add a password before sharing. The password is never sent anywhere.",
+      "optionsTitle": "Password and permissions",
+      "passwordLabel": "Open password",
+      "passwordHint": "At least 4 characters. You will need it to open the file.",
+      "confirmLabel": "Confirm password",
+      "passwordTooShort": "Use at least 4 characters.",
+      "passwordMismatch": "The two passwords do not match.",
+      "ownerLabel": "Owner password (optional)",
+      "ownerHint": "Leave blank to use the same password for full access.",
+      "permissionsLabel": "Allow in readers that respect permissions",
+      "allowPrinting": "Printing",
+      "allowCopying": "Copying text and images",
+      "allowModifying": "Editing and annotation",
+      "permissionsHint": "Permissions are advisory: some PDF readers may ignore them. The open password is always required.",
+      "recoveryWarning": "There is no password recovery. Keep a copy of the original and store the password safely.",
+      "doneNote": "The PDF is encrypted with AES-256 on this device.",
+      "run": "Protect PDF"
+    },
+    "unlock": {
+      "dropTitle": "Drop a protected PDF",
+      "dropHint": "Use a PDF you own and know the password for.",
+      "optionsTitle": "Open password",
+      "passwordLabel": "Current password",
+      "passwordHint": "The password that opens the document. It is used only for this job.",
+      "note": "This removes the open password by decrypting a local copy. Some documents cannot be decrypted without the owner password.",
+      "doneNote": "The unlocked copy is not encrypted. Store it only where that is appropriate.",
+      "run": "Remove password"
+    },
+    "metadata": {
+      "dropTitle": "Drop a PDF to edit metadata",
+      "dropHint": "Read the current fields, then save a copy with your changes.",
+      "optionsTitle": "Document details",
+      "titleLabel": "Title",
+      "titleHint": "Shown in readers and search results.",
+      "authorLabel": "Author",
+      "subjectLabel": "Subject",
+      "keywordsLabel": "Keywords",
+      "keywordsHint": "Separate keywords with commas.",
+      "creatorLabel": "Creator",
+      "producerLabel": "Producer",
+      "clearHint": "Clear a field to remove that value from the new copy.",
+      "run": "Save metadata"
+    },
+    "compress": {
+      "dropTitle": "Drop a PDF to compress",
+      "dropHint": "Choose safe clean-up or stronger image compression.",
+      "optionsTitle": "Compression",
+      "modeLabel": "Compression method",
+      "mode": {
+        "safe": "Safe clean-up",
+        "strong": "Strong (images)"
+      },
+      "modeHint": {
+        "safe": "Rewrites the PDF structure and keeps text selectable. Savings vary by file.",
+        "strong": "Renders each page as a JPEG. Much smaller, but text is no longer selectable."
+      },
+      "qualityLabel": "Image quality",
+      "dpiLabel": "Resolution",
+      "pagesLabel": "Pages to compress",
+      "pagesHint": "Strong mode is limited to 100 pages at a time.",
+      "doneNoteSafe": "Safe mode keeps text selectable. Some PDFs are already optimised and will not shrink much.",
+      "doneNoteStrong": "Strong mode keeps the page layout but replaces text and vectors with images. Check the result before sharing.",
+      "run": "Compress PDF"
+    },
+    "jpgToPdf": {
+      "dropTitle": "Drop JPG or PNG images",
+      "dropHint": "Up to 30 images, 50 MB each. Use the arrows to set the page order.",
+      "optionsTitle": "Page layout",
+      "pageSizeLabel": "Page size",
+      "pageSizes": {
+        "fit": "Fit each image",
+        "a4": "A4 page"
+      },
+      "pageSizeHints": {
+        "fit": "The PDF page matches the image size plus margins.",
+        "a4": "Images are centred on A4 pages with white space around them."
+      },
+      "marginLabel": "Margin (points)",
+      "marginHint": "0–120 points. A point is 1/72 inch.",
+      "invalidMargin": "Keep the margin between 0 and 120 points.",
+      "previewLabel": "Image order",
+      "previewHint": "Images become pages in this order. Check photo orientation before exporting.",
+      "moreImages": "{count} more images",
+      "doneNote": "The PDF is assembled on this device. Photos with EXIF rotation may keep their original orientation.",
+      "run": "Make PDF"
+    },
+    "toImages": {
+      "dropTitle": "Drop a PDF to make {format} images",
+      "dropHint": "Every selected page becomes a separate image, up to 100 pages.",
+      "optionsTitle": "Image settings",
+      "dpiLabel": "Resolution",
+      "dpiHint": "Higher DPI gives sharper images and larger files.",
+      "qualityLabel": "JPG quality",
+      "pngHint": "PNG is lossless, so there is no quality slider.",
+      "pagesLabel": "Pages to export",
+      "pagesHint": "Each page becomes one image.",
+      "format": {
+        "jpeg": "JPG",
+        "png": "PNG"
+      },
+      "run": {
+        "jpeg": "Make JPG images",
+        "png": "Make PNG images"
+      }
+    },
+    "toText": {
+      "dropTitle": "Drop a PDF to extract text",
+      "dropHint": "Selectable text is copied on this device. Scanned pages need OCR.",
+      "optionsTitle": "Text to extract",
+      "pagesLabel": "Pages to read",
+      "pagesHint": "Text is joined in page order, with a blank line between pages.",
+      "doneNote": "Scanned or image-only pages may be empty. OCR is not part of this tool.",
+      "run": "Extract text"
+    }
+  },
+  "ImageTools": {
+    "errors": {
+      "invalidImage": "This image could not be read. Try a JPG, PNG or WebP file.",
+      "tooLarge": "That output would be too large for this browser. Choose smaller dimensions.",
+      "invalidSize": "Enter valid pixel dimensions.",
+      "invalidSettings": "Check the size and quality values.",
+      "invalidCrop": "The crop must stay inside the image."
+    },
+    "resize": {
+      "dropTitle": "Drop an image to resize",
+      "dropHint": "JPG, PNG or WebP, up to 50 MB. The original stays untouched.",
+      "optionsTitle": "New size",
+      "modeLabel": "Size by",
+      "modes": {
+        "pixels": "Pixels",
+        "percent": "Percentage"
+      },
+      "percentLabel": "Scale",
+      "widthLabel": "Width (px)",
+      "heightLabel": "Height (px)",
+      "lockLabel": "Keep aspect ratio",
+      "lockHint": "When you change one side, the other follows.",
+      "sourceSize": "From {dimensions}",
+      "targetSize": "to {dimensions}",
+      "invalidSize": "Enter a width and height that fit the browser limits.",
+      "previewTitle": "Output size",
+      "previewAlt": "Selected image preview",
+      "run": "Resize image"
+    },
+    "compress": {
+      "dropTitle": "Drop an image to compress",
+      "dropHint": "JPG, PNG or WebP, up to 50 MB. JPG output is usually the smallest.",
+      "optionsTitle": "Compression",
+      "formatLabel": "Output format",
+      "formatHint": "JPG is widely accepted; WebP is often smaller.",
+      "formats": {
+        "jpeg": "JPG (widest support)",
+        "webp": "WebP (smaller)"
+      },
+      "maxWidthLabel": "Maximum width (px)",
+      "maxWidthHint": "Leave blank to keep the original width.",
+      "originalWidth": "Original width",
+      "qualityLabel": "Image quality",
+      "qualityHint": "Lower quality means a smaller file. Check faces and text before sharing.",
+      "previewTitle": "Before you compress",
+      "note": "Compression re-encodes the image. JPG flattens transparency to white. If the new file is larger, keep the original.",
+      "doneNote": "Compression happens on this device. If the new file is larger, keep the original.",
+      "previewAlt": "Selected image preview",
+      "run": "Compress image"
+    },
+    "crop": {
+      "dropTitle": "Drop an image to crop",
+      "dropHint": "Click a ratio or type exact crop values, then check the preview.",
+      "optionsTitle": "Crop area",
+      "aspectLabel": "Aspect ratio",
+      "aspects": {
+        "free": "Free",
+        "1:1": "Square",
+        "4:3": "4:3",
+        "16:9": "16:9"
+      },
+      "xLabel": "X (px)",
+      "yLabel": "Y (px)",
+      "widthLabel": "Width (px)",
+      "heightLabel": "Height (px)",
+      "cropHint": "The highlighted rectangle becomes the new image.",
+      "previewAlt": "Crop preview",
+      "previewCaption": "Crop: {dimensions}",
+      "run": "Crop image"
+    },
+    "convert": {
+      "dropTitle": "Drop an image to convert",
+      "dropHint": "Convert JPG, PNG and WebP locally, up to 50 MB.",
+      "optionsTitle": "Output format",
+      "formatLabel": "Convert to",
+      "formatHint": "Choose the format the next app expects.",
+      "qualityLabel": "Quality",
+      "pngHint": "PNG is lossless. Larger files, but no quality loss and transparency is kept.",
+      "jpegTransparency": "JPG does not support transparency. Transparent areas become white.",
+      "formats": {
+        "jpeg": "JPG",
+        "png": "PNG",
+        "webp": "WebP"
+      },
+      "previewTitle": "Output",
+      "outputHint": "The result will be a {format} file.",
+      "previewAlt": "Selected image preview",
+      "doneNote": "Conversion happens on this device. JPG flattens transparency to white.",
+      "run": "Convert image"
+    },
+    "rotate": {
+      "dropTitle": "Drop an image to rotate or flip",
+      "dropHint": "Rotate by 90° steps, flip, and choose an output format.",
+      "optionsTitle": "Rotation and flip",
+      "angleLabel": "Rotation",
+      "angles": {
+        "0": "No rotation",
+        "90": "90° right",
+        "180": "180°",
+        "270": "90° left"
+      },
+      "formatLabel": "Output format",
+      "flipHorizontal": "Flip horizontally",
+      "flipVertical": "Flip vertically",
+      "targetSize": "Output: {dimensions}",
+      "previewTitle": "Live preview",
+      "previewHint": "The preview shows the rotation and flips; the export uses your chosen format.",
+      "qualityLabel": "Quality",
+      "qualityHint": "{quality}% quality for this lossy format",
+      "previewAlt": "Rotation preview",
+      "run": "Rotate image"
+    }
   }
 }

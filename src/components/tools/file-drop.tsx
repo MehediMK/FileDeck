@@ -5,7 +5,9 @@ import { buttonClass } from '@/components/button-link';
 
 type FileDropProps = {
   accept: string;
-  onFile: (file: File) => void;
+  onFile?: (file: File) => void;
+  onFiles?: (files: File[]) => void;
+  multiple?: boolean;
   title: string;
   hint: string;
   buttonLabel: string;
@@ -16,6 +18,8 @@ type FileDropProps = {
 export function FileDrop({
   accept,
   onFile,
+  onFiles,
+  multiple = false,
   title,
   hint,
   buttonLabel,
@@ -40,8 +44,12 @@ export function FileDrop({
         event.preventDefault();
         setActive(false);
         if (disabled) return;
-        const file = event.dataTransfer.files.item(0);
-        if (file) onFile(file);
+        const picked = Array.from(event.dataTransfer.files);
+        if (onFiles) onFiles(picked);
+        else {
+          const file = picked[0];
+          if (file && onFile) onFile(file);
+        }
       }}
       className={`rounded-card border-2 border-dashed p-6 text-center transition-colors sm:p-10 ${
         active ? 'border-primary bg-sea-100/60 dark:bg-sea-950/60' : 'border-border bg-surface'
@@ -51,12 +59,17 @@ export function FileDrop({
         ref={inputRef}
         type="file"
         accept={accept}
+        multiple={multiple}
         aria-label={buttonLabel}
         className="sr-only"
         disabled={disabled}
         onChange={(event) => {
-          const file = event.target.files?.item(0);
-          if (file) onFile(file);
+          const picked = Array.from(event.target.files ?? []);
+          if (onFiles) onFiles(picked);
+          else {
+            const file = picked[0];
+            if (file && onFile) onFile(file);
+          }
           event.target.value = '';
         }}
       />

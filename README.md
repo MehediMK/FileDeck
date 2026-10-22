@@ -3,11 +3,12 @@
 Private, in-browser file tools with an English and Bengali interface. Files are processed
 on the user's device; there is no account, upload step or watermark.
 
-> Status: **Phase 2 (tool framework)** complete. The typed registry, catalogue, header
-> search, lazy tool pages, file drop, worker harness and download helper are in place.
-> **Word count** is the first real tool, running locally in a Web Worker. PDF and image
-> tools follow in Phase 3, the remaining data tools and PDF editor in Phase 4, and AI
-> tools in Phase 6.
+> Status: **Phase 3 (PDF and image tools)** complete. Twenty-two local tools are ready:
+> Word count plus PDF merge, split, compress, rotate, page removal/extraction, organising,
+> numbering, watermarking, protection, unlocking, metadata, image/PDF conversions and text
+> extraction, plus image resize, compress, crop, convert and rotate. Everything runs on the
+> device; only the Phase 6 AI tools will send text, with an explicit warning. The remaining
+> data tools and the PDF editor arrive in Phase 4.
 
 ## Requirements
 
@@ -48,7 +49,8 @@ The first Playwright run needs browsers: `npx playwright install chromium webkit
 | `/features` `/faq` `/security` `/about` `/contact` | content pages            |
 | `/privacy` `/terms` `/cookies` `/donation`         | legal drafts / support   |
 | `/tools`                                           | catalogue + search       |
-| `/tools/word-count`                                | first working local tool |
+| `/tools/word-count`                                | working local tool       |
+| `/tools/*`                                         | 21 ready PDF/image tools |
 | `/api/health`                                      | health probe             |
 | `/api/ai`                                          | Phase 6                  |
 
@@ -59,6 +61,9 @@ The first Playwright run needs browsers: `npx playwright install chromium webkit
 - Every text/background pair must pass WCAG AA; enforced by a token-parsing test.
 - Tool logic is pure and testable outside the browser; heavy work runs in Web Workers.
 - No third-party runtime origins. CSP is `default-src 'self'`.
+- PDF.js cmaps, standard fonts, ICC profiles and WebAssembly decoders are vendored under
+  `public/pdfjs/`; they are excluded from formatting/linting and updated only with the
+  pinned `pdfjs-dist` package.
 - Never invent package APIs; check the installed types before use.
 
 See `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/ADDING_A_TOOL.md`,

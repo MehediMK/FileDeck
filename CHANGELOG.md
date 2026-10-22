@@ -2,6 +2,36 @@
 
 All notable changes are recorded here. One line per phase or tool.
 
+## [0.4.0] — Phase 3: PDF and image tools
+
+- Add **21 local tools**: merge, split, compress, rotate, remove pages, extract pages,
+  organise, page numbers, watermark, protect, unlock, metadata, JPG→PDF, PDF→JPG, PDF→PNG
+  and PDF→TXT, plus image resize, compress, crop, convert and rotate.
+- Add a shared `JobTool` shell for every file job: inspection, source ordering, typed
+  options, live previews, worker progress, cancellation, results, downloads and retryable
+  plain-language errors.
+- Run pdf-lib structure changes in a dedicated `pdf.worker.ts` worker. Protect and unlock
+  use the maintained `@cantoo/pdf-lib` fork for AES-256 encryption; stock `pdf-lib` cannot
+  read or write encrypted PDFs.
+- Render, rasterize and extract text with the self-hosted `pdfjs-dist` worker, cmaps,
+  standard fonts, ICC profiles and WebAssembly decoders. No PDF.js asset is fetched from a
+  CDN.
+- Move image transforms to an `OffscreenCanvas` worker. Resize and crop keep the source
+  format; rotation and conversion let the user choose one. JPEG output flattens
+  transparency to white.
+- Add safe PDF compression (object-stream rewrite) and strong compression (rasterized
+  pages), with the text-trade-off explained before the run.
+- Add page range parsing, page ordering, watermark/page-number placement, PDF metadata
+  editing and deterministic output names with Bengali-safe fallbacks.
+- Expand the suite to **101 unit tests** covering page ranges, every PDF operation, image
+  geometry, text collection, render sizing, search, registry invariants and i18n parity.
+- Add **51 Playwright cases** for the new tools across Chromium and the Pixel 7 profile:
+  one happy path and at least one error path per tool, plus Bengali UI, cancellation,
+  strong compression, PDF.js rendering/text output, 360px layouts and a no-network-upload
+  audit.
+- Document the Phase 3 limits: rasterized text, standard-font-only watermark and page
+  numbers, EXIF handling, memory ceilings and the legal-review drafts.
+
 ## [0.3.0] — Phase 2: tool framework and word count
 
 - Add a typed registry with 57 bilingual entries (19 PDF, 5 image, 21 writing, 12

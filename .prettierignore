@@ -1,2 +1,5 @@
 # The provided product brief is an input document, not project source.
 filedeck-style-build-prompt.md
+
+# Vendored PDF.js runtime assets (Apache-2.0), copied verbatim.
+public/pdfjs/**

@@ -62,6 +62,13 @@ Tool structure, enforced from Phase 2:
 - Components are referenced from the registry by a serializable `componentKey`, not by an
   import. `tool-loader.tsx` maps keys to `next/dynamic` imports, keeping the registry usable
   on the server and in client search data.
+- `JobTool` in `src/components/tools/job-tool.tsx` owns the six-state file-job lifecycle.
+  Tool wrappers provide inspection, option rendering, validation, a worker-backed
+  `execute` function and copy. This keeps progress, cancellation, downloads, object-URL
+  cleanup and error translation consistent across PDF and image tools.
+- PDF structure operations and image transforms are pure-ish worker entry points. The
+  operation modules receive byte arrays and options, never `File` objects, so they are
+  testable in Node.
 
 ### Tool page states
 
@@ -85,12 +92,19 @@ phase badge. This keeps the catalogue honest without dead links.
 1. The user picks or drops files. Nothing is uploaded.
 2. File API reads happen on the main thread; heavy analysis runs in a Web Worker created
    from a bundled URL (`new Worker(new URL('...', import.meta.url), { type: 'module' })`).
-3. The UI receives typed progress messages, enforces a short minimum visible working state
+   pdf-lib operations run in `src/workers/pdf.worker.ts`; image transforms run in
+   `src/workers/image.worker.ts` on an `OffscreenCanvas`.
+3. PDF.js has its own worker for parsing, page rendering and text extraction. Its worker,
+   cmaps, standard fonts, ICC profiles and WebAssembly decoders are self-hosted under
+   `public/pdfjs/`, so PDF compatibility does not depend on a CDN. The small amount of
+   canvas orchestration stays on the main thread.
+4. The UI receives typed progress messages, enforces a short minimum visible working state
    to avoid flicker, and can terminate the worker on cancel.
-4. The worker returns plain data. The UI builds a `Blob`, downloads it with an object URL
-   that is revoked shortly afterwards, and derives a safe output name from the input.
-5. The original file is never mutated. Word count, for example, exports
-   `notes-word-count.txt` without touching `notes.txt`.
+5. Workers return transferable byte buffers. The UI builds `Blob`s, downloads them with
+   object URLs that are revoked on reset or unmount, and derives safe output names from the
+   input.
+6. The original file is never mutated. Merge, for example, exports `notes-merged.pdf`
+   without touching `notes.pdf`.
 
 Server code is limited to `/api/ai`, which enforces acknowledgement, input length, rate
 limits, a timeout and streaming, and never logs prompt bodies.
@@ -103,8 +117,9 @@ limits, a timeout and streaming, and never logs prompt bodies.
   in production.
 - Fonts, PDF cmaps and standard fonts are self-hosted in later phases, so rendering does
   not touch a CDN.
-- The Phase 8 Playwright privacy test will record every request during a tool run and fail
-  on any cross-origin request or any request carrying file bytes.
+- The Phase 3 Playwright suite already records every request during a PDF merge and a PDF
+  text extraction. It fails on cross-origin requests or any request carrying a body. Phase 8
+  keeps this as a release gate while adding the remaining tools.
 
 ## Accessibility and theming
 
@@ -117,19 +132,29 @@ limits, a timeout and streaming, and never logs prompt bodies.
 - Bengali headings get a taller line box than Tailwind's display defaults; the rule lives
   outside `@layer base` so it wins over `text-*` utilities.
 
-## Known Phase 2 limits
+## Known Phase 3 limits
 
-- Only **Word count** is ready. The other 56 registry entries are explicitly marked
-  planned, with the phase in which they arrive. PDF and image tools are Phase 3.
-- Word count accepts text files up to 5 MB and pasted text. The live preview is skipped
-  above 200,000 characters; the worker still counts the full input. Characters are counted
-  as code points, not grapheme clusters. Paragraphs are separated by line breaks.
+- **22 tools are ready** (Word count plus the 21 Phase 3 PDF/image tools). The other 35
+  registry entries remain planned and show their phase instead of a dead link.
+- PDF structural operations are capped at 20 files, 100 MB per file and 100 outputs. Strong
+  compression and PDF-to-image rendering are capped at 100 selected pages.
+- Strong compression rasterizes pages, so selectable text, links and annotations are lost;
+  safe compression only rewrites object streams. Neither is OCR.
+- Page numbers and watermarks use Helvetica and reject non-WinAnsi text, including Bengali.
+  Shaping is a Phase 5 task.
+- Image export uses Canvas and therefore does not preserve colour profiles or EXIF
+  metadata. JPEG output flattens transparency to white.
+- A worker can be terminated while running; the in-flight operation rejects with an abort
+  error and the tool returns to its options state.
 - The worker is bundled by Turbopack. `worker-src 'self' blob:` is in the CSP for this and
   future worker previews.
 - The CSP allows `'unsafe-inline'` for scripts/styles until a nonce pipeline is added in
-  the Phase 8 security pass. This is tracked, not forgotten.
+  the Phase 8 security pass, and `wasm-unsafe-eval` for PDF.js WebAssembly. This is tracked,
+  not forgotten.
 - Fonts currently use a system stack. Noto Sans Bengali will be self-hosted in Phase 5.
 - The contact form needs `NEXT_PUBLIC_CONTACT_EMAIL`; without it the page explains that
   the address is being finalised. The donation card is hidden until
   `NEXT_PUBLIC_DONATION_URL` is set.
 - Privacy, terms and cookies are drafts and say so on the page. They need legal review.
+- WebKit passes in CI with `--with-deps`; the local host is missing the required GStreamer
+  and AVIF libraries, so local browser checks use Chromium and the Pixel 7 profile.

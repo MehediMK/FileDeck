@@ -14,7 +14,29 @@ export type Localized = Record<Locale, string>;
 export type ToolGroup = 'pdf' | 'image' | 'write' | 'file';
 export type ToolStatus = 'ready' | 'planned';
 export type ToolRunsOn = 'browser' | 'ai-server';
-export type ToolComponentKey = 'word-count';
+export type ToolComponentKey =
+  | 'word-count'
+  | 'merge'
+  | 'split'
+  | 'remove-pages'
+  | 'extract-pages'
+  | 'organise'
+  | 'compress'
+  | 'rotate'
+  | 'page-numbers'
+  | 'watermark'
+  | 'protect'
+  | 'unlock'
+  | 'jpg-to-pdf'
+  | 'pdf-to-jpg'
+  | 'pdf-to-png'
+  | 'pdf-to-text'
+  | 'metadata'
+  | 'resize-image'
+  | 'compress-image'
+  | 'crop-image'
+  | 'convert-image'
+  | 'rotate-image';
 export type ToolSection =
   | 'organise'
   | 'optimise'
@@ -92,8 +114,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: PDF,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'merge',
     popular: true,
   }),
   defineTool({
@@ -107,8 +130,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: PDF,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'split',
   }),
   defineTool({
     slug: 'remove-pages',
@@ -121,8 +145,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: PDF,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'remove-pages',
   }),
   defineTool({
     slug: 'extract-pages',
@@ -135,8 +160,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: PDF,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'extract-pages',
   }),
   defineTool({
     slug: 'organise',
@@ -144,13 +170,14 @@ export const tools: readonly ToolMeta[] = [
     section: 'organise',
     name: { en: 'Organise pages', bn: 'পেজ সাজান' },
     blurb: {
-      en: 'Reorder, rotate and delete pages in a visual page grid.',
-      bn: 'ভিজ্যুয়াল পেজ গ্রিডে পেজ সাজান, ঘোরান ও মুছুন।',
+      en: 'Reorder or delete pages and keep the rest in the order you want.',
+      bn: 'পেজের ক্রম বদলান বা বাদ দিন, বাকিগুলো পছন্দের ক্রমে রাখুন।',
     },
     accepts: PDF,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'organise',
   }),
 
   // PDF — optimise and transform
@@ -160,13 +187,14 @@ export const tools: readonly ToolMeta[] = [
     section: 'optimise',
     name: { en: 'Compress PDF', bn: 'পিডিএফ কমপ্রেস' },
     blurb: {
-      en: 'Shrink a PDF by optimising images and removing unused data.',
-      bn: 'ছবি অপ্টিমাইজ করে ও অপ্রয়োজনীয় ডেটা সরিয়ে পিডিএফের আকার কমান।',
+      en: 'Shrink a PDF with safe clean-up, or stronger image recompression.',
+      bn: 'নিরাপদ ক্লিন-আপ বা আরও জোরালো ইমেজ রিকমপ্রেশনে পিডিএফের আকার কমান।',
     },
     accepts: PDF,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'compress',
   }),
   defineTool({
     slug: 'rotate',
@@ -179,8 +207,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: PDF,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'rotate',
   }),
 
   // PDF — edit
@@ -195,8 +224,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: PDF,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'page-numbers',
   }),
   defineTool({
     slug: 'watermark',
@@ -204,13 +234,14 @@ export const tools: readonly ToolMeta[] = [
     section: 'edit',
     name: { en: 'Watermark PDF', bn: 'ওয়াটারমার্ক' },
     blurb: {
-      en: 'Stamp text or an image across pages with adjustable opacity.',
-      bn: 'নিয়ন্ত্রণযোগ্য অস্বচ্ছতায় পেজজুড়ে লেখা বা ছবির ছাপ দিন।',
+      en: 'Stamp text across pages with adjustable opacity, size and angle.',
+      bn: 'নিয়ন্ত্রণযোগ্য অস্বচ্ছতা, আকার ও কোণে পেজজুড়ে লেখার ছাপ দিন।',
     },
     accepts: PDF,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'watermark',
   }),
   defineTool({
     slug: 'edit-pdf',
@@ -268,8 +299,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: PDF,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'protect',
   }),
   defineTool({
     slug: 'unlock',
@@ -282,8 +314,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: PDF,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'unlock',
   }),
 
   // PDF — convert
@@ -298,8 +331,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: IMAGE,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'jpg-to-pdf',
   }),
   defineTool({
     slug: 'pdf-to-jpg',
@@ -312,8 +346,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: PDF,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'pdf-to-jpg',
   }),
   defineTool({
     slug: 'pdf-to-png',
@@ -326,8 +361,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: PDF,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'pdf-to-png',
   }),
   defineTool({
     slug: 'pdf-to-text',
@@ -340,8 +376,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: PDF,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'pdf-to-text',
   }),
 
   // PDF — utilities
@@ -356,8 +393,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: PDF,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'metadata',
   }),
 
   // Image
@@ -372,8 +410,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: IMAGE,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'resize-image',
   }),
   defineTool({
     slug: 'compress-image',
@@ -386,8 +425,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: IMAGE,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'compress-image',
     popular: true,
   }),
   defineTool({
@@ -401,8 +441,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: IMAGE,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'crop-image',
   }),
   defineTool({
     slug: 'convert-image',
@@ -415,8 +456,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: IMAGE,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'convert-image',
   }),
   defineTool({
     slug: 'rotate-image',
@@ -424,13 +466,14 @@ export const tools: readonly ToolMeta[] = [
     section: 'transform',
     name: { en: 'Rotate image', bn: 'ছবি ঘোরানো' },
     blurb: {
-      en: 'Rotate or flip an image without losing quality.',
-      bn: 'মান না হারিয়ে ছবি ঘোরান বা উল্টে দিন।',
+      en: 'Rotate or flip an image in your browser and choose the output format.',
+      bn: 'ব্রাউজারেই ছবি ঘোরান বা উল্টে দিন, আউটপুট ফরম্যাট বেছে নিন।',
     },
     accepts: IMAGE,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 3,
+    componentKey: 'rotate-image',
   }),
 
   // File and data — analysis

@@ -50,12 +50,28 @@ export function filterTools(
     .filter((tool) => group === 'all' || tool.group === group)
     .filter((tool) => {
       if (!needle) return true;
-      return [tool.name, tool.blurb, tool.slug, tool.section].some((value) =>
+      return [tool.name, tool.blurb, tool.slug, tool.section, tool.runsOn].some((value) =>
         value.toLowerCase().includes(needle),
       );
     })
     .sort((a, b) => {
+      const score = searchScore(b, needle) - searchScore(a, needle);
+      if (score !== 0) return score;
       if (a.status !== b.status) return a.status === 'ready' ? -1 : 1;
       return a.name.localeCompare(b.name);
     });
+}
+
+function searchScore(tool: SearchableTool, needle: string): number {
+  if (!needle) return 0;
+  const name = tool.name.toLowerCase();
+  const slug = tool.slug.toLowerCase();
+  if (name === needle || slug === needle) return 100;
+  if (name.startsWith(needle)) return 80;
+  if (name.includes(needle)) return 60;
+  if (slug.includes(needle)) return 50;
+  if (tool.section.toLowerCase().includes(needle)) return 30;
+  if (tool.blurb.toLowerCase().includes(needle)) return 20;
+  if (tool.runsOn.toLowerCase().includes(needle)) return 10;
+  return 0;
 }

@@ -21,12 +21,36 @@ the phase that first uses them, at a version pinned at that time. No AGPL code i
 | @playwright/test            | 1.64.1  | Apache-2.0 | End-to-end tests                  |
 | @types/node, @types/react*  | pinned  | MIT        | Type definitions                  |
 
+## Installed in Phase 3
+
+| Package         | Version | Licence    | Purpose                                            |
+| --------------- | ------- | ---------- | -------------------------------------------------- |
+| @cantoo/pdf-lib | 2.11.1  | MIT        | PDF create/modify/encrypt/decrypt                  |
+| pdfjs-dist      | 6.4.299 | Apache-2.0 | PDF parse, render, thumbnails, text, rasterisation |
+
+`@cantoo/pdf-lib` is a maintained fork of `pdf-lib`. The stock package cannot read or
+write encrypted PDFs, so protect and unlock need the fork. The API is otherwise compatible.
+`pdfjs-dist` pulls `@napi-rs/canvas` as an optional Node dependency; it is not used by the
+browser bundle.
+
+PDF.js runtime assets are copied verbatim from `pdfjs-dist` into `public/pdfjs/`:
+
+| Folder            | Size | Purpose                                    |
+| ----------------- | ---- | ------------------------------------------ |
+| `cmaps/`          | 1.7M | CJK character maps for PDFs that need them |
+| `standard_fonts/` | 820K | Fallback for the PDF standard 14 fonts     |
+| `wasm/`           | 1.6M | JBIG2, OpenJPEG and other image decoders   |
+| `iccs/`           | 24K  | Colour profile compatibility               |
+| `LICENSE`         | —    | Apache-2.0 notice for the copied assets    |
+
+They are served from the site origin under `NEXT_PUBLIC_BASE_PATH` (empty at the site root).
+No PDF.js request goes to a CDN. `public/pdfjs/**` is excluded from Prettier and ESLint
+because it is vendored, unmodified upstream code.
+
 ## Planned — client-side tools
 
 | Package         | Planned version | Licence    | Phase | Purpose                                 |
 | --------------- | --------------- | ---------- | ----- | --------------------------------------- |
-| pdf-lib         | 1.17.1          | MIT        | 3     | Create/modify PDFs                      |
-| pdfjs-dist      | 6.4.299         | Apache-2.0 | 3     | Render pages, extract text              |
 | fflate          | 0.8.3           | MIT        | 4     | ZIP create/extract, compression streams |
 | qrcode          | 1.5.4           | MIT        | 4     | QR generation                           |
 | tesseract.js    | 7.0.0           | Apache-2.0 | 5     | English/Bengali OCR (lazy)              |

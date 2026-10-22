@@ -74,7 +74,12 @@ codes rather than user-facing English strings; the UI owns translation.
 ## 4. Use the shared frame
 
 `ToolLayout` renders the breadcrumb, group/ready badges, privacy line and related tools.
-Inside it, implement all six states:
+For a file job, use `JobTool` from `src/components/tools/job-tool.tsx`; it owns the six
+states, inspection, source ordering, progress, cancellation, object URLs and downloads.
+Provide `inspect`, `execute`, `validate`, `renderOptions` and the translated labels. A
+simple text transform can still implement its own states, as Word count does.
+
+The six states, whether provided by `JobTool` or by hand:
 
 | State   | Requirement                                         |
 | ------- | --------------------------------------------------- |
@@ -101,8 +106,9 @@ updating state.
 - Registry: the entry has both locales, a valid phase, and a component key only when ready.
 - Playwright: catalogue card, one happy path, cancel/working where meaningful, one error
   path, 360 px overflow and the Bengali page.
-- Confirm no request carries file content. The Phase 8 privacy test will make this a hard
-  gate for every tool.
+- Confirm no request carries file content. The Phase 3 suite already audits PDF merge and
+  text extraction; extend it when a tool adds a new request type. Phase 8 keeps it as a
+  release gate for every tool.
 
 ## 6. Docs and changelog
 

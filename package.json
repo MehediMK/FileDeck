@@ -1,6 +1,6 @@
 {
   "name": "filedeck",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "Private, in-browser file toolkit with English and Bengali UI.",
@@ -17,8 +17,10 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@cantoo/pdf-lib": "^2.11.1",
     "next": "16.4.2",
     "next-intl": "4.14.9",
+    "pdfjs-dist": "^6.4.299",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

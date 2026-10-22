@@ -7,7 +7,7 @@ next **continue**.
 Source of truth for scope: `filedeck-style-build-prompt.md`. This file tracks progress and
 the concrete exit criteria for each phase.
 
-Last updated: Phase 2 complete (October 2026).
+Last updated: Phase 3 complete (October 2026).
 
 ## Status at a glance
 
@@ -16,8 +16,8 @@ Last updated: Phase 2 complete (October 2026).
 | 0     | Setup: framework, tooling, CI, CSP, i18n, design tokens    | Complete    |
 | 1     | Shell: header, footer, home, static content pages          | Complete    |
 | 2     | Framework: registry, catalogue, tool page, worker harness  | Complete    |
-| 3     | Tier 1 PDF + image tools (editor excluded)                 | **Next**    |
-| 4     | Tier 1 file/data + Bijoy, then the PDF editor              | Not started |
+| 3     | Tier 1 PDF + image tools (editor excluded)                 | Complete    |
+| 4     | Tier 1 file/data + Bijoy, then the PDF editor              | **Next**    |
 | 5     | Bengali pass: fonts, shaping, fixtures, full translation   | Not started |
 | 6     | AI route + Tier 3 tools                                    | Not started |
 | 7     | Tier 2 tools                                               | Not started |
@@ -76,16 +76,31 @@ cancellation, report download, an error path and the Bengali tool page at 360 px
 Pulling word count forward from Phase 4 gave the framework a real consumer. Phase 4 still
 contains the remaining 10 file/data tools, Bijoy→Unicode and the PDF editor.
 
-### Phase 3 — Tier 1 PDF and image tools
+### Phase 3 — Tier 1 PDF and image tools (complete)
 
-PDF: merge, split, compress, rotate, remove pages, extract, organize, page numbers,
-watermark, protect, unlock, metadata, JPG→PDF, PDF→JPG, PDF→PNG, PDF→TXT. Image: resize,
-compress, crop, convert, rotate. The PDF editor is excluded and belongs to Phase 4.
+- Added all **21 tools** (22 ready including the Phase 2 Word count): PDF merge, split,
+  compress, rotate, remove pages, extract pages, organise, page numbers, watermark,
+  protect, unlock, metadata, JPG→PDF, PDF→JPG, PDF→PNG and PDF→TXT; image resize,
+  compress, crop, convert and rotate. The PDF editor stays in Phase 4.
+- Added one shared `JobTool` shell for inspection, source ordering, typed options, previews,
+  progress, cancellation, downloads and retryable plain-language errors.
+- pdf-lib structural work runs in `pdf.worker.ts`; image transforms run in an
+  `OffscreenCanvas` worker. Protect/unlock uses `@cantoo/pdf-lib` for AES-256 because stock
+  `pdf-lib` cannot read or write encrypted PDFs.
+- PDF.js renders pages, makes thumbnails, extracts text and powers safe/strong compression.
+  Its worker, cmaps, standard fonts, ICC profiles and WebAssembly decoders are self-hosted
+  under `public/pdfjs/`.
+- Every tool has unit coverage plus Playwright happy and error paths. Bengali UI, strong
+  compression, PDF.js image/text output and an audit that no request carries file bytes
+  also run in the browser suite.
 
-Each tool needs unit tests with fixture files, one Playwright happy path and one error path.
+Exit met: 21 new tools usable (22 ready total); the network audit found no cross-origin
+request and no request carrying file bytes; memory and other failures surface translated,
+plain-language messages. The editor, OCR and unknown-font shaping are explicitly deferred
+instead of being faked.
 
-Exit: 21 tools usable; no unexpected network request carries file bytes; memory failures
-produce a plain-language error.
+Deferrals: unknown-font text shaping and Bengali PDF output wait for Phase 5; OCR,
+redaction, signing and other Tier 2 work wait for Phase 7.
 
 ### Phase 4 — Tier 1 file/data tools, Bijoy, PDF editor
 
