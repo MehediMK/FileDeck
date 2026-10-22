@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { PDFDocument, StandardFonts } from '@cantoo/pdf-lib';
 import { describe, expect, it } from 'vitest';
+import { readPageTextContent } from '@/tools/pdf/editor';
 import {
   inspectPdf,
   runPdfOperation,
@@ -32,8 +34,10 @@ function input(bytes: Uint8Array, name = 'fixture.pdf'): PdfInput {
   return { name, bytes };
 }
 
+const BENGALI_FONT = new Uint8Array(readFileSync('public/fonts/NotoSansBengali-Variable.ttf'));
+
 async function run(operation: PdfOperation, files: PdfInput[]) {
-  return runPdfOperation(operation, files);
+  return runPdfOperation(operation, files, undefined, { bengaliFontBytes: BENGALI_FONT });
 }
 
 describe('PDF operations', () => {
@@ -139,10 +143,52 @@ describe('PDF operations', () => {
     expect(await pageCount(marked[0]!.bytes)).toBe(2);
   });
 
-  it('rejects text that the standard font cannot encode', async () => {
+  it('shapes and embeds Bengali watermarks', async () => {
+    const source = await makePdf(1);
+    const output = await run(
+      {
+        kind: 'watermark',
+        text: 'বাংলা যুক্তাক্ষর',
+        pages: '1',
+        opacity: 0.2,
+        fontSize: 40,
+        angle: 0,
+        color: '#556677',
+      },
+      [input(source)],
+    );
+    expect(await pageCount(output[0]!.bytes)).toBe(1);
+    expect(output[0]!.bytes.byteLength).toBeGreaterThan(source.byteLength);
+
+    const content = (await readPageTextContent(output[0]!.bytes, 1)).toUpperCase();
+    expect(content).toContain('FEFF09AC09BE098209B209BE');
+    expect(content).toContain('09AF09C1099509CD09A409BE099509CD09B709B0');
+    expect(content).toContain('BDC');
+    expect(content).toContain('TJ');
+  });
+
+  it('rejects emoji that the embedded font cannot draw', async () => {
     const source = await makePdf(1);
     await expect(
       run(
+        {
+          kind: 'watermark',
+          text: 'Hello 👋',
+          pages: '1',
+          opacity: 0.2,
+          fontSize: 40,
+          angle: 0,
+          color: '#556677',
+        },
+        [input(source)],
+      ),
+    ).rejects.toMatchObject({ code: 'unsupportedText' });
+  });
+
+  it('refuses Bengali text when the font was not supplied', async () => {
+    const source = await makePdf(1);
+    await expect(
+      runPdfOperation(
         {
           kind: 'watermark',
           text: 'গোপন',

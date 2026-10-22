@@ -7,6 +7,7 @@ const sections = [
   'summary',
   'files',
   'ai',
+  'contact',
   'storage',
   'logs',
   'analytics',

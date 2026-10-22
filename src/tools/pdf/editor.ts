@@ -11,6 +11,10 @@ import {
   type PDFStream,
 } from '@cantoo/pdf-lib';
 import { ToolError, toToolError } from '@/tools/tool-error';
+import { embedBengaliFont, shapeBengaliText } from './bengali';
+import { drawShapedText } from './shaped-text';
+import { containsBengali, hasUnsupportedPdfText } from './text-support';
+import type { PdfResources } from './operations';
 import {
   bytesFromLatin1,
   countTextShows,
@@ -82,10 +86,20 @@ export async function exportEditedPdf(
   bytes: Uint8Array,
   state: EditorDocumentState,
   onProgress?: (value: number) => void,
+  resources: PdfResources = {},
 ): Promise<EditorExportResult> {
+  if (state.items.some((item) => item.type === 'text' && hasUnsupportedPdfText(item.text))) {
+    throw new ToolError('unsupportedText');
+  }
+
   const doc = await loadDocument(bytes);
   const pages = doc.getPages();
-  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const usesBengali = state.items.some(
+    (item) => item.type === 'text' && containsBengali(item.text),
+  );
+  const helvetica = await doc.embedFont(StandardFonts.Helvetica);
+  const fontBytes = resources.bengaliFontBytes ?? new Uint8Array();
+  const bengaliFont = usesBengali ? await embedBengaliFont(doc, fontBytes) : undefined;
 
   const removalsByPage = new Map<number, Set<number>>();
   for (const removal of state.removals) {
@@ -124,14 +138,27 @@ export async function exportEditedPdf(
     const color = parseColor(item.color);
     if (item.type === 'text') {
       if (!item.text) continue;
-      page.drawText(item.text, {
-        x: item.x,
-        y: item.y,
-        size: Math.max(1, item.fontSize),
-        font,
-        color,
-        opacity: item.opacity,
-      });
+      const itemBengali = containsBengali(item.text);
+      if (itemBengali && bengaliFont) {
+        drawShapedText(page, item.text, bengaliFont, shapeBengaliText(item.text, fontBytes), {
+          x: item.x,
+          y: item.y,
+          size: Math.max(1, item.fontSize),
+          rotate: 0,
+          color,
+          opacity: item.opacity,
+          lineHeight: 24,
+        });
+      } else {
+        page.drawText(item.text, {
+          x: item.x,
+          y: item.y,
+          size: Math.max(1, item.fontSize),
+          font: helvetica,
+          color,
+          opacity: item.opacity,
+        });
+      }
     } else if (item.type === 'image') {
       const image = await embedImage(doc, item);
       page.drawImage(image, {

@@ -96,11 +96,61 @@ test.describe('static content pages', () => {
     await expect(page.getByText('খসড়া — প্রকাশের আগে আইনজীবীর সাথে যাচাই করুন।')).toBeVisible();
   });
 
-  test('contact form validates before opening an email draft', async ({ page }) => {
+  test('contact form validates before sending', async ({ page }) => {
     await page.goto('/en/contact');
 
-    await page.getByRole('button', { name: 'Open email draft' }).click();
+    await page.getByRole('button', { name: 'Send message' }).click();
     await expect(page.locator('form').getByRole('alert')).toHaveText('Please fill in this field.');
+  });
+
+  test('contact form posts to the API and confirms delivery', async ({ page }) => {
+    let payload: Record<string, unknown> | null = null;
+    await page.route('**/api/contact', async (route) => {
+      payload = route.request().postDataJSON() as Record<string, unknown>;
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true }),
+      });
+    });
+
+    await page.goto('/en/contact');
+    await page.getByLabel('Your name').fill('Mehedi');
+    await page.getByLabel('Your email').fill('mehedi@example.com');
+    await page.getByLabel('Subject').fill('A question');
+    await page.getByLabel('Message').fill('The merge tool worked well.');
+    await page.getByRole('button', { name: 'Send message' }).click();
+
+    await expect(page.getByTestId('contact-sent')).toContainText('Message sent');
+    expect(payload).toMatchObject({
+      name: 'Mehedi',
+      email: 'mehedi@example.com',
+      subject: 'A question',
+      message: 'The merge tool worked well.',
+    });
+  });
+
+  test('contact form shows a rate-limit error', async ({ page }) => {
+    await page.route('**/api/contact', async (route) => {
+      await route.fulfill({
+        status: 429,
+        contentType: 'application/json',
+        body: JSON.stringify({ error: 'rateLimited' }),
+      });
+    });
+
+    await page.goto('/en/contact');
+    await page.getByLabel('Your name').fill('Mehedi');
+    await page.getByLabel('Your email').fill('mehedi@example.com');
+    await page.getByLabel('Message').fill('A message');
+    await page.getByRole('button', { name: 'Send message' }).click();
+
+    await expect(page.locator('form').getByRole('alert')).toContainText('Too many messages');
+  });
+
+  test('contact page reveals that Resend delivers messages', async ({ page }) => {
+    await page.goto('/en/contact');
+    await expect(page.getByText('through Resend', { exact: false })).toBeVisible();
   });
 
   test('mobile menu navigates at 360px', async ({ page }) => {

@@ -35,10 +35,15 @@ Honest limits, by area. This file is updated with every tool phase.
   at 300 DPI can exhaust memory on phones; the job then reports an out-of-memory message.
 - **PDF → text** preserves the order returned by PDF.js, which may interleave columns,
   headers and footers. Scanned PDFs without a text layer produce little or no text. It does
-  not perform OCR.
-- **Page numbers and watermarks** use the built-in Helvetica font. They support Latin text
-  only; Bengali or other non-WinAnsi characters are rejected with a clear message rather
-  than drawn as broken glyphs. Bengali shaping arrives in Phase 5.
+  not perform OCR. PDF.js does not honour the `ActualText` entry used by exported Bengali
+  text, so a pre-base vowel can come back in visual order and a mark may split the cluster.
+  Poppler-based tools that do honour `ActualText` return the logical string.
+- **Page numbers** use Helvetica and Latin digits. There is no custom font, Bengali numeral
+  or arbitrary prefix/suffix option.
+- **Watermarks** use Helvetica for Latin text and the embedded Noto Sans Bengali subset for
+  Bengali. Emoji and scripts outside Latin/Bengali are rejected with a clear message rather
+  than drawn as missing glyphs. Bengali is shaped through OpenType layout before drawing.
+  A long label is reduced so its rotated bounding box fits inside the page.
 - **Watermark opacity** is a visual overlay, not a cryptographic guarantee. Removing a
   watermark from a PDF is possible with other tools.
 - **Metadata** changes the document information dictionary only. Some producers keep their
@@ -100,9 +105,11 @@ Honest limits, by area. This file is updated with every tool phase.
   highlights and freehand drawing, with select, move, resize, delete, page navigation,
   zoom and 40-step undo/redo. Overlays become ordinary PDF page content; they are not
   editable PDF annotations or form fields.
-- **Text fonts.** Added and replacement text uses Helvetica with WinAnsi encoding. Bengali
-  and other non-Latin text is blocked in the UI with a Phase 5 explanation; delete still
-  works. Text inside source images and scanned pages cannot be edited.
+- **Text fonts.** Added and replacement text uses Helvetica for Latin text and the embedded
+  Noto Sans Bengali subset for Bengali. Other scripts and emoji are rejected rather than
+  drawn as missing glyphs; delete still works. Text inside source images and scanned pages
+  cannot be edited. Bengali is shaped with OpenType layout, and `ActualText` preserves the
+  logical string for copy/paste in viewers that support it.
 - **Existing text removal.** The editor removes text-showing operators (`Tj`, `TJ`, `'`,
   `"`) from the page content stream instead of painting a cover rectangle. This only works
   when PDF.js text items pair one-to-one with those operators. Text inside Form XObjects,
@@ -161,21 +168,51 @@ ship them.
 
 ## Bengali
 
-- Bengali PDF text shaping needs HarfBuzz. `pdf-lib`'s `drawText` alone does not shape
-  conjuncts, so Phase 3 page numbers and watermarks, and Phase 4 PDF editor text, use
-  Helvetica and accept WinAnsi text only. Bengali shaping arrives in Phase 5.
+- **Ready for watermarks and editor text.** The variable Noto Sans Bengali font is
+  self-hosted and embedded only when Bengali text is present. `@cantoo/fontkit` supplies
+  the OpenType shaping; this is a deliberate embedded-text path rather than a separate
+  HarfBuzz runtime, which keeps text selectable and avoids a second shaping engine.
+- **Glyph offsets are applied, not discarded.** pdf-lib's normal `drawText` emits one
+  text-showing operator and ignores GPOS x/y offsets, which moves Bengali marks and reph.
+  The shaped path positions each glyph with `TJ` adjustments and text rise instead of one
+  plain text-showing call. This is also why the output contains more operators than a
+  Latin-only export. Accepted text is also checked against the font's cmap, so a character
+  without an outline is rejected rather than drawn as a missing glyph.
+- Conjuncts such as ক্ষ and জ্ঞ, reph and pre-base vowels are shaped by the font engine.
+  The output is still a PDF, not a word processor: text does not reflow, and very unusual
+  clusters should be checked in the exported file.
+- **Extraction is viewer-dependent.** Exported Bengali text is wrapped in `ActualText` so
+  Poppler and viewers that honour it copy the logical string. PDF.js ignores `ActualText`,
+  so the in-app PDF → text tool can reorder a pre-base vowel. This is a PDF.js limitation,
+  not a reason to re-encode the source text.
 - **Bijoy→Unicode is ready.** It covers the common Bijoy/Sutonny MJ mapping and reorders
   pre-base vowels, but unusual conjuncts or custom legacy fonts can need manual correction;
   the UI says so.
-- OCR accuracy for Bengali is lower than English, especially on low-resolution scans. OCR
-  is not part of Phase 4.
-- PDFs produced from legacy non-Unicode Bengali fonts may extract as garbage. `pdf2txt`
-  surfaces the extracted text rather than pretending it is valid Unicode.
+- OCR is not part of Phase 5. When it arrives, Bengali accuracy will be lower than English,
+  especially on low-resolution scans.
+- PDFs produced from legacy non-Unicode Bengali fonts may extract as garbage. The PDF → text
+  tool surfaces the extracted text rather than pretending it is valid Unicode.
 
-## AI tools
+## Contact form
 
-- AI tools are the only features that send content off-device. They require an explicit
-  acknowledgement per session and show a notice before every first run.
+- The form sends the name, email address, optional subject and message to the FileDeck
+  server, which delivers them through **Resend**. This is the only non-AI route that sends
+  user text. The form says so before submission and links to the privacy policy.
+- The server validates lengths and email syntax, checks the request origin, ignores a
+  filled honeypot field and applies a small in-memory rate limit. Serverless instances do
+  not share that counter, so it is a speed bump, not a guarantee.
+- Do not send passwords, identity documents or sensitive files. There are no attachments.
+  Email is not end-to-end encrypted; FileDeck does not log the message, but Resend and the
+  receiving mailbox provider may retain delivery metadata under their own policies.
+- Without `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` and a recipient, the page falls back to a
+  mailto draft when `NEXT_PUBLIC_CONTACT_EMAIL` is set, or shows a "being finalised" notice.
+  The sender domain must be verified in Resend before production use.
+- Contact, privacy, terms and cookies pages remain drafts pending legal review.
+
+## AI tools (Phase 6)
+
+- AI tools will be the other features that send content off-device. They will require an
+  explicit acknowledgement per session and show a notice before every first run.
 - Output can be wrong. The UI labels it as a draft and never auto-saves it.
 - Rate limits and provider quotas mean these tools are not "unlimited"; only local tools
   are.
@@ -187,6 +224,8 @@ ship them.
   covered in CI once its host libraries are installed.
 - PDF.js cmaps, standard fonts, ICC profiles and WebAssembly decoders are self-hosted under
   `public/pdfjs/`. They are loaded only when a PDF needs them and never from a CDN.
+- Noto Sans Bengali is self-hosted at `public/fonts/NotoSansBengali-Variable.ttf` with its
+  SIL OFL licence. It is fetched from the same origin by the UI and PDF workers.
 - iOS Safari may reload background tabs and drop in-memory files; users should keep the
   tab open until the download starts.
 - Private browsing can block `localStorage`; theme and acknowledgement choices then apply

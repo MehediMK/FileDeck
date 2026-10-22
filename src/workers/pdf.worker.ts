@@ -1,5 +1,7 @@
 import { toToolError } from '../tools/tool-error';
 import { inspectPdf, runPdfOperation } from '../tools/pdf/operations';
+import { loadBengaliFontBytes } from '../tools/pdf/bengali';
+import { containsBengali } from '../tools/pdf/text-support';
 import type { PdfWorkerRequest, PdfWorkerResponse } from '../tools/pdf/protocol';
 
 type WorkerScope = {
@@ -23,9 +25,19 @@ scope.onmessage = async (event) => {
       name: file.name,
       bytes: new Uint8Array(file.bytes),
     }));
-    const outputs = await runPdfOperation(request.operation, files, (value) => {
-      scope.postMessage({ type: 'progress', value });
-    });
+    const operation = request.operation;
+    const bengaliFontBytes =
+      operation.kind === 'watermark' && containsBengali(operation.text)
+        ? await loadBengaliFontBytes()
+        : undefined;
+    const outputs = await runPdfOperation(
+      operation,
+      files,
+      (value) => {
+        scope.postMessage({ type: 'progress', value });
+      },
+      { bengaliFontBytes },
+    );
 
     const response: PdfWorkerResponse = {
       type: 'result',

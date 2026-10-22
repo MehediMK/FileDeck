@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { PDFDocument, StandardFonts } from '@cantoo/pdf-lib';
+import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { describe, expect, it } from 'vitest';
 import {
   bytesFromLatin1,
@@ -23,6 +25,20 @@ async function makeEditablePdf(): Promise<Uint8Array> {
   const second = doc.addPage([400, 500]);
   second.drawText('Untouched page', { x: 40, y: 440, size: 18, font });
   return doc.save();
+}
+
+const BENGALI_FONT = new Uint8Array(readFileSync('public/fonts/NotoSansBengali-Variable.ttf'));
+
+async function extractText(bytes: Uint8Array): Promise<string> {
+  const pdf = await getDocument({
+    data: new Uint8Array(bytes),
+    disableFontFace: true,
+    useSystemFonts: false,
+    verbosity: 0,
+  }).promise;
+  const page = await pdf.getPage(1);
+  const content = await page.getTextContent();
+  return content.items.map((item) => ('str' in item ? item.str : '')).join('');
 }
 
 function addedText(): EditorTextItem {
@@ -99,6 +115,51 @@ describe('PDF editor export', () => {
     expect(await readPageTextContent(result.bytes, 2)).toBe(untouchedBefore);
     const reopened = await PDFDocument.load(result.bytes);
     expect(reopened.getPageCount()).toBe(2);
+  });
+
+  it('shapes Bengali text and writes the logical string as ActualText', async () => {
+    const source = await makeEditablePdf();
+    const result = await exportEditedPdf(
+      source,
+      {
+        items: [{ ...addedText(), text: 'বাংলা যুক্তাক্ষর' }],
+        removals: [],
+      },
+      undefined,
+      { bengaliFontBytes: BENGALI_FONT },
+    );
+
+    const content = (await readPageTextContent(result.bytes, 1)).toUpperCase();
+    // ActualText carries the logical Unicode string while the glyphs keep their
+    // shaped visual positions.
+    expect(content).toContain('FEFF');
+    expect(content).toContain('09AC09BE098209B209BE');
+    expect(content).toContain('09AF09C1099509CD09A409BE099509CD09B709B0');
+    expect(result.changedPages).toEqual([1]);
+
+    // PDF.js ignores ActualText, so use a word without a pre-base vowel for
+    // the Unicode round-trip check. Complex clusters are covered above.
+    expect(await extractText(result.bytes)).toContain('বাংলা');
+  });
+
+  it('fails clearly when Bengali text has no font resource', async () => {
+    const source = await makeEditablePdf();
+    await expect(
+      exportEditedPdf(source, {
+        items: [{ ...addedText(), text: 'বাংলা' }],
+        removals: [],
+      }),
+    ).rejects.toMatchObject({ code: 'unsupportedText' });
+  });
+
+  it('rejects text outside the embedded font coverage', async () => {
+    const source = await makeEditablePdf();
+    await expect(
+      exportEditedPdf(source, {
+        items: [{ ...addedText(), text: 'Hello 👋' }],
+        removals: [],
+      }),
+    ).rejects.toMatchObject({ code: 'unsupportedText' });
   });
 
   it('refuses an operator index that does not exist', async () => {

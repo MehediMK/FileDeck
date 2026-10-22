@@ -7,7 +7,7 @@ next **continue**.
 Source of truth for scope: `filedeck-style-build-prompt.md`. This file tracks progress and
 the concrete exit criteria for each phase.
 
-Last updated: Phase 4 complete (October 2026).
+Last updated: Phase 5 complete (October 2026).
 
 ## Status at a glance
 
@@ -18,8 +18,8 @@ Last updated: Phase 4 complete (October 2026).
 | 2     | Framework: registry, catalogue, tool page, worker harness  | Complete    |
 | 3     | Tier 1 PDF + image tools (editor excluded)                 | Complete    |
 | 4     | Tier 1 file/data + Bijoy, then the PDF editor              | Complete    |
-| 5     | Bengali pass: fonts, shaping, fixtures, full translation   | **Next**    |
-| 6     | AI route + Tier 3 tools                                    | Not started |
+| 5     | Bengali pass: fonts, shaping, fixtures, full translation   | Complete    |
+| 6     | AI route + Tier 3 tools                                    | **Next**    |
 | 7     | Tier 2 tools                                               | Not started |
 | 8     | PWA, SEO, performance, accessibility, privacy test, deploy | Not started |
 
@@ -126,14 +126,31 @@ Exit met: **34 of 57 tools are ready** and 23 remain planned for Phases 5–7. T
 covers add/undo/redo/export and original-text removal. Bengali PDF shaping, complex text
 layouts and OCR remain explicit Phase 5/7 work.
 
-### Phase 5 — Bengali pass
+### Phase 5 — Bengali pass (complete)
 
-Self-host Noto Sans Bengali, embed and subset fonts with HarfBuzz shaping, add Bengali
-fixtures and the `pdf2txt` Unicode check, and complete the Bengali translation of every UI
-string (including errors and tool copy).
+- Self-hosted the variable **Noto Sans Bengali** font under `public/fonts/` with its SIL OFL
+  licence. The UI loads it through `@font-face`; PDF workers fetch the same file from the
+  site origin, never from a CDN.
+- Added `@cantoo/fontkit` and a small font module that registers the OpenType layout engine,
+  embeds a subset only when Bengali text is present, and throws a translated error if the
+  resource is unavailable.
+- Watermark and PDF-editor text now embed the font, use OpenType shaping and apply the
+  per-glyph offsets. Pre-base vowel reordering and conjuncts such as ক্ষ and জ্ঞ stay
+  intact.
+- Added `ActualText` spans around Bengali text. PDF viewers that honour the entry (including
+  Poppler) copy the original logical string rather than the visual glyph order.
+- Added fixture coverage for shaping, subset embedding, `ActualText`, missing-font errors
+  and a PDF.js Unicode round-trip; added browser coverage for Bengali watermarks, editor
+  export, contact copy and 360 px layout.
+- Completed the Bengali copy for the new contact form, privacy exceptions, PDF hints and
+  status text. The i18n parity test still requires every key in both locales.
+- Added **Resend** contact delivery through `/api/contact`, with validation, a honeypot,
+  same-origin checks, short field limits, a best-effort in-memory rate limit and an explicit
+  mailto fallback when the server variables are missing. Messages are never logged by
+  FileDeck. Privacy, security and FAQ copy disclose the new route.
 
-Exit: conjuncts such as ক্ষ and জ্ঞ survive export, embedded text is extractable, and the
-i18n parity/script tests cover all new keys.
+Exit met: conjuncts survive export, `ActualText` preserves the logical Unicode string for
+external extraction, the suite passes, and every UI key exists in both locales.
 
 ### Phase 6 — AI route and Tier 3 tools
 
@@ -141,8 +158,8 @@ Server-only `/api/ai` with request validation, rate limiting, timeouts and no pr
 logging. A clear notice and one-click acknowledgement before text leaves the device. No
 accounts. Tier 3: 21 writing tools plus PDF summarise and translate.
 
-Exit: the only request carrying user content is the AI route; limits and failure modes are
-tested; the UI labels AI output clearly.
+Exit: the AI route is one of only two user-content routes, alongside the disclosed contact
+form; limits and failure modes are tested; the UI labels AI output clearly.
 
 ### Phase 7 — Tier 2 tools
 
@@ -177,7 +194,8 @@ before building.
 ## Non-negotiables
 
 - Files are processed on the user's device except for explicitly labelled AI tools.
-- Only the AI route may send user content, behind a clear warning and acknowledgement.
+- Only the AI tools and the contact form may send user content; both are disclosed first.
+  Files never leave the device.
 - No MuPDF (AGPL). Use MIT/Apache alternatives and state what is missing.
 - Full English and Bengali UI; Bengali shaping is tested, not assumed.
 - TypeScript strict; no `any` without a written justification.
@@ -199,7 +217,9 @@ installs them with `--with-deps`. Local runs use Chromium and the mobile profile
 ## Open decisions
 
 - Final product name (FileDeck is provisional).
-- `NEXT_PUBLIC_CONTACT_EMAIL` and `NEXT_PUBLIC_DONATION_URL`.
+- `CONTACT_FROM_EMAIL` / `CONTACT_TO_EMAIL` and the verified Resend domain.
+- `NEXT_PUBLIC_DONATION_URL`.
+- Final product name and legal review.
 - Legal review of privacy, terms and cookies.
 - Hosting and AI provider before Phase 6.
 

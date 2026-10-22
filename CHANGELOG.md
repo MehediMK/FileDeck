@@ -2,6 +2,35 @@
 
 All notable changes are recorded here. One line per phase or tool.
 
+## [0.6.0] — Phase 5: Bengali PDFs, Resend contact and the canonical domain
+
+- Add the self-hosted OFL-licensed **Noto Sans Bengali** variable font. The UI serves it
+  through `@font-face`; PDF workers fetch it only when a job contains Bengali text.
+- Shape watermark and PDF-editor text with fontkit's OpenType layout, embed a subset and
+  apply the per-glyph GPOS offsets with explicit text positioning. Conjuncts such as ক্ষ
+  and জ্ঞ, pre-base vowels, reph and other marks now keep their visual placement instead of
+  being collapsed by pdf-lib's plain `drawText`.
+- Wrap shaped runs in an `ActualText` span carrying the original logical Unicode string.
+  Poppler-based extraction returns the expected Bengali text rather than visual glyph order.
+- Reject emoji and unsupported scripts before drawing, rather than emitting missing glyphs.
+  Latin-1, Bengali, joiners, Bengali punctuation and common typographic marks are accepted.
+- Fit long and rotated watermarks inside the page, including the rotated bounding box, and
+  scale long labels down instead of clipping them.
+- Add the Resend-backed **contact form** at `/api/contact`: server-side delivery, same-origin
+  check, honeypot, 32 KB body cap, field limits, in-memory rate limiting, no-store responses
+  and a mailto fallback when Resend is not configured. The API key never reaches the browser.
+- Add English and Bengali contact states for sending, success, unavailable, rate limit,
+  validation and network failure, plus a contact section in the privacy draft.
+- Make `https://www.filedeck.mehedimk.site` the canonical site URL at the root path; no
+  `NEXT_PUBLIC_BASE_PATH` is active for the custom domain.
+- Raise the suite to **253 unit tests in 18 files** and **117 Playwright cases per browser
+  profile** (234 across the local Chromium and mobile-Chromium matrix; WebKit runs in CI).
+  Add fixture coverage for Bengali shaping offsets, watermark geometry, script validation,
+  ActualText, contact parsing/payloads, the Resend route and Bengali happy/error paths.
+- Keep the registry at **34 ready / 23 planned**. The Phase 6 writing tools are next.
+- Add `docs/LIMITATIONS.md` notes for PDF.js ignoring `ActualText`, Bengali text coverage,
+  Resend configuration and the remaining legal review. Bump the package to `0.6.0`.
+
 ## [0.5.0] — Phase 4: file/data tools, Bijoy and the PDF editor
 
 - Add **12 tools**: SHA-256/384/512 hashes, CSV→JSON, JSON→CSV, Base64,

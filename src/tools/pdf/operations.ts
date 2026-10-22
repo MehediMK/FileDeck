@@ -8,6 +8,10 @@ import {
 } from '@cantoo/pdf-lib';
 import { safeBaseName } from '@/lib/download';
 import { ToolError, toToolError } from '@/tools/tool-error';
+import { embedBengaliFont, shapeBengaliText } from './bengali';
+import { drawShapedText } from './shaped-text';
+import { containsBengali, hasUnsupportedPdfText } from './text-support';
+import { fitWatermark } from './watermark-layout';
 import {
   allPages,
   formatPageRanges,
@@ -19,6 +23,7 @@ import {
 export type PdfInput = { name: string; bytes: Uint8Array };
 export type PdfOutput = { name: string; bytes: Uint8Array; mime: string };
 export type Progress = (value: number) => void;
+export type PdfResources = { bengaliFontBytes?: Uint8Array };
 
 export type PdfMetadata = {
   title: string;
@@ -383,32 +388,58 @@ async function watermark(
   input: PdfInput,
   options: Extract<PdfOperation, { kind: 'watermark' }>,
   progress: Progress,
+  resources: PdfResources,
 ): Promise<PdfOutput[]> {
   const text = options.text.trim();
   if (!text) throw new ToolError('empty');
+  if (hasUnsupportedPdfText(text)) throw new ToolError('unsupportedText');
 
   const doc = await loadPdf(input.bytes);
   const pageCount = doc.getPageCount();
   const selected = new Set(parsePageSelection(options.pages, pageCount));
-  const font = await doc.embedFont(StandardFonts.HelveticaBold);
+  const bengali = containsBengali(text);
+  const fontBytes = resources.bengaliFontBytes ?? new Uint8Array();
+  const font = bengali
+    ? await embedBengaliFont(doc, fontBytes)
+    : await doc.embedFont(StandardFonts.HelveticaBold);
+  const shaped = bengali ? shapeBengaliText(text, fontBytes) : null;
 
   try {
-    if (font.encodeText(text).decodeText() !== text) {
+    if (!bengali && font.encodeText(text).decodeText() !== text) {
       throw new ToolError('unsupportedText');
     }
     for (const [index, page] of doc.getPages().entries()) {
       if (selected.has(index + 1)) {
         const { width, height } = page.getSize();
-        const textWidth = font.widthOfTextAtSize(text, options.fontSize);
-        page.drawText(text, {
-          x: (width - textWidth) / 2,
-          y: height / 2 - options.fontSize / 3,
-          size: options.fontSize,
-          font,
-          color: parseColor(options.color),
-          opacity: options.opacity,
-          rotate: degrees(options.angle),
-        });
+        const placement = fitWatermark(
+          font.widthOfTextAtSize(text, options.fontSize),
+          font.heightAtSize(options.fontSize, { descender: true }),
+          width,
+          height,
+          options.angle,
+          options.fontSize,
+        );
+        const color = parseColor(options.color);
+        if (bengali && shaped) {
+          drawShapedText(page, text, font, shaped, {
+            x: placement.x,
+            y: placement.y,
+            size: placement.fontSize,
+            rotate: options.angle,
+            color,
+            opacity: options.opacity,
+          });
+        } else {
+          page.drawText(text, {
+            x: placement.x,
+            y: placement.y,
+            size: placement.fontSize,
+            font,
+            color,
+            opacity: options.opacity,
+            rotate: degrees(options.angle),
+          });
+        }
       }
       progress((index + 1) / pageCount);
     }
@@ -571,6 +602,7 @@ export async function runPdfOperation(
   operation: PdfOperation,
   files: PdfInput[],
   progress: Progress = () => {},
+  resources: PdfResources = {},
 ): Promise<PdfOutput[]> {
   if (files.length === 0) throw new ToolError('empty');
   const first = files[0]!;
@@ -591,7 +623,7 @@ export async function runPdfOperation(
     case 'page-numbers':
       return addPageNumbers(first, operation, progress);
     case 'watermark':
-      return watermark(first, operation, progress);
+      return watermark(first, operation, progress, resources);
     case 'protect':
       return protect(first, operation);
     case 'unlock':

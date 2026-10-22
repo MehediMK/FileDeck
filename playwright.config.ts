@@ -23,6 +23,11 @@ export default defineConfig({
     env: {
       ...(process.env as Record<string, string>),
       NEXT_PUBLIC_CONTACT_EMAIL: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'hello@example.com',
+      // Exercise the Resend-backed form without sending real email. Every API
+      // call is intercepted by the contact tests.
+      RESEND_API_KEY: 're_playwright_test',
+      CONTACT_FROM_EMAIL: 'FileDeck <contact@example.com>',
+      CONTACT_TO_EMAIL: 'inbox@example.com',
     },
   },
   projects: [

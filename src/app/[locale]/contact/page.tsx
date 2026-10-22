@@ -6,6 +6,8 @@ import { site } from '@/config/site';
 import { contentMetadata } from '@/lib/seo';
 import type { LocalePageProps } from '@/types/page';
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata({ params }: LocalePageProps): Promise<Metadata> {
   const { locale } = await params;
   return contentMetadata(locale, '/contact', 'contact');
@@ -13,7 +15,12 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
 
 export default async function ContactPage() {
   const t = await getTranslations('Contact');
-  const hasEmail = site.contactEmail.length > 0;
+  const apiReady = Boolean(
+    process.env.RESEND_API_KEY &&
+    process.env.CONTACT_FROM_EMAIL &&
+    (process.env.CONTACT_TO_EMAIL || site.contactEmail),
+  );
+  const hasContact = apiReady || site.contactEmail.length > 0;
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 sm:py-16">
@@ -23,9 +30,9 @@ export default async function ContactPage() {
         <section className="rounded-card border border-border bg-card p-6 shadow-card sm:p-8">
           <h2 className="text-lg font-semibold text-foreground">{t('form.title')}</h2>
 
-          {hasEmail ? (
+          {hasContact ? (
             <div className="mt-6">
-              <ContactForm email={site.contactEmail} />
+              <ContactForm email={site.contactEmail} mode={apiReady ? 'api' : 'mailto'} />
             </div>
           ) : (
             <div className="mt-4 rounded-control border border-dashed border-border bg-surface p-5">

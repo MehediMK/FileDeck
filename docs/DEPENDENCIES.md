@@ -61,14 +61,32 @@ passes for extraction: the central directory is read first under entry/size limi
 only the validated entries are decompressed. QR generation stays on the main thread because
 it draws to a canvas; the input is short and the work is bounded.
 
+## Installed in Phase 5
+
+| Package         | Version | Licence | Purpose                                               |
+| --------------- | ------- | ------- | ----------------------------------------------------- |
+| @cantoo/fontkit | 2.0.12  | MIT     | OpenType layout and custom-font embedding for pdf-lib |
+| resend          | 6.34.1  | MIT     | Server-only transactional email for the contact form  |
+
+`@cantoo/pdf-lib` only embeds custom TTF fonts after `doc.registerFontkit(fontkit)` is
+called. The PDF workers fetch the self-hosted Noto Sans Bengali file, register fontkit,
+shape the run, embed a subset and position each glyph with `TJ` adjustments and text rise
+so GPOS offsets survive.
+This is the shaping path used at runtime; a separate HarfBuzz runtime is not bundled. The
+result stays selectable PDF text, and `ActualText` carries the logical Unicode string for
+viewers that support it.
+
+`resend` is imported only from `src/app/api/contact/route.ts`. The API key is read from
+`RESEND_API_KEY` on the server and must never use a `NEXT_PUBLIC_` name. Without server
+configuration the contact page uses the mailto fallback.
+
 ## Planned — client-side tools
 
-| Package         | Planned version | Licence    | Phase | Purpose                            |
-| --------------- | --------------- | ---------- | ----- | ---------------------------------- |
-| tesseract.js    | 7.0.0           | Apache-2.0 | 5     | English/Bengali OCR (lazy)         |
-| harfbuzzjs      | 1.6.3           | MIT        | 5     | Bengali shaping before PDF drawing |
-| exceljs         | pinned in 7     | MIT        | 7     | CSV <-> XLSX data tools            |
-| fast-xml-parser | pinned in 7     | MIT        | 7     | XML <-> JSON                       |
+| Package         | Planned version | Licence    | Phase | Purpose                    |
+| --------------- | --------------- | ---------- | ----- | -------------------------- |
+| tesseract.js    | 7.0.0           | Apache-2.0 | 7     | English/Bengali OCR (lazy) |
+| exceljs         | pinned in 7     | MIT        | 7     | CSV <-> XLSX data tools    |
+| fast-xml-parser | pinned in 7     | MIT        | 7     | XML <-> JSON               |
 
 Image compression is written in-house on the Canvas API rather than pulling a wrapper
 library. CSV and JSON parsing are in-house: the CSV reader tracks quotes and embedded line
@@ -77,17 +95,21 @@ no spreadsheet formula engine.
 
 ## Fonts and data assets
 
-| Asset                 | Licence     | Use                              |
-| --------------------- | ----------- | -------------------------------- |
-| Noto Sans Bengali     | SIL OFL 1.1 | Bengali UI and shaped PDF output |
-| Noto Sans             | SIL OFL 1.1 | Cross-platform Latin fallback    |
-| pdf.js cmaps/standard | Apache-2.0  | Self-hosted PDF compatibility    |
-| tesseract traineddata | Apache-2.0  | eng + ben OCR, self-hosted       |
+| Asset                           | Licence     | Use                              |
+| ------------------------------- | ----------- | -------------------------------- |
+| `NotoSansBengali-Variable.ttf`  | SIL OFL 1.1 | Bengali UI and shaped PDF output |
+| `public/fonts/OFL.txt`          | SIL OFL 1.1 | Font licence notice              |
+| Noto Sans (system fallback)     | SIL OFL 1.1 | Cross-platform Latin fallback    |
+| pdf.js cmaps/standard fonts     | Apache-2.0  | Self-hosted PDF compatibility    |
+| tesseract traineddata (Phase 7) | Apache-2.0  | eng + ben OCR, self-hosted       |
 
 ## Explicitly excluded
 
 - **MuPDF** — AGPL, incompatible with this project's licensing direction.
 - **Google Fonts / CDN runtime loading** — fonts and cmaps are self-hosted to keep the
   CSP at `default-src 'self'`.
+- **HarfBuzz WASM** — evaluated during Phase 5. The embedded `pdf-lib` + fontkit text path
+  already shapes Bengali, keeps text selectable and avoids a second WASM bundle. See
+  `docs/LIMITATIONS.md` for the trade-off.
 - **Third-party analytics** — none in Phase 0. If added later, it must be cookieless and
   disclosed in `/privacy`.

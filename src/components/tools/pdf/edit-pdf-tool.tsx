@@ -29,6 +29,7 @@ import {
   type EditorTextItem,
 } from '@/tools/pdf/editor';
 import { toToolError, type ToolErrorCode } from '@/tools/tool-error';
+import { containsBengali, hasUnsupportedPdfText } from '@/tools/pdf/text-support';
 import { FileDrop } from '../file-drop';
 
 type Stage = 'empty' | 'loading' | 'editor' | 'exporting' | 'done' | 'error';
@@ -164,12 +165,15 @@ export function EditPdfTool() {
   const hasBengaliText =
     selection?.kind === 'item' &&
     selectedItem?.type === 'text' &&
-    !/^[\u0000-\u00ff]*$/.test(selectedItem.text);
+    containsBengali(selectedItem.text);
+  const selectedTextUnsupported =
+    selection?.kind === 'item' &&
+    selectedItem?.type === 'text' &&
+    hasUnsupportedPdfText(selectedItem.text);
   const hasUnsupportedText = history.present.items.some(
-    (item) => item.type === 'text' && !/^[\u0000-\u00ff]*$/.test(item.text),
+    (item) => item.type === 'text' && hasUnsupportedPdfText(item.text),
   );
-  const replacementUnsupported = !/^[\u0000-\u00ff]*$/.test(textEdit);
-
+  const replacementUnsupported = hasUnsupportedPdfText(textEdit);
   useEffect(() => {
     mountedRef.current = true;
     return () => {
@@ -808,9 +812,10 @@ export function EditPdfTool() {
           </button>
         </div>
         {hasUnsupportedText ? (
-          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{t('bengaliNote')}</p>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            {t('unsupportedTextNote')}
+          </p>
         ) : null}
-
         <div className="mt-3 flex flex-wrap items-center gap-2 rounded-card border border-border bg-card px-3 py-2 text-sm">
           <button
             type="button"
@@ -1004,6 +1009,11 @@ export function EditPdfTool() {
                     {t('bengaliNote')}
                   </p>
                 ) : null}
+                {selectedTextUnsupported ? (
+                  <p className="text-xs leading-relaxed text-muted-foreground">
+                    {t('unsupportedTextNote')}
+                  </p>
+                ) : null}
               </>
             ) : null}
             {selectedItem.type === 'image' ? (
@@ -1101,7 +1111,9 @@ export function EditPdfTool() {
               </button>
             </div>
             {replacementUnsupported ? (
-              <p className="text-xs leading-relaxed text-muted-foreground">{t('bengaliNote')}</p>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                {t('unsupportedTextNote')}
+              </p>
             ) : null}
           </div>
         ) : (
@@ -1193,6 +1205,7 @@ function ItemView({
           className="block overflow-hidden leading-none break-words whitespace-pre-wrap"
           style={{
             color: item.color,
+            fontFamily: containsBengali(item.text) ? 'var(--font-bengali)' : undefined,
             fontSize: `${item.fontSize * viewport.scale}px`,
             lineHeight: 1,
           }}

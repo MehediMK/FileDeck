@@ -78,7 +78,7 @@
     "cookies": "Cookies",
     "contact": "Contact",
     "donation": "Support the project",
-    "status": "Phase 4: 34 local PDF, image, text and data tools are ready. No uploads."
+    "status": "Phase 5: 34 local tools, now with Bengali shaping in PDFs. No uploads."
   },
   "Common": {
     "seeAllFaq": "See all questions",
@@ -203,7 +203,7 @@
     "subtitle": "Everyday PDF, image and data jobs, done in your browser instead of someone else's server.",
     "primaryCta": "Browse the tools",
     "secondaryCta": "How it works",
-    "status": "Phase 4 is ready: 34 local tools for PDF, images, text and data. Files stay in your browser.",
+    "status": "Phase 5 is ready: 34 local tools for PDF, images, text and data. Bengali PDF text is shaped and embedded.",
     "card": {
       "title": "This device is the whole pipeline",
       "subtitle": "There is no upload step to disable. It does not exist.",
@@ -295,11 +295,11 @@
       },
       "privacy": {
         "title": "Privacy you can inspect",
-        "body": "The Content Security Policy blocks third-party requests. Local tools have no network call at all; the AI route is the only exception, behind a clear notice."
+        "body": "The Content Security Policy blocks third-party requests. Local tools have no network call at all; the AI tools and the contact form are the only routes that send data, each with a clear notice."
       },
       "bengali": {
         "title": "Bengali, shaped properly",
-        "body": "We do not trust plain drawText with Bengali. Added text is shaped with HarfBuzz so conjuncts such as ক্ষ and জ্ঞ stay intact."
+        "body": "We do not trust plain drawText with Bengali. Added text uses OpenType shaping and an embedded Noto Sans Bengali font, so conjuncts such as ক্ষ and জ্ঞ stay intact."
       },
       "crossDevice": {
         "title": "One tab, any screen",
@@ -309,7 +309,7 @@
     "about": {
       "title": "What is FileDeck?",
       "p1": "FileDeck is a calm, ad-free collection of browser-based file tools. Small PDF, image, data and writing jobs in one place — without an account, a sign-up wall or a watermark.",
-      "p2": "Most work happens on your device. Only the AI tools send text, and they ask for clear permission first. English and Bengali are both first-class: the interface, the fonts and the PDF output."
+      "p2": "Most work happens on your device. Only the AI tools and the contact form send text, and each explains what leaves the device first. English and Bengali are both first-class: the interface, the fonts and the PDF output."
     },
     "trust": {
       "title": "Trust, in plain language",
@@ -319,8 +319,8 @@
         "body": "Processing happens in your browser, inside a Web Worker. An end-to-end test fails if any request carries file bytes during a tool run."
       },
       "ai": {
-        "title": "Only the AI route sends text",
-        "body": "A notice and one-click acknowledgement come first. The server does not log prompts or outputs and does not store results."
+        "title": "Only two routes send text",
+        "body": "AI requests and contact messages. The AI route asks for consent; the contact form sends your name, email and message to our inbox through Resend."
       },
       "cookies": {
         "title": "No tracking cookies",
@@ -342,7 +342,7 @@
       "cta": "Support the project",
       "note": "Optional. Every tool stays free for everyone."
     },
-    "statusBody": "Phase 4 is complete: 34 local tools, including PDF merge, compression, protection and editing, image resize, PDF text extraction, CSV and JSON conversion, ZIP archives, QR codes and legacy Bijoy conversion. Bengali shaping and the writing tools arrive in Phase 5."
+    "statusBody": "Phase 5 is complete: 34 local tools, including PDF merge, compression, protection and editing, image resize, PDF text extraction, CSV and JSON conversion, ZIP archives, QR codes and legacy Bijoy conversion. Bengali text is now shaped and embedded in PDFs. The writing tools arrive in Phase 6."
   },
   "Features": {
     "eyebrow": "Features",
@@ -392,7 +392,7 @@
     "items": {
       "upload": {
         "question": "Are my files uploaded to a server?",
-        "answer": "No. PDF, image, file and data tools run in your browser. There is no code path that sends the file to a server. Only the AI tools send text, and you approve that first."
+        "answer": "No. PDF, image, file and data tools run in your browser. There is no code path that sends the file to a server. Only AI text and contact messages leave the browser, and each is disclosed first."
       },
       "free": {
         "question": "Is FileDeck really free?",
@@ -408,7 +408,7 @@
       },
       "languages": {
         "question": "How good is the Bengali support?",
-        "answer": "The whole interface is available in Bengali. Bengali text added to PDFs is shaped with HarfBuzz, so conjuncts do not break. Text extraction from old PDFs that use legacy Bijoy fonts may still be limited."
+        "answer": "The whole interface is available in Bengali. Bengali text added to PDFs is shaped with OpenType layout and an embedded Noto Sans Bengali font, so conjuncts do not break. Text extraction from old PDFs that use legacy Bijoy fonts may still be limited."
       },
       "offline": {
         "question": "Does it work offline?",
@@ -428,7 +428,7 @@
       },
       "bengaliPdf": {
         "question": "Can I add Bengali text to a PDF?",
-        "answer": "Not yet. The current PDF editor uses Helvetica with WinAnsi and blocks Bengali so it cannot silently break conjuncts. HarfBuzz shaping and the embedded Noto Sans Bengali font arrive in Phase 5. Bijoy-to-Unicode conversion is already ready."
+        "answer": "Yes. The PDF editor and watermark tools shape Bengali with Noto Sans Bengali and embed it in the export, so conjuncts stay intact. Page numbers use Latin digits and Helvetica; Latin-only editor text also uses Helvetica. Bijoy-to-Unicode conversion is ready."
       },
       "office": {
         "question": "Can Word or Excel files be converted to PDF?",
@@ -444,7 +444,7 @@
       },
       "bugs": {
         "question": "How do I report a bug or request a tool?",
-        "answer": "Use the contact page to open an email draft. Tell us the browser, the file type and what happened. Please do not attach the file; if we need a sample, we will ask first."
+        "answer": "Use the contact page to send a message. Tell us the browser, the file type and what happened. The message goes through Resend; please do not attach the file. If we need a sample, we will ask first."
       }
     },
     "contactTitle": "Still stuck?",
@@ -462,7 +462,7 @@
       },
       "ai": {
         "title": "What leaves your device",
-        "body": "Only the AI tools. After you read a notice and consent, the text you typed is sent to the AI provider. We do not log prompts or outputs and do not store results. The provider's own policy applies."
+        "body": "Two things leave your device. The AI tools send the text you provide after a consent step. The contact form sends your name, email and message to our inbox through Resend. We do not log prompts, outputs or contact messages; the AI and email providers apply their own policies."
       },
       "csp": {
         "title": "Content Security Policy",
@@ -478,7 +478,7 @@
       },
       "logs": {
         "title": "Server logs",
-        "body": "Our host and the AI route may keep standard security logs: time, IP address, request type and status. File contents and AI prompts are not logged."
+        "body": "Our host, the AI route and Resend may keep standard security or delivery logs: time, IP address, request type and status. File contents, AI prompts and contact messages are not logged by FileDeck."
       },
       "disclosure": {
         "title": "Reporting a vulnerability",
@@ -512,9 +512,9 @@
       }
     },
     "buildTitle": "How it is being built",
-    "buildBody": "In phases, with tests. PDF work uses pdf-lib and pdf.js; shaping uses HarfBuzz; OCR uses Tesseract. All are MIT or Apache-2.0 licensed. MuPDF is AGPL and is deliberately not used. Every phase ends with lint, type checks, unit tests and a production build.",
+    "buildBody": "In phases, with tests. PDF work uses pdf-lib and pdf.js; Bengali shaping uses OpenType layout with Noto Sans Bengali; OCR will use Tesseract. All are MIT or OFL licensed. MuPDF is AGPL and is deliberately not used. Every phase ends with lint, type checks, unit tests and a production build.",
     "statusTitle": "Where it is now",
-    "statusBody": "Phase 4 is complete: 34 local tools, including PDF merge, compression, protection and editing, image resize, PDF text extraction, CSV and JSON conversion, ZIP archives, QR codes and legacy Bijoy conversion. Bengali shaping and the writing tools arrive in Phase 5.",
+    "statusBody": "Phase 5 is complete: 34 local tools, including PDF merge, compression, protection and editing, image resize, PDF text extraction, CSV and JSON conversion, ZIP archives, QR codes and legacy Bijoy conversion. Bengali text is now shaped and embedded in PDFs. The writing tools arrive in Phase 6.",
     "cta": "Browse the tools"
   },
   "Contact": {
@@ -522,7 +522,7 @@
     "title": "Tell us what broke",
     "intro": "Questions, bug reports, feature requests and privacy requests are all welcome. No account is needed.",
     "form": {
-      "title": "Open an email draft",
+      "title": "Send a message",
       "name": "Your name",
       "namePlaceholder": "Name",
       "email": "Your email",
@@ -533,6 +533,16 @@
       "messagePlaceholder": "What happened, and what did you expect?",
       "submit": "Open email draft",
       "hint": "This form does not send anything. It opens a draft in your email app so you can review it first.",
+      "send": "Send message",
+      "sending": "Sending…",
+      "sentTitle": "Message sent",
+      "sentBody": "Thanks. We will reply to the address you provided.",
+      "sendAnother": "Send another message",
+      "networkError": "The message could not be sent. Please try again.",
+      "rateLimited": "Too many messages. Please wait a few minutes.",
+      "tooLong": "That message is longer than the allowed limit.",
+      "unavailable": "Email sending is not configured yet.",
+      "apiHint": "This form sends your message to FileDeck through Resend. Do not include passwords or sensitive files.",
       "required": "Please fill in this field.",
       "invalidEmail": "Please enter a valid email address.",
       "unavailableTitle": "Contact details are being finalised",
@@ -549,7 +559,7 @@
     "sections": {
       "summary": {
         "title": "The short version",
-        "body": "FileDeck is built to keep your files on your device. We do not ask for an account, do not use tracking cookies and do not receive files from local tools."
+        "body": "FileDeck is built to keep your files on your device. We do not ask for an account, do not use tracking cookies and do not receive files from local tools. Only AI text and contact messages leave your device, and each is disclosed before sending."
       },
       "files": {
         "title": "Your files",
@@ -559,13 +569,17 @@
         "title": "AI tools",
         "body": "When you use an AI tool, the text you provide is sent to the AI provider. A notice and consent step come first. We do not log or store prompts or outputs. The provider's privacy policy also applies."
       },
+      "contact": {
+        "title": "Contact messages",
+        "body": "When you use the contact form, your name, email address, subject and message are sent to our server and delivered through Resend to our inbox. We use them only to reply and do not add you to a mailing list. Resend processes the message as our email provider, so its privacy policy also applies."
+      },
       "storage": {
         "title": "Local storage",
         "body": "Your browser stores your theme preference, AI acknowledgement and small UI state. These are not cookies and are not shared with other sites. Clearing site data removes them."
       },
       "logs": {
         "title": "Server logs",
-        "body": "Our hosting provider and AI route may keep standard security logs: time, IP address, request type and status. File contents and AI prompts are not logged by FileDeck."
+        "body": "Our hosting provider, the AI route and Resend may keep standard security or delivery logs: time, IP address, request type and status. File contents, AI prompts and contact messages are not logged by FileDeck."
       },
       "analytics": {
         "title": "Analytics",
@@ -573,7 +587,7 @@
       },
       "sharing": {
         "title": "Sharing",
-        "body": "We do not sell files or text. We use service providers such as hosting and the AI provider to run the service. There are no advertising networks."
+        "body": "We do not sell files or text. We use service providers such as hosting, the AI provider and Resend to run the service. There are no advertising networks."
       },
       "children": {
         "title": "Children",
@@ -581,7 +595,7 @@
       },
       "rights": {
         "title": "Your choices",
-        "body": "Because files stay on your device, there is no stored file for us to delete. You can clear local storage in your browser settings, and you can avoid the AI tools to keep all text on your device."
+        "body": "Because files stay on your device, there is no stored file for us to delete. You can clear local storage in your browser settings, avoid the AI tools and choose exactly what you send through the contact form."
       },
       "changes": {
         "title": "Changes",
@@ -651,7 +665,7 @@
       },
       "third": {
         "title": "Third parties",
-        "body": "There are no third-party analytics, advertising or social cookies. AI requests are made by our server, not by third-party scripts in your browser."
+        "body": "There are no third-party analytics, advertising or social cookies. AI requests and contact messages are sent by our server, not by third-party scripts in your browser."
       },
       "control": {
         "title": "How to clear it",
@@ -671,7 +685,7 @@
     "items": {
       "hosting": {
         "title": "Hosting",
-        "body": "Servers for the site and the AI route."
+        "body": "Servers for the site, the AI route and contact email delivery."
       },
       "ai": {
         "title": "AI credits",
@@ -723,7 +737,7 @@
       "wrongPassword": "That password did not open the PDF.",
       "outOfMemory": "This job ran out of memory. Try fewer pages or a smaller file.",
       "unsupported": "This document uses a feature this tool cannot change.",
-      "unsupportedText": "This text uses characters the built-in PDF fonts cannot draw yet.",
+      "unsupportedText": "This text needs characters the available PDF fonts cannot draw. Use Latin or Bengali text.",
       "invalidRange": "Enter page numbers that exist in this document.",
       "invalidOrder": "Use each page number once, within the document.",
       "noPages": "No pages would remain.",
@@ -868,7 +882,7 @@
       "dropHint": "Add diagonal or straight text with your chosen opacity.",
       "optionsTitle": "Watermark",
       "textLabel": "Watermark text",
-      "textHint": "Latin text is supported now. Bengali watermark fonts arrive in Phase 5.",
+      "textHint": "Latin text uses Helvetica. Bengali text uses the embedded Noto Sans Bengali font and is shaped before export.",
       "textPlaceholder": "For example: Draft or your company name",
       "textRequired": "Enter the watermark text.",
       "textTooLong": "Keep the watermark under 120 characters.",
@@ -1143,7 +1157,7 @@
       "wrongPassword": "That password did not open the PDF.",
       "outOfMemory": "This job ran out of memory. Try a smaller file.",
       "unsupported": "This input uses a feature this tool cannot change.",
-      "unsupportedText": "This text uses characters the built-in PDF fonts cannot draw yet.",
+      "unsupportedText": "This text needs characters the available PDF fonts cannot draw. Use Latin or Bengali text.",
       "invalidRange": "Enter a value inside the allowed range.",
       "invalidOrder": "The order or page number is not valid.",
       "noPages": "No pages would remain.",
@@ -1385,7 +1399,7 @@
     "resize": "Resize object",
     "newText": "Text",
     "textLayerWarning": "This page's text could not be matched safely to its PDF instructions, so existing text is read-only here. You can still add new objects.",
-    "bengaliNote": "Added PDF text currently uses a built-in Latin font. Bengali shaping arrives with the Phase 5 text engine; deleting existing text still works.",
+    "bengaliNote": "Bengali text is shaped with Noto Sans Bengali and embedded in the exported PDF. Latin-only text uses Helvetica.",
     "existingTextLabel": "Edit existing text: {text}",
     "cannotEditText": "Existing text cannot be edited safely on this page.",
     "imageError": "Use a PNG or JPEG image.",
@@ -1448,7 +1462,7 @@
       "wrongPassword": "That password did not open the PDF.",
       "outOfMemory": "This job ran out of memory. Try a smaller file.",
       "unsupported": "This input uses a feature this tool cannot change.",
-      "unsupportedText": "This text uses characters the built-in PDF fonts cannot draw yet.",
+      "unsupportedText": "This text needs characters the available PDF fonts cannot draw. Use Latin or Bengali text.",
       "invalidRange": "Enter a value inside the allowed range.",
       "invalidOrder": "The order or page number is not valid.",
       "noPages": "No pages would remain.",
@@ -1462,6 +1476,7 @@
       "emptyOutput": "There was nothing to write.",
       "failed": "The job stopped unexpectedly. Try again.",
       "invalidJsonAt": "JSON syntax error at line {line}, column {column}."
-    }
+    },
+    "unsupportedTextNote": "This text contains emoji or a script other than Latin or Bengali. Remove those characters to export, or use the text as an image."
   }
 }
