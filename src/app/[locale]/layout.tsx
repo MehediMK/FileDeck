@@ -24,7 +24,10 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
 
   return {
     metadataBase: new URL(site.url),
-    title: t('title'),
+    title: {
+      default: t('title'),
+      template: `%s · ${site.name}`,
+    },
     description: t('description'),
     applicationName: site.name,
     alternates: {

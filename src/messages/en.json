@@ -1,7 +1,45 @@
 {
   "Metadata": {
     "title": "FileDeck — private file tools that run in your browser",
-    "description": "Merge, edit, convert and understand your files without uploading them. Free, no sign-up, English and Bengali."
+    "description": "Merge, edit, convert and understand your files without uploading them. Free, no sign-up, English and Bengali.",
+    "pages": {
+      "features": {
+        "title": "Features",
+        "description": "Private PDF, image, data and writing tools that run in your browser, in English and Bengali."
+      },
+      "faq": {
+        "title": "Frequently asked questions",
+        "description": "Answers about privacy, file limits, Bengali support, AI tools and offline use."
+      },
+      "security": {
+        "title": "Security and privacy",
+        "description": "How FileDeck keeps files on your device, what the AI tools send, and how to report a vulnerability."
+      },
+      "about": {
+        "title": "About",
+        "description": "Why FileDeck exists, who it is for, and how it is being built."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Send a question, bug report or privacy request. No account needed."
+      },
+      "privacy": {
+        "title": "Privacy policy",
+        "description": "What FileDeck does with your files, text and local storage. Draft policy."
+      },
+      "terms": {
+        "title": "Terms of use",
+        "description": "The rules for using FileDeck. Draft terms."
+      },
+      "cookies": {
+        "title": "Cookies",
+        "description": "FileDeck uses no tracking cookies. What is stored locally and why."
+      },
+      "donation": {
+        "title": "Support FileDeck",
+        "description": "Help keep FileDeck free, private and ad-free."
+      }
+    }
   },
   "Chrome": {
     "skipToContent": "Skip to content",
@@ -10,22 +48,553 @@
     "themeLabel": "Change colour theme",
     "english": "English",
     "bengali": "বাংলা",
-    "privacyLine": "Files are processed on your device. No upload, no account."
+    "privacyLine": "Files are processed on your device. No upload, no account.",
+    "navLabel": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "nav": {
+      "tools": "Tools",
+      "features": "Features",
+      "faq": "FAQ",
+      "about": "About"
+    }
+  },
+  "Footer": {
+    "tagline": "Quiet tools for loud deadlines.",
+    "builtWith": "Built to keep your files where they belong.",
+    "explore": "Explore",
+    "legal": "Legal",
+    "support": "Support",
+    "features": "Features",
+    "faq": "FAQ",
+    "security": "Security",
+    "about": "About",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "cookies": "Cookies",
+    "contact": "Contact",
+    "donation": "Support the project",
+    "status": "Phase 1: bilingual shell and content are ready. The first tools arrive next."
+  },
+  "Common": {
+    "seeAllFaq": "See all questions",
+    "backHome": "Back to home",
+    "draft": "Draft — review with a lawyer before publishing.",
+    "lastUpdated": "Last updated: October 2026",
+    "contactCta": "Contact us",
+    "questionsTitle": "Still have questions?",
+    "supportCta": "Support the project",
+    "phase": "Phase",
+    "planned": "Planned",
+    "privacyShort": "Files stay on your device."
   },
   "Home": {
     "eyebrow": "Private by design",
     "title": "Your files stay on your device.",
     "subtitle": "Everyday PDF, image and data jobs, done in your browser instead of someone else's server.",
-    "promise1Title": "Nothing uploaded",
-    "promise1Body": "File tools run locally. There is no upload step and no account to create.",
-    "promise2Title": "Free and unlimited",
-    "promise2Body": "No paywall, no watermark and no daily limit on local tools.",
-    "promise3Title": "English and Bengali",
-    "promise3Body": "Switch the whole interface with one click, including Bengali PDF output.",
-    "foundationNote": "The toolkit is being built in phases. The bilingual shell, design tokens and privacy-first routing are ready."
+    "primaryCta": "See what is coming",
+    "secondaryCta": "How it works",
+    "status": "Phase 1 is ready: the bilingual shell and content pages. The first tools arrive in Phase 3.",
+    "card": {
+      "title": "This device is the whole pipeline",
+      "subtitle": "There is no upload step to disable. It does not exist.",
+      "badge": "No account · No watermark",
+      "step1Title": "Choose a file",
+      "step1Body": "Your browser reads it from disk. Nothing is sent anywhere.",
+      "step2Title": "Pick the job",
+      "step2Body": "Processing runs in a Web Worker on this device, with a live preview.",
+      "step3Title": "Download the result",
+      "step3Body": "A new file is created. The original is never modified."
+    },
+    "groups": {
+      "eyebrow": "The deck",
+      "title": "Four groups, one calm workspace",
+      "subtitle": "The catalogue opens in the next build. Here is the shape of it.",
+      "pdf": {
+        "name": "PDF",
+        "body": "Merge, split, compress, sign and edit documents without shipping them to a server.",
+        "examples": "Merge · Split · Compress · Edit",
+        "phase": "Phase 3"
+      },
+      "image": {
+        "name": "Image",
+        "body": "Resize, crop, convert and compress photos for forms, websites and applications.",
+        "examples": "Resize · Crop · Convert",
+        "phase": "Phase 3"
+      },
+      "write": {
+        "name": "Writing",
+        "body": "Draft and polish emails, essays and posts with clearly labelled AI help.",
+        "examples": "Rewrite · Summarise · Outline",
+        "phase": "Phase 6"
+      },
+      "file": {
+        "name": "Files and data",
+        "body": "Clean up CSV, JSON, text, archives and QR codes, all locally.",
+        "examples": "CSV ↔ JSON · ZIP · QR",
+        "phase": "Phase 4"
+      }
+    },
+    "promises": {
+      "eyebrow": "Four promises",
+      "title": "The claims are in the code",
+      "subtitle": "Not marketing lines — each one has an engineering decision behind it.",
+      "free": {
+        "title": "Free, no watermark",
+        "body": "No paywall, no daily limit and no logo stamped on your output."
+      },
+      "private": {
+        "title": "Nothing uploaded",
+        "body": "PDF, image and data tools run in the browser. Files never reach a server."
+      },
+      "unlimited": {
+        "title": "No artificial quota",
+        "body": "Your device is the only limit. We do not count how many files you process."
+      },
+      "bilingual": {
+        "title": "English and Bengali",
+        "body": "Switch the whole interface in one click, with correctly shaped Bengali PDF text."
+      }
+    },
+    "jobs": {
+      "eyebrow": "Popular jobs",
+      "title": "What people will start with",
+      "subtitle": "The first tools are being built in this order.",
+      "merge": {
+        "title": "Join two PDFs",
+        "meta": "PDF · Phase 3"
+      },
+      "photo": {
+        "title": "Shrink a photo for a form",
+        "meta": "Image · Phase 3"
+      },
+      "csv": {
+        "title": "Turn CSV into JSON",
+        "meta": "Data · Phase 4"
+      },
+      "qr": {
+        "title": "Make a QR code",
+        "meta": "File · Phase 4"
+      },
+      "email": {
+        "title": "Write a formal email",
+        "meta": "Writing · Phase 6"
+      },
+      "edit": {
+        "title": "Edit text inside a PDF",
+        "meta": "PDF · Phase 4"
+      }
+    },
+    "how": {
+      "eyebrow": "Three steps",
+      "title": "Choose, run, download",
+      "subtitle": "No upload screen, no queue, no account.",
+      "step1Title": "Drop a file or browse",
+      "step1Body": "Drag it in or use the mobile file picker. The file stays in your browser.",
+      "step2Title": "Pick the job and options",
+      "step2Body": "Adjust settings with a live preview. Heavy work runs in a Web Worker, so the page stays responsive.",
+      "step3Title": "Preview, then download",
+      "step3Body": "Check the size before and after, rename if you like, then save the new file."
+    },
+    "showcase": {
+      "eyebrow": "Why FileDeck",
+      "title": "Made for real deadlines",
+      "subtitle": "Designed around the small jobs students, office workers and freelancers do every week.",
+      "editor": {
+        "title": "An editor that respects the original",
+        "body": "Add text, images and shapes, or edit existing text. Pages you did not touch keep their content. Old text is removed, not hidden under a white box."
+      },
+      "privacy": {
+        "title": "Privacy you can inspect",
+        "body": "The Content Security Policy blocks third-party requests. Local tools have no network call at all; the AI route is the only exception, behind a clear notice."
+      },
+      "bengali": {
+        "title": "Bengali, shaped properly",
+        "body": "We do not trust plain drawText with Bengali. Added text is shaped with HarfBuzz so conjuncts such as ক্ষ and জ্ঞ stay intact."
+      },
+      "crossDevice": {
+        "title": "One tab, any screen",
+        "body": "From a 360px phone to a desktop, with 44px touch targets, keyboard navigation and dark mode. Installable as a PWA in a later phase."
+      }
+    },
+    "about": {
+      "title": "What is FileDeck?",
+      "p1": "FileDeck is a calm, ad-free collection of browser-based file tools. Small PDF, image, data and writing jobs in one place — without an account, a sign-up wall or a watermark.",
+      "p2": "Most work happens on your device. Only the AI tools send text, and they ask for clear permission first. English and Bengali are both first-class: the interface, the fonts and the PDF output."
+    },
+    "trust": {
+      "title": "Trust, in plain language",
+      "subtitle": "What we claim, and where the code backs it up.",
+      "local": {
+        "title": "Local tools never upload files",
+        "body": "Processing happens in your browser, inside a Web Worker. An end-to-end test fails if any request carries file bytes during a tool run."
+      },
+      "ai": {
+        "title": "Only the AI route sends text",
+        "body": "A notice and one-click acknowledgement come first. The server does not log prompts or outputs and does not store results."
+      },
+      "cookies": {
+        "title": "No tracking cookies",
+        "body": "Only your theme choice and AI acknowledgement live in your browser's local storage."
+      },
+      "watermark": {
+        "title": "No watermark, no account",
+        "body": "The output is your file. Every local tool works without creating an account."
+      }
+    },
+    "faq": {
+      "title": "Questions people ask",
+      "subtitle": "The most common questions about privacy, limits and Bengali.",
+      "cta": "Read all questions"
+    },
+    "donation": {
+      "title": "Keep it free and ad-free",
+      "body": "Hosting, fonts and AI credits cost money. If FileDeck saves you time, you can chip in. No feature is ever unlocked by paying.",
+      "cta": "Support the project",
+      "note": "Optional. Every tool stays free for everyone."
+    }
   },
-  "Footer": {
-    "tagline": "Quiet tools for loud deadlines.",
-    "builtWith": "Built to keep your files where they belong."
+  "Features": {
+    "eyebrow": "Features",
+    "title": "Small tools, serious privacy",
+    "intro": "One deck for the file jobs that interrupt your day, so you stop hunting for a different website every time.",
+    "items": {
+      "local": {
+        "title": "The file never leaves the tab",
+        "body": "PDF, image, ZIP and data conversion run in your browser. There is no upload path in the default flow."
+      },
+      "editor": {
+        "title": "Edit the page, not a screenshot",
+        "body": "Add text, images, shapes and highlights to a PDF. When you edit existing text, the old content is removed from the file rather than covered with a white box."
+      },
+      "images": {
+        "title": "Everyday image work",
+        "body": "Resize, crop, rotate, convert and compress photos with form upload limits in mind."
+      },
+      "data": {
+        "title": "A bench for files and data",
+        "body": "CSV to JSON, JSON to CSV, ZIP, hashes, Base64, word counts and QR codes — quick tools for small jobs."
+      },
+      "bengali": {
+        "title": "Bengali from the start",
+        "body": "Interface, reading direction and PDF shaping are all built for Bengali, not added as an afterthought."
+      },
+      "free": {
+        "title": "Free, without the usual limits",
+        "body": "No paywall, watermark or daily limit on local tools. AI tools have a reasonable limit because they cost money to run."
+      },
+      "devices": {
+        "title": "From 360px to desktop",
+        "body": "Mobile-first layouts, 44px touch targets, keyboard navigation and light and dark themes."
+      },
+      "pwa": {
+        "title": "A toolkit within reach",
+        "body": "An installable PWA with an offline shell arrives in the final phase, so the tools open quickly next time."
+      }
+    },
+    "closing": "See how the build is progressing on the about page.",
+    "cta": "Read about the project"
+  },
+  "Faq": {
+    "eyebrow": "FAQ",
+    "title": "Frequently asked questions",
+    "intro": "Straight answers about files, privacy, limits and Bengali support. If something is still unclear, ask us.",
+    "items": {
+      "upload": {
+        "question": "Are my files uploaded to a server?",
+        "answer": "No. PDF, image, file and data tools run in your browser. There is no code path that sends the file to a server. Only the AI tools send text, and you approve that first."
+      },
+      "free": {
+        "question": "Is FileDeck really free?",
+        "answer": "Yes. Local tools have no sign-up, paywall or watermark. AI tools may have a daily limit to control cost, but they do not require payment."
+      },
+      "account": {
+        "question": "Do I need an account?",
+        "answer": "No. There is no account, email address or password. Your settings live only in your browser's local storage."
+      },
+      "ai": {
+        "question": "What is sent when I use an AI tool?",
+        "answer": "Only the text you provide. Not your images or PDFs. You see a notice and give one-click consent before the first run. We do not log prompts or store results."
+      },
+      "languages": {
+        "question": "How good is the Bengali support?",
+        "answer": "The whole interface is available in Bengali. Bengali text added to PDFs is shaped with HarfBuzz, so conjuncts do not break. Text extraction from old PDFs that use legacy Bijoy fonts may still be limited."
+      },
+      "offline": {
+        "question": "Does it work offline?",
+        "answer": "Once a tool has loaded, local work can continue without a network connection. The installable PWA and offline cache arrive in Phase 8. AI tools always need the internet."
+      },
+      "limits": {
+        "question": "What is the file size limit?",
+        "answer": "There is no artificial limit. The real limit is your browser's memory. Large files trigger a warning first, and an out-of-memory failure stops with a plain-language message."
+      },
+      "watermark": {
+        "question": "Will my output have a watermark?",
+        "answer": "No. We do not add a watermark, branding bar or logo to any output."
+      },
+      "editor": {
+        "question": "Can I really edit text inside a PDF?",
+        "answer": "Yes, within honest limits. We read text runs with position, font and colour, then rewrite only the content you touched. Unknown or complex fonts fall back to a close standard font and the UI tells you which one."
+      },
+      "bengaliPdf": {
+        "question": "Can I add Bengali text to a PDF?",
+        "answer": "Yes, with shaping. Plain drawText does not handle Bengali conjuncts, so added text is shaped with HarfBuzz and drawn with an embedded Noto Sans Bengali font."
+      },
+      "office": {
+        "question": "Can Word or Excel files be converted to PDF?",
+        "answer": "High-fidelity Office conversion is not feasible fully in the browser. Those tools are deliberately left out; if a server-side option is added later, it will be disclosed clearly. CSV to Excel data tools are feasible and planned."
+      },
+      "tracking": {
+        "question": "What do you track?",
+        "answer": "No tracking cookies, fingerprinting or advertising. Standard hosting logs such as IP address and time may exist for security, never the content of your files."
+      },
+      "mobile": {
+        "question": "Does it work on a phone?",
+        "answer": "Yes. Layouts work from 360px wide, with 44px touch targets. Very large files can exhaust mobile memory faster, so the size warning matters more there."
+      },
+      "bugs": {
+        "question": "How do I report a bug or request a tool?",
+        "answer": "Use the contact page to open an email draft. Tell us the browser, the file type and what happened. Please do not attach the file; if we need a sample, we will ask first."
+      }
+    },
+    "contactTitle": "Still stuck?",
+    "contactBody": "Send the browser, the file type and what you expected. No account is needed.",
+    "contactCta": "Contact us"
+  },
+  "Security": {
+    "eyebrow": "Security",
+    "title": "Security and privacy",
+    "intro": "By default, FileDeck does not upload your files. This page explains the exceptions and the parts you should not take on trust.",
+    "sections": {
+      "local": {
+        "title": "Where your files go",
+        "body": "Local tools read the file into browser memory, process it in a Web Worker and produce a download. Our server never receives the file."
+      },
+      "ai": {
+        "title": "What leaves your device",
+        "body": "Only the AI tools. After you read a notice and consent, the text you typed is sent to the AI provider. We do not log prompts or outputs and do not store results. The provider's own policy applies."
+      },
+      "csp": {
+        "title": "Content Security Policy",
+        "body": "A strict CSP blocks third-party scripts, fonts, frames and network requests. Fonts and PDF cmaps are self-hosted, so rendering does not depend on a CDN."
+      },
+      "storage": {
+        "title": "Accounts, cookies and storage",
+        "body": "There are no accounts. There are no tracking cookies. Only your theme choice, AI acknowledgement and small UI state are kept in local storage in your browser."
+      },
+      "limits": {
+        "title": "Limits and reality",
+        "body": "Browser extensions, old browsers and very large files can cause problems. We do not hide limits: large files trigger a warning, and failures produce a clear message instead of a silent freeze."
+      },
+      "logs": {
+        "title": "Server logs",
+        "body": "Our host and the AI route may keep standard security logs: time, IP address, request type and status. File contents and AI prompts are not logged."
+      },
+      "disclosure": {
+        "title": "Reporting a vulnerability",
+        "body": "If you find a security problem, contact us with the details. Do not attach files or personal data. We will respond as quickly as we can; there is no bug bounty programme yet."
+      }
+    }
+  },
+  "About": {
+    "eyebrow": "About",
+    "title": "A quiet toolkit, built in the open",
+    "intro": "FileDeck is an independent project for fast file jobs where privacy is not an optional feature.",
+    "whyTitle": "Why it exists",
+    "whyBody": "Students, office workers and freelancers get stuck on small file jobs every week: joining two PDFs, shrinking a photo for a form, changing a data format. Many sites turn those jobs into an upload, an account and a watermark. FileDeck takes the opposite path: do the work where the file already is.",
+    "principlesTitle": "The principles we do not compromise on",
+    "principles": {
+      "privacy": {
+        "title": "Privacy by default",
+        "body": "Do the work on the device whenever it is possible. When it is not, say so before anything leaves the browser."
+      },
+      "honesty": {
+        "title": "Limits are documented",
+        "body": "What a tool cannot do belongs in the UI and the docs, not in a support email after it fails."
+      },
+      "language": {
+        "title": "Bengali is first-class",
+        "body": "Interface copy, fonts and shaping are tested separately. Translation is not a machine pass over English."
+      },
+      "access": {
+        "title": "Available to everyone",
+        "body": "Free, no account, from a 360px phone to a desktop, with keyboard support and dark mode."
+      }
+    },
+    "buildTitle": "How it is being built",
+    "buildBody": "In phases, with tests. PDF work uses pdf-lib and pdf.js; shaping uses HarfBuzz; OCR uses Tesseract. All are MIT or Apache-2.0 licensed. MuPDF is AGPL and is deliberately not used. Every phase ends with lint, type checks, unit tests and a production build.",
+    "statusTitle": "Where it is now",
+    "statusBody": "Phase 1 is complete: the bilingual shell and content pages. Next come the tool framework, PDF and image tools, data tools and the PDF editor.",
+    "cta": "See what is coming"
+  },
+  "Contact": {
+    "eyebrow": "Contact",
+    "title": "Tell us what broke",
+    "intro": "Questions, bug reports, feature requests and privacy requests are all welcome. No account is needed.",
+    "form": {
+      "title": "Open an email draft",
+      "name": "Your name",
+      "namePlaceholder": "Name",
+      "email": "Your email",
+      "emailPlaceholder": "you@example.com",
+      "subject": "Subject",
+      "subjectPlaceholder": "What is this about?",
+      "message": "Message",
+      "messagePlaceholder": "What happened, and what did you expect?",
+      "submit": "Open email draft",
+      "hint": "This form does not send anything. It opens a draft in your email app so you can review it first.",
+      "required": "Please fill in this field.",
+      "invalidEmail": "Please enter a valid email address.",
+      "unavailableTitle": "Contact details are being finalised",
+      "unavailableBody": "The contact address will be added before launch. Please check back for the next update."
+    },
+    "privacyNote": "Do not include passwords, documents or sensitive files in your message. If we need a sample, we will ask first.",
+    "asideTitle": "Before you send",
+    "responseNote": "We aim to reply within a few working days. FileDeck is a small project, so thank you for your patience."
+  },
+  "Privacy": {
+    "eyebrow": "Privacy",
+    "title": "Privacy policy",
+    "intro": "This policy explains what FileDeck does with your files, text and browser storage. It is written to match the code, not to describe an aspiration.",
+    "sections": {
+      "summary": {
+        "title": "The short version",
+        "body": "FileDeck is built to keep your files on your device. We do not ask for an account, do not use tracking cookies and do not receive files from local tools."
+      },
+      "files": {
+        "title": "Your files",
+        "body": "PDF, image, ZIP and data tools run in your browser. Files are not uploaded to or stored on our servers. Unless you download a result, it exists only in your tab's memory."
+      },
+      "ai": {
+        "title": "AI tools",
+        "body": "When you use an AI tool, the text you provide is sent to the AI provider. A notice and consent step come first. We do not log or store prompts or outputs. The provider's privacy policy also applies."
+      },
+      "storage": {
+        "title": "Local storage",
+        "body": "Your browser stores your theme preference, AI acknowledgement and small UI state. These are not cookies and are not shared with other sites. Clearing site data removes them."
+      },
+      "logs": {
+        "title": "Server logs",
+        "body": "Our hosting provider and AI route may keep standard security logs: time, IP address, request type and status. File contents and AI prompts are not logged by FileDeck."
+      },
+      "analytics": {
+        "title": "Analytics",
+        "body": "There is no analytics at present. If cookieless, privacy-friendly analytics are added later, this policy will be updated first and the change will be disclosed on the site."
+      },
+      "sharing": {
+        "title": "Sharing",
+        "body": "We do not sell files or text. We use service providers such as hosting and the AI provider to run the service. There are no advertising networks."
+      },
+      "children": {
+        "title": "Children",
+        "body": "FileDeck is not directed at children and has no accounts. We do not knowingly collect personal information from children."
+      },
+      "rights": {
+        "title": "Your choices",
+        "body": "Because files stay on your device, there is no stored file for us to delete. You can clear local storage in your browser settings, and you can avoid the AI tools to keep all text on your device."
+      },
+      "changes": {
+        "title": "Changes",
+        "body": "If this policy changes, the date will be updated and significant changes will be announced on the site. This draft will be reviewed with a lawyer before launch."
+      }
+    }
+  },
+  "Terms": {
+    "eyebrow": "Terms",
+    "title": "Terms of use",
+    "intro": "These terms cover your use of FileDeck. They are a draft and will be reviewed before public launch.",
+    "sections": {
+      "acceptance": {
+        "title": "Acceptance",
+        "body": "By using FileDeck, you agree to these terms. If you do not agree, please do not use the site."
+      },
+      "service": {
+        "title": "The service",
+        "body": "FileDeck provides browser-based file tools and limited AI writing help. The service is free, but uptime and specific results are not guaranteed."
+      },
+      "warranty": {
+        "title": "No warranty",
+        "body": "The service is provided as is. We do not warrant that a tool will be suitable for a particular job, accurate or free of defects."
+      },
+      "use": {
+        "title": "Acceptable use",
+        "body": "Do not use FileDeck to process illegal or harmful content, or content that violates someone else's rights. Do not use the AI tools for harassment, fraud or generating malicious code."
+      },
+      "files": {
+        "title": "Your files and content",
+        "body": "You keep ownership of your files. We claim no rights over them. Local outputs are created on your device. Keep a copy of important originals."
+      },
+      "ai": {
+        "title": "AI output",
+        "body": "AI results can be wrong. Verify them before publishing or relying on them. AI output is not professional advice."
+      },
+      "liability": {
+        "title": "Limitation of liability",
+        "body": "To the extent the law allows, we are not liable for data loss, incorrect output or interruption of the service. Keep backups of important files."
+      },
+      "changes": {
+        "title": "Changes",
+        "body": "We may change features and these terms. Significant changes will be announced on the site; continuing to use FileDeck means you accept the updated terms."
+      },
+      "law": {
+        "title": "Governing law",
+        "body": "The governing law and jurisdiction will be confirmed before launch. This draft requires legal review."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "Questions about these terms can be sent through the contact page."
+      }
+    }
+  },
+  "Cookies": {
+    "eyebrow": "Cookies",
+    "title": "Cookies and local storage",
+    "intro": "FileDeck does not use tracking cookies. This page lists the small pieces of data your browser may keep.",
+    "sections": {
+      "none": {
+        "title": "No tracking cookies",
+        "body": "We do not use advertising, analytics or tracking cookies. There is no cookie banner because there is nothing to opt into."
+      },
+      "local": {
+        "title": "What we store locally",
+        "body": "We use local storage for your theme choice, your AI acknowledgement and small UI state. The key filedeck-theme holds only light or dark."
+      },
+      "third": {
+        "title": "Third parties",
+        "body": "There are no third-party analytics, advertising or social cookies. AI requests are made by our server, not by third-party scripts in your browser."
+      },
+      "control": {
+        "title": "How to clear it",
+        "body": "Use your browser's site data settings to remove local storage. The theme returns to the system default and AI tools will ask for consent again."
+      },
+      "changes": {
+        "title": "Changes",
+        "body": "If our storage practices change, this page and its date will be updated before the change takes effect."
+      }
+    }
+  },
+  "Donation": {
+    "eyebrow": "Support",
+    "title": "Keep the deck free",
+    "intro": "FileDeck has no ads, paywall or tracking. If it saves you time, you can help cover hosting and AI credits.",
+    "whereTitle": "Where the money goes",
+    "items": {
+      "hosting": {
+        "title": "Hosting",
+        "body": "Servers for the site and the AI route."
+      },
+      "ai": {
+        "title": "AI credits",
+        "body": "The provider cost behind the free AI tools."
+      },
+      "quality": {
+        "title": "Quality",
+        "body": "Fonts, test devices and browser testing."
+      }
+    },
+    "noteTitle": "What will never change",
+    "noteBody": "Donations never unlock features. Every tool stays available to everyone on the same terms.",
+    "cta": "Support the project",
+    "unavailable": "The support link is not ready yet. This page is optional; every tool will stay free."
   }
 }

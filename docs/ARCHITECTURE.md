@@ -26,16 +26,18 @@ uses them, so early installs stay small.
 - `src/i18n/request.ts` resolves the locale with `next/root-params` (Next 16.3+) and loads
   `src/messages/{locale}.json`. There is no runtime translation service.
 - UI copy must come from message files. Brand names and URLs live in `src/config/site.ts`.
+- Every content page builds metadata from `Metadata.pages.<key>` via `contentMetadata()`
+  in `src/lib/seo.ts`, which adds canonical and en/bn/x-default alternates.
 
 ## Boundaries
 
 ```
 src/
   app/            routes, layouts, metadata, the future /api/ai handler
-  components/     shared shell pieces and, later, the tool-page frame
-  config/         product constants (name, URLs, limits)
+  components/     shared shell, page header, FAQ list, legal frame, contact form
+  config/         product constants (name, URLs, contact email) and nav items
   i18n/           routing, navigation wrappers, request config
-  lib/            pure helpers (contrast, downloads, file naming, ...)
+  lib/            pure helpers (contrast, mailto, SEO alternates)
   messages/       en.json, bn.json
   tools/          (Phase 2+) typed registry + one module per tool
   workers/        (Phase 2+) Web Worker entry points
@@ -81,10 +83,17 @@ limits, a timeout and streaming, and never logs prompt bodies.
 - Dark mode is class-based (`html.dark`) with a pre-hydration script; the toggle is
   CSS-driven so it has no hydration mismatch.
 - Touch targets are 44 px. Layouts are checked at 360 px.
+- Bengali headings get a taller line box than Tailwind's display defaults; the rule lives
+  outside `@layer base` so it wins over `text-*` utilities.
 
-## Known Phase 0 limits
+## Known Phase 1 limits
 
-- No tool registry yet (Phase 2) and no file processing (Phases 3–4).
+- No tool registry yet (Phase 2) and no file processing (Phases 3–4). The home page
+  labels tool groups and popular jobs as planned instead of faking counts or links.
 - The CSP allows `'unsafe-inline'` for scripts/styles until a nonce pipeline is added in
   the Phase 8 security pass. This is tracked, not forgotten.
 - Fonts currently use a system stack. Noto Sans Bengali will be self-hosted in Phase 5.
+- The contact form needs `NEXT_PUBLIC_CONTACT_EMAIL`; without it the page explains that
+  the address is being finalised. The donation card is hidden until
+  `NEXT_PUBLIC_DONATION_URL` is set.
+- Privacy, terms and cookies are drafts and say so on the page. They need legal review.

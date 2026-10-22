@@ -1,8 +1,10 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { navItems } from '@/config/nav';
 import { site } from '@/config/site';
 import { LanguageSwitcher } from './language-switcher';
 import { Logo } from './logo';
+import { MobileNav } from './mobile-nav';
 import { ThemeToggle } from './theme-toggle';
 
 export async function SiteHeader() {
@@ -19,9 +21,23 @@ export async function SiteHeader() {
           <Logo className="size-8 text-primary" />
           <span className="text-lg font-semibold tracking-tight">{site.name}</span>
         </Link>
+
+        <nav aria-label={t('navLabel')} className="hidden items-center gap-1 md:flex">
+          {navItems.map((item) => (
+            <Link
+              key={item.key}
+              href={item.href}
+              className="inline-flex min-h-11 items-center rounded-control px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-strong hover:text-foreground"
+            >
+              {t(`nav.${item.key}`)}
+            </Link>
+          ))}
+        </nav>
+
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
           <ThemeToggle />
+          <MobileNav />
         </div>
       </div>
     </header>

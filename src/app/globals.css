@@ -114,6 +114,14 @@
   --color-ring: var(--ring);
 }
 
+/*
+ * Bengali headings need a taller line box than Tailwind's display-size
+ * defaults. Unlayered on purpose so it wins over text-* utilities.
+ */
+html[lang='bn'] :is(h1, h2, h3) {
+  line-height: 1.45;
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;

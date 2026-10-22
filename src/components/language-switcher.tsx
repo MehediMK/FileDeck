@@ -20,8 +20,9 @@ export function LanguageSwitcher() {
   const label = target === 'bn' ? t('bengali') : t('english');
 
   function switchLocale() {
+    const hash = window.location.hash;
     startTransition(() => {
-      router.replace(pathname, { locale: target });
+      router.replace(`${pathname}${hash}`, { locale: target });
     });
   }
 

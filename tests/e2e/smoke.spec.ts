@@ -43,15 +43,17 @@ test.describe('bilingual shell', () => {
     await expect(page.locator('html')).toHaveClass(/dark/);
   });
 
-  test('lays out at 360px without horizontal scrolling', async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 740 });
-    await page.goto('/en');
+  for (const path of ['/en', '/en/faq', '/en/contact', '/en/privacy', '/bn']) {
+    test(`lays out ${path} at 360px without horizontal scrolling`, async ({ page }) => {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await page.goto(path);
 
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(1);
-  });
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(1);
+    });
+  }
 
   test('health endpoint responds without a locale prefix', async ({ request }) => {
     const response = await request.get('/api/health');
