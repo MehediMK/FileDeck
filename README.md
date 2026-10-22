@@ -58,8 +58,8 @@ The first Playwright run needs browsers: `npx playwright install chromium webkit
 - No third-party runtime origins. CSP is `default-src 'self'`.
 - Never invent package APIs; check the installed types before use.
 
-See `docs/ARCHITECTURE.md`, `docs/ADDING_A_TOOL.md`, `docs/LIMITATIONS.md` and
-`docs/DEPENDENCIES.md`.
+See `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/ADDING_A_TOOL.md`,
+`docs/LIMITATIONS.md` and `docs/DEPENDENCIES.md`.
 
 ## Placeholders still to confirm
 
