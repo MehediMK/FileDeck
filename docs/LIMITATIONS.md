@@ -2,6 +2,19 @@
 
 Honest limits, by area. This file is updated with every tool phase.
 
+## Word count (ready)
+
+- Accepts TXT, Markdown, CSV, JSON, LOG and TSV up to **5 MB**, or pasted text.
+- The live preview is skipped above 200,000 characters to keep the main thread responsive;
+  the worker still analyses the full text.
+- Characters are counted as Unicode code points, not grapheme clusters. Combining marks
+  count separately.
+- Paragraphs are separated by line breaks. A sentence ends at `.`, `!`, `?` or `।`; text
+  with no sentence punctuation counts as one sentence.
+- Reading time assumes 200 words per minute and is an estimate, not a promise.
+- Counting runs locally in a Web Worker. The report is generated in the browser; no file
+  or text is uploaded.
+
 ## PDF
 
 - **Text editing fidelity.** Editing existing PDF text means rewriting content-stream

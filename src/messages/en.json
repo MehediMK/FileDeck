@@ -7,6 +7,10 @@
         "title": "Features",
         "description": "Private PDF, image, data and writing tools that run in your browser, in English and Bengali."
       },
+      "tools": {
+        "title": "All tools",
+        "description": "Browse every private PDF, image, writing and file tool. Local tools run in your browser; AI tools ask first."
+      },
       "faq": {
         "title": "Frequently asked questions",
         "description": "Answers about privacy, file limits, Bengali support, AI tools and offline use."
@@ -74,7 +78,7 @@
     "cookies": "Cookies",
     "contact": "Contact",
     "donation": "Support the project",
-    "status": "Phase 1: bilingual shell and content are ready. The first tools arrive next."
+    "status": "Phase 2: the tool catalogue, search and the first working tool are ready."
   },
   "Common": {
     "seeAllFaq": "See all questions",
@@ -88,13 +92,118 @@
     "planned": "Planned",
     "privacyShort": "Files stay on your device."
   },
+  "Tools": {
+    "eyebrow": "Tool catalogue",
+    "title": "Every tool, one calm deck",
+    "intro": "Browse the deck across PDF, image, writing and files. Ready tools open now; tools still in development show their phase.",
+    "tabsLabel": "Filter tools by group",
+    "all": "All",
+    "groups": {
+      "pdf": "PDF",
+      "image": "Image",
+      "write": "Writing",
+      "file": "Files and data"
+    },
+    "searchLabel": "Search the catalogue",
+    "searchPlaceholder": "Search by tool or job…",
+    "clearSearch": "Clear search",
+    "results": "{count, plural, one {# tool} other {# tools}}",
+    "noResultsTitle": "No tools match that search",
+    "noResultsBody": "Try a shorter word, or clear the filters to see the whole deck.",
+    "clearFilters": "Clear filters",
+    "ready": "Ready now",
+    "phase": "Phase {phase}",
+    "openTool": "Open tool",
+    "inDevelopment": "In development",
+    "aiBadge": "AI",
+    "aiHint": "Sends text to an AI provider only after you consent.",
+    "note": "Local tools run in your browser. AI tools are marked and ask for consent before any text leaves your device."
+  },
+  "ToolPage": {
+    "breadcrumbLabel": "Breadcrumb",
+    "breadcrumbHome": "Home",
+    "breadcrumbTools": "All tools",
+    "ready": "Ready now",
+    "phase": "Phase {phase}",
+    "privacyLocal": "This tool runs on your device. Files are not uploaded.",
+    "privacyAi": "This tool sends the text you enter to an AI provider after you consent.",
+    "loading": "Getting the tool ready…",
+    "loadingHint": "Loading only the code this tool needs.",
+    "related": "Related tools",
+    "backToTools": "See all tools"
+  },
+  "Search": {
+    "label": "Search",
+    "placeholder": "Search tools…",
+    "close": "Close search",
+    "popularTitle": "Popular tools",
+    "resultsLabel": "Results",
+    "noResults": "No tools match “{query}”.",
+    "noResultsHint": "Try a shorter word, or browse the full catalogue.",
+    "startTyping": "Start typing to search.",
+    "hint": "Use ↑ ↓ to move and Enter to open.",
+    "viewAll": "See all tools",
+    "inDevelopment": "Phase {phase} · in development"
+  },
+  "WordCount": {
+    "dropTitle": "Drop a text file here",
+    "dropHint": "TXT, Markdown, CSV, JSON or LOG, up to 5 MB.",
+    "chooseFile": "Choose file",
+    "dropActive": "Release to add the file",
+    "orPaste": "or paste text",
+    "pasteLabel": "Paste text",
+    "pastePlaceholder": "Paste an article, a draft or a few lines…",
+    "usePaste": "Use this text",
+    "pastedText": "Pasted text",
+    "sourceLabel": "Source",
+    "optionsTitle": "Choose what to count",
+    "optionsHint": "The preview updates as you change the selection.",
+    "needOption": "Choose at least one count.",
+    "run": "Analyse text",
+    "chooseAnother": "Choose another file",
+    "previewTitle": "Live preview",
+    "previewTooLarge": "This text is large, so the preview is skipped. Run the count to see the full result.",
+    "previewHint": "The final count runs in a Web Worker on this device.",
+    "workingTitle": "Counting on this device…",
+    "workingHint": "The page stays responsive while the worker runs.",
+    "cancel": "Cancel",
+    "doneTitle": "Counts ready",
+    "download": "Download report",
+    "startOver": "Start over",
+    "readingTime": "About {minutes} min read",
+    "privacy": "Your text never leaves this device.",
+    "errorTitle": "That did not work",
+    "retry": "Try again",
+    "options": {
+      "words": "Words",
+      "characters": "Characters",
+      "charactersNoSpaces": "Characters without spaces",
+      "sentences": "Sentences",
+      "paragraphs": "Paragraphs"
+    },
+    "errors": {
+      "wrongType": "That file type is not text. Choose TXT, MD, CSV, JSON or LOG.",
+      "tooLarge": "This file is larger than 5 MB. Try a smaller file or paste just the part you need.",
+      "empty": "That file is empty.",
+      "unreadable": "The file could not be read. Try again or paste the text.",
+      "failed": "The count stopped unexpectedly. Try again."
+    },
+    "report": {
+      "heading": "FileDeck — Word count",
+      "file": "File",
+      "generated": "Generated",
+      "readingTime": "Estimated reading time",
+      "minutes": "{minutes} min",
+      "note": "Counted locally in your browser. No file left your device."
+    }
+  },
   "Home": {
     "eyebrow": "Private by design",
     "title": "Your files stay on your device.",
     "subtitle": "Everyday PDF, image and data jobs, done in your browser instead of someone else's server.",
-    "primaryCta": "See what is coming",
+    "primaryCta": "Browse the tools",
     "secondaryCta": "How it works",
-    "status": "Phase 1 is ready: the bilingual shell and content pages. The first tools arrive in Phase 3.",
+    "status": "Phase 2 is ready: the catalogue, search and a working word counter. Local tools run in your browser.",
     "card": {
       "title": "This device is the whole pipeline",
       "subtitle": "There is no upload step to disable. It does not exist.",
@@ -109,7 +218,8 @@
     "groups": {
       "eyebrow": "The deck",
       "title": "Four groups, one calm workspace",
-      "subtitle": "The catalogue opens in the next build. Here is the shape of it.",
+      "subtitle": "Every group has a home now. Ready tools open today; the rest show the phase they arrive in.",
+      "toolCount": "{count, plural, one {# tool} other {# tools}}",
       "pdf": {
         "name": "PDF",
         "body": "Merge, split, compress, sign and edit documents without shipping them to a server.",
@@ -156,34 +266,13 @@
         "body": "Switch the whole interface in one click, with correctly shaped Bengali PDF text."
       }
     },
-    "jobs": {
-      "eyebrow": "Popular jobs",
-      "title": "What people will start with",
-      "subtitle": "The first tools are being built in this order.",
-      "merge": {
-        "title": "Join two PDFs",
-        "meta": "PDF · Phase 3"
-      },
-      "photo": {
-        "title": "Shrink a photo for a form",
-        "meta": "Image · Phase 3"
-      },
-      "csv": {
-        "title": "Turn CSV into JSON",
-        "meta": "Data · Phase 4"
-      },
-      "qr": {
-        "title": "Make a QR code",
-        "meta": "File · Phase 4"
-      },
-      "email": {
-        "title": "Write a formal email",
-        "meta": "Writing · Phase 6"
-      },
-      "edit": {
-        "title": "Edit text inside a PDF",
-        "meta": "PDF · Phase 4"
-      }
+    "popular": {
+      "eyebrow": "Popular tools",
+      "title": "Start with something real",
+      "subtitle": "Word count is ready now. These are the jobs people reach for most; each card shows its phase.",
+      "all": "All",
+      "filterLabel": "Filter popular tools by group",
+      "empty": "Nothing in this group yet. Try another group."
     },
     "how": {
       "eyebrow": "Three steps",
@@ -424,8 +513,8 @@
     "buildTitle": "How it is being built",
     "buildBody": "In phases, with tests. PDF work uses pdf-lib and pdf.js; shaping uses HarfBuzz; OCR uses Tesseract. All are MIT or Apache-2.0 licensed. MuPDF is AGPL and is deliberately not used. Every phase ends with lint, type checks, unit tests and a production build.",
     "statusTitle": "Where it is now",
-    "statusBody": "Phase 1 is complete: the bilingual shell and content pages. Next come the tool framework, PDF and image tools, data tools and the PDF editor.",
-    "cta": "See what is coming"
+    "statusBody": "Phase 2 is complete: the typed tool registry, catalogue, search and the first working tool (word count). Next come the PDF and image tools.",
+    "cta": "Browse the tools"
   },
   "Contact": {
     "eyebrow": "Contact",

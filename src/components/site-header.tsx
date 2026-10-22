@@ -1,14 +1,19 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { navItems } from '@/config/nav';
 import { site } from '@/config/site';
+import { toAppLocale } from '@/i18n/locale';
+import { buildSearchIndex } from '@/tools/search';
 import { LanguageSwitcher } from './language-switcher';
 import { Logo } from './logo';
 import { MobileNav } from './mobile-nav';
+import { SearchDialog } from './search-dialog';
 import { ThemeToggle } from './theme-toggle';
 
 export async function SiteHeader() {
   const t = await getTranslations('Chrome');
+  const locale = toAppLocale(await getLocale());
+  const searchTools = buildSearchIndex(locale);
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur">
@@ -35,6 +40,7 @@ export async function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <SearchDialog tools={searchTools} />
           <LanguageSwitcher />
           <ThemeToggle />
           <MobileNav />

@@ -43,7 +43,15 @@ test.describe('bilingual shell', () => {
     await expect(page.locator('html')).toHaveClass(/dark/);
   });
 
-  for (const path of ['/en', '/en/faq', '/en/contact', '/en/privacy', '/bn']) {
+  for (const path of [
+    '/en',
+    '/en/tools',
+    '/en/tools/word-count',
+    '/en/faq',
+    '/en/contact',
+    '/en/privacy',
+    '/bn',
+  ]) {
     test(`lays out ${path} at 360px without horizontal scrolling`, async ({ page }) => {
       await page.setViewportSize({ width: 360, height: 740 });
       await page.goto(path);

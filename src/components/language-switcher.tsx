@@ -30,13 +30,13 @@ export function LanguageSwitcher() {
     <button
       type="button"
       onClick={switchLocale}
-      aria-label={t('languageLabel')}
+      aria-label={`${t('languageLabel')}: ${label}`}
       lang={target}
       disabled={pending}
-      className="inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-control border border-border bg-card px-3 text-sm font-medium text-foreground transition-colors hover:bg-surface-strong disabled:opacity-60"
+      className="inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-control border border-border bg-card px-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-strong disabled:opacity-60 sm:px-3"
     >
       <GlobeIcon />
-      <span>{label}</span>
+      <span className="hidden sm:inline">{label}</span>
     </button>
   );
 }

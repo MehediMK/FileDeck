@@ -53,7 +53,7 @@ export default async function AboutPage() {
         </section>
       </div>
 
-      <ButtonLink href="/#popular-jobs" className="mt-8">
+      <ButtonLink href="/tools" className="mt-8">
         {t('cta')}
       </ButtonLink>
     </div>

@@ -51,7 +51,7 @@ test.describe('static content pages', () => {
     await expect(page.locator('#tool-groups')).toBeVisible();
   });
 
-  test('Tools navigation returns to the tool groups anchor', async ({ page }) => {
+  test('Tools navigation opens the catalogue', async ({ page }) => {
     await page.goto('/en/features');
 
     if ((page.viewportSize()?.width ?? 0) < 768) {
@@ -64,8 +64,8 @@ test.describe('static content pages', () => {
         .click();
     }
 
-    await expect(page).toHaveURL(/\/en#tool-groups$/);
-    await expect(page.locator('#tool-groups')).toBeVisible();
+    await expect(page).toHaveURL(/\/en\/tools$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Every tool, one calm deck');
   });
 
   test('home exposes the main sections', async ({ page }) => {

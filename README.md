@@ -3,10 +3,11 @@
 Private, in-browser file tools with an English and Bengali interface. Files are processed
 on the user's device; there is no account, upload step or watermark.
 
-> Status: **Phase 1 (shell and content)** complete. The bilingual shell, full home
-> page, static content pages, design tokens, CSP baseline and test tooling are in place.
-> The tool framework starts in Phase 2; tools follow in Phases 3–5, the PDF editor in
-> Phase 4, AI tools in Phase 6.
+> Status: **Phase 2 (tool framework)** complete. The typed registry, catalogue, header
+> search, lazy tool pages, file drop, worker harness and download helper are in place.
+> **Word count** is the first real tool, running locally in a Web Worker. PDF and image
+> tools follow in Phase 3, the remaining data tools and PDF editor in Phase 4, and AI
+> tools in Phase 6.
 
 ## Requirements
 
@@ -43,16 +44,18 @@ The first Playwright run needs browsers: `npx playwright install chromium webkit
 | Route                                              | Status                   |
 | -------------------------------------------------- | ------------------------ |
 | `/`                                                | redirects to `/en`       |
-| `/en`, `/bn`                                       | bilingual home (Phase 1) |
-| `/features` `/faq` `/security` `/about` `/contact` | Phase 1                  |
-| `/privacy` `/terms` `/cookies` `/donation`         | Phase 1 (legal drafts)   |
+| `/en`, `/bn`                                       | bilingual home           |
+| `/features` `/faq` `/security` `/about` `/contact` | content pages            |
+| `/privacy` `/terms` `/cookies` `/donation`         | legal drafts / support   |
+| `/tools`                                           | catalogue + search       |
+| `/tools/word-count`                                | first working local tool |
 | `/api/health`                                      | health probe             |
-| `/tools`, `/tools/*`                               | Phase 2                  |
 | `/api/ai`                                          | Phase 6                  |
 
 ## Design and engineering rules
 
-- All user-visible copy lives in `src/messages/{en,bn}.json`.
+- UI copy lives in `src/messages/{en,bn}.json`; tool names, blurbs and SEO live in the
+  typed registry (`src/tools/registry.ts`).
 - Every text/background pair must pass WCAG AA; enforced by a token-parsing test.
 - Tool logic is pure and testable outside the browser; heavy work runs in Web Workers.
 - No third-party runtime origins. CSP is `default-src 'self'`.

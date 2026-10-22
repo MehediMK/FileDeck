@@ -2,6 +2,26 @@
 
 All notable changes are recorded here. One line per phase or tool.
 
+## [0.3.0] — Phase 2: tool framework and word count
+
+- Add a typed registry with 57 bilingual entries (19 PDF, 5 image, 21 writing, 12
+  files/data), including status, phase, accepted types, privacy mode and popular flags.
+- Add `/tools` with group tabs, shareable `?group=` links, live search, honest
+  "in development" cards and registry-driven counts.
+- Add header search with `/` and Ctrl/Cmd-K, arrow-key navigation and ready-tool links.
+- Add static `/tools/[slug]` pages for ready tools, with breadcrumb, privacy note and
+  related tools. Planned tools do not create empty pages.
+- Implement **Word count** as the first real tool: file drop and paste, live preview,
+  configurable counts, Web Worker execution with progress and cancel, downloadable report,
+  Bengali-safe file names and plain-language errors.
+- Add the shared file-drop component, lazy tool loader with a loading state, worker
+  protocol and download helper.
+- Replace the temporary Tools nav link; add real group counts and a filterable popular
+  tool grid to the home page.
+- Add unit tests for registry invariants, search, word-count logic and download names.
+- Add Playwright coverage for catalogue filters/deep links, header search, worker round
+  trip, cancellation, download, error handling, Bengali tool UI and 360 px layouts.
+
 ## [0.2.0] — Phase 1: bilingual shell and content
 
 - Add header navigation, accessible mobile menu, language switcher (preserves the hash)

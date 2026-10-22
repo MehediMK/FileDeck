@@ -1,9 +1,14 @@
 import type { ReactNode } from 'react';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
+import { toAppLocale } from '@/i18n/locale';
 import { site } from '@/config/site';
 import { ButtonLink, ExternalButtonLink, buttonClass } from '@/components/button-link';
 import { FaqList } from '@/components/faq-list';
+import { PopularTools } from '@/components/popular-tools';
 import { SectionHeading } from '@/components/section-heading';
+import { buildSearchIndex, filterTools } from '@/tools/search';
+import { countToolsByGroup } from '@/tools/registry';
 import {
   ArrowRightIcon,
   DataIcon,
@@ -18,7 +23,6 @@ import {
 
 const groupKeys = ['pdf', 'image', 'write', 'file'] as const;
 const promiseKeys = ['free', 'private', 'unlimited', 'bilingual'] as const;
-const jobKeys = ['merge', 'photo', 'csv', 'qr', 'email', 'edit'] as const;
 const showcaseKeys = ['editor', 'privacy', 'bengali', 'crossDevice'] as const;
 const trustKeys = ['local', 'ai', 'cookies', 'watermark'] as const;
 const faqPreviewKeys = ['upload', 'free', 'account', 'ai', 'languages'] as const;
@@ -48,6 +52,12 @@ export default async function HomePage() {
   const t = await getTranslations('Home');
   const chrome = await getTranslations('Chrome');
   const faqT = await getTranslations('Faq');
+  const locale = toAppLocale(await getLocale());
+  const groupCounts = countToolsByGroup();
+  const popularTools = filterTools(buildSearchIndex(locale), {
+    query: '',
+    group: 'all',
+  }).filter((tool) => tool.popular);
 
   const faqPreview = faqPreviewKeys.map((id) => ({
     id,
@@ -78,10 +88,10 @@ export default async function HomePage() {
             </p>
 
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href="#tool-groups" className={buttonClass('primary')}>
+              <Link href="/tools" className={buttonClass('primary')}>
                 {t('primaryCta')}
                 <ArrowRightIcon className="size-4" />
-              </a>
+              </Link>
               <a href="#how-it-works" className={buttonClass('secondary')}>
                 {t('secondaryCta')}
               </a>
@@ -149,29 +159,36 @@ export default async function HomePage() {
           />
           <ul className="mt-10 grid gap-4 sm:grid-cols-2">
             {groupKeys.map((key) => (
-              <li
-                key={key}
-                className="rounded-card border border-border bg-card p-6 shadow-card transition-shadow hover:shadow-lift"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <span
-                    className={`inline-flex size-11 items-center justify-center rounded-control ${groupAccents[key]}`}
-                  >
-                    {groupIcons[key]}
-                  </span>
-                  <span className="rounded-full border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground">
-                    {t(`groups.${key}.phase`)}
-                  </span>
-                </div>
-                <h3 className="mt-4 text-lg font-semibold text-foreground">
-                  {t(`groups.${key}.name`)}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {t(`groups.${key}.body`)}
-                </p>
-                <p className="mt-4 text-xs font-medium text-primary">
-                  {t(`groups.${key}.examples`)}
-                </p>
+              <li key={key}>
+                <Link
+                  href={`/tools?group=${key}`}
+                  className="flex h-full flex-col rounded-card border border-border bg-card p-6 shadow-card transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lift"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <span
+                      className={`inline-flex size-11 items-center justify-center rounded-control ${groupAccents[key]}`}
+                    >
+                      {groupIcons[key]}
+                    </span>
+                    <span className="rounded-full border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                      {t(`groups.${key}.phase`)}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 text-lg font-semibold text-foreground">
+                    {t(`groups.${key}.name`)}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {t(`groups.${key}.body`)}
+                  </p>
+                  <div className="mt-4 flex items-start justify-between gap-3">
+                    <p className="text-xs font-medium text-primary">
+                      {t(`groups.${key}.examples`)}
+                    </p>
+                    <span className="shrink-0 rounded-full bg-surface px-2 py-0.5 text-xs font-medium text-muted-foreground tabular-nums">
+                      {t('groups.toolCount', { count: groupCounts[key] })}
+                    </span>
+                  </div>
+                </Link>
               </li>
             ))}
           </ul>
@@ -204,33 +221,20 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Popular jobs */}
+      {/* Popular tools */}
       <section
-        id="popular-jobs"
+        id="popular-tools"
         className="scroll-mt-20 border-y border-border bg-surface py-16 sm:py-20"
       >
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <SectionHeading
-            eyebrow={t('jobs.eyebrow')}
-            title={t('jobs.title')}
-            subtitle={t('jobs.subtitle')}
+            eyebrow={t('popular.eyebrow')}
+            title={t('popular.title')}
+            subtitle={t('popular.subtitle')}
           />
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {jobKeys.map((key) => (
-              <li
-                key={key}
-                className="flex items-start justify-between gap-4 rounded-card border border-dashed border-border bg-card p-5"
-              >
-                <div>
-                  <h3 className="text-sm font-semibold text-foreground">
-                    {t(`jobs.${key}.title`)}
-                  </h3>
-                  <p className="mt-1 text-xs text-muted-foreground">{t(`jobs.${key}.meta`)}</p>
-                </div>
-                <ArrowRightIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-              </li>
-            ))}
-          </ul>
+          <div className="mt-8">
+            <PopularTools tools={popularTools} />
+          </div>
         </div>
       </section>
 

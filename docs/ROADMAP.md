@@ -7,7 +7,7 @@ next **continue**.
 Source of truth for scope: `filedeck-style-build-prompt.md`. This file tracks progress and
 the concrete exit criteria for each phase.
 
-Last updated: Phase 1 complete (October 2026).
+Last updated: Phase 2 complete (October 2026).
 
 ## Status at a glance
 
@@ -15,8 +15,8 @@ Last updated: Phase 1 complete (October 2026).
 | ----- | ---------------------------------------------------------- | ----------- |
 | 0     | Setup: framework, tooling, CI, CSP, i18n, design tokens    | Complete    |
 | 1     | Shell: header, footer, home, static content pages          | Complete    |
-| 2     | Framework: registry, catalogue, tool page, worker harness  | **Next**    |
-| 3     | Tier 1 PDF + image tools (editor excluded)                 | Not started |
+| 2     | Framework: registry, catalogue, tool page, worker harness  | Complete    |
+| 3     | Tier 1 PDF + image tools (editor excluded)                 | **Next**    |
 | 4     | Tier 1 file/data + Bijoy, then the PDF editor              | Not started |
 | 5     | Bengali pass: fonts, shaping, fixtures, full translation   | Not started |
 | 6     | AI route + Tier 3 tools                                    | Not started |
@@ -42,26 +42,39 @@ Bengali: features, FAQ (14 questions), security, about, contact, privacy, terms,
 donation. Per-page metadata, canonical URLs and `en`/`bn`/`x-default` alternates. Legal
 pages are marked as drafts.
 
-Deferred to later phases by design: tool counts, the filterable popular-tools grid, header
-search and the install button. They depend on the registry (Phase 2) and PWA work
-(Phase 8); no fake counts or dead links were shipped.
+Tool counts, the filterable popular-tools grid and header search were deliberately deferred
+to Phase 2 because they depend on the registry. The install button waits for Phase 8. No
+fake counts or dead links were shipped.
 
-### Phase 2 — Framework (next)
+### Phase 2 — Framework (complete)
 
-- One typed tool registry as the single source of truth: `slug`, `group`, `section`,
-  localized name/blurb, accepted types, `runsOn`, component key, SEO, optional `popular`.
-- `/tools` catalogue with category tabs (`?group=pdf|image|write|file`), search and a
-  `/` keyboard shortcut.
-- Shared tool page at `/tools/[slug]` with breadcrumb, privacy line and exactly six states:
-  loading, empty, options, working, done, error.
-- File drop component: drag-and-drop, click to choose, mobile picker, type/size checks.
-- Web Worker harness with progress reporting and cancellation; UI stays responsive.
-- Download helper for object URLs and predictable file names.
-- Replace the temporary Tools nav link and add real counts plus popular tools on the home
-  page.
+- Added one typed registry with **57 entries**: 19 PDF, 5 image, 21 writing and 12
+  files/data. Thirty-four are Tier 1 and 23 are the Phase 6 AI tools. Each entry has a
+  unique slug, group, section, bilingual name/blurb, accepted types, `runsOn`, status,
+  phase, optional component key, optional `popular` flag and SEO copy.
+- Added `/tools` with group tabs, `?group=pdf|image|write|file` deep links, live search,
+  result counts and honest "in development" cards for planned tools.
+- Added header search with `/` and Ctrl/Cmd-K shortcuts, keyboard result navigation and
+  links to ready tools.
+- Added static `/tools/[slug]` pages for ready tools only; planned entries do not lead to
+  empty pages. Each page has a breadcrumb, group and status badges, a privacy line and
+  related tools.
+- Implemented **Word count** as the real pilot tool rather than a fake fixture. It exercises
+  all six states: lazy-loaded loading, empty, options with live preview, working with a
+  progress bar and cancel, done with a downloadable report, and plain-language errors.
+- Added the file-drop component (drag, click, mobile picker, 5 MB and type checks), a
+  Web Worker harness with cancellation, and a download helper with Bengali-safe names.
+- Replaced the temporary Tools link with `/tools`; the home page now uses real registry
+  counts and a filterable popular-tools grid.
+- Kept the pilot local: the word count runs in a worker and makes no network request. The
+  registry marks every AI tool `runsOn: 'ai-server'` and Phase 6.
 
-Exit: registry tests, catalogue/search E2E, all six page states reachable in a fixture tool,
-and a worker round-trip test.
+Exit met: registry invariants, search, word count and download units pass; Chromium and the
+Pixel 7 profile cover catalogue filtering, deep links, header search, the worker round trip,
+cancellation, report download, an error path and the Bengali tool page at 360 px.
+
+Pulling word count forward from Phase 4 gave the framework a real consumer. Phase 4 still
+contains the remaining 10 file/data tools, Bijoy→Unicode and the PDF editor.
 
 ### Phase 3 — Tier 1 PDF and image tools
 
@@ -76,12 +89,13 @@ produce a plain-language error.
 
 ### Phase 4 — Tier 1 file/data tools, Bijoy, PDF editor
 
-File/data: QR code, CSV→JSON, JSON→CSV, ZIP create, unzip, word count, case convert, JSON
-format, Base64, hashes, password generator. Bengali: Bijoy→Unicode. Then the flagship PDF
-editor: add text, images and shapes; edit existing text; the original text is removed rather
-than covered; untouched pages keep their content.
+File/data: QR code, CSV→JSON, JSON→CSV, ZIP create, unzip, case convert, JSON format,
+Base64, hashes, password generator. (Word count was completed early as the Phase 2 pilot.)
+Bengali: Bijoy→Unicode. Then the flagship PDF editor: add text, images and shapes; edit
+existing text; the original text is removed rather than covered; untouched pages keep their
+content.
 
-Exit: 13 more tools, the editor's edit/undo/export flow covered, and documented limits for
+Exit: 12 more tools, the editor's edit/undo/export flow covered, and documented limits for
 unknown fonts and complex layouts.
 
 ### Phase 5 — Bengali pass
@@ -121,7 +135,8 @@ Exit: production deploy, Lighthouse/a11y checks, and no unexpected third-party o
 
 ## Tool tiers
 
-Tier 1 (Phases 3–4): 34 tools — 17 PDF, 5 image, 11 file/data, 1 Bengali.
+Tier 1 (Phases 3–4, with word count completed in Phase 2): 34 tools — 17 PDF, 5 image,
+11 file/data, 1 Bengali.
 
 Tier 2 (Phase 7): 37 tools — 17 PDF, 13 image, 7 file/data.
 

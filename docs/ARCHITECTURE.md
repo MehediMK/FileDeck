@@ -25,9 +25,15 @@ uses them, so early installs stay small.
   locale segment on navigation.
 - `src/i18n/request.ts` resolves the locale with `next/root-params` (Next 16.3+) and loads
   `src/messages/{locale}.json`. There is no runtime translation service.
-- UI copy must come from message files. Brand names and URLs live in `src/config/site.ts`.
+- UI copy must come from message files. Brand names, URLs and tool metadata live in
+  `src/config/site.ts` and `src/tools/registry.ts`.
 - Every content page builds metadata from `Metadata.pages.<key>` via `contentMetadata()`
   in `src/lib/seo.ts`, which adds canonical and en/bn/x-default alternates.
+- `/tools` is statically rendered; the group filter is client state written to the URL with
+  `history.replaceState` and read through `useSyncExternalStore`, so a deep link survives a
+  reload without making the page dynamic.
+- `/tools/[slug]` uses `generateStaticParams` for ready tools and `dynamicParams = false`.
+  Planned tools are catalogue cards only; they do not generate empty pages.
 
 ## Boundaries
 
@@ -37,29 +43,54 @@ src/
   components/     shared shell, page header, FAQ list, legal frame, contact form
   config/         product constants (name, URLs, contact email) and nav items
   i18n/           routing, navigation wrappers, request config
-  lib/            pure helpers (contrast, mailto, SEO alternates)
+  lib/            pure helpers (contrast, download, mailto, SEO alternates)
   messages/       en.json, bn.json
-  tools/          (Phase 2+) typed registry + one module per tool
-  workers/        (Phase 2+) Web Worker entry points
+  tools/          typed registry, search index, pure tool modules
+  workers/        Web Worker entry points
 ```
 
-Planned tool structure, enforced from Phase 2:
+Tool structure, enforced from Phase 2:
 
-- `src/tools/registry.ts` is the single source of truth for catalogue, search, related
-  tools, sitemap and tests.
-- Each tool has a pure `run(input, options) -> output` module, a thin React UI and a
-  lazily loaded worker for heavy work.
-- Pure modules do not import React, `window` or `document`, so they can run in Vitest and
-  in a worker.
+- `src/tools/registry.ts` is the single source of truth for the catalogue, search, related
+  tools, home counts, sitemap and tests.
+- `src/tools/search.ts` builds the serializable localized index and the pure filter used by
+  both the catalogue and the header dialog.
+- Each tool has a pure module under `src/tools/<tool>/`, a thin client UI under
+  `src/components/tools/`, and optionally a worker under `src/workers/`.
+- Pure modules do not import React, `window` or `document`, so they run in Vitest and in a
+  worker.
+- Components are referenced from the registry by a serializable `componentKey`, not by an
+  import. `tool-loader.tsx` maps keys to `next/dynamic` imports, keeping the registry usable
+  on the server and in client search data.
+
+### Tool page states
+
+`ToolLayout` supplies the breadcrumb, badges, privacy line and related tools. A tool owns
+the six states:
+
+| State   | Implementation                                                   |
+| ------- | ---------------------------------------------------------------- |
+| Loading | `next/dynamic` with a translated `ToolLoading` skeleton          |
+| Empty   | FileDrop plus the tool's alternate input (paste, generate, etc.) |
+| Options | Source summary, typed options, live preview                      |
+| Working | Worker execution, progress bar, cancel                           |
+| Done    | Result stats, download, start over                               |
+| Error   | Plain-language message and a retry path back to empty or options |
+
+The registry only marks a tool `ready` when it has a `componentKey`; planned entries show a
+phase badge. This keeps the catalogue honest without dead links.
 
 ## Processing model
 
 1. The user picks or drops files. Nothing is uploaded.
-2. Heavy work runs in a Web Worker. The UI receives progress events and can cancel.
-3. The worker returns a `Blob`/`Uint8Array`. The UI creates an object URL for preview and
-   download, and revokes it when the tool is reset.
-4. The original file is never mutated. Output names are derived from the input
-   (`report.pdf` -> `report-merged.pdf`).
+2. File API reads happen on the main thread; heavy analysis runs in a Web Worker created
+   from a bundled URL (`new Worker(new URL('...', import.meta.url), { type: 'module' })`).
+3. The UI receives typed progress messages, enforces a short minimum visible working state
+   to avoid flicker, and can terminate the worker on cancel.
+4. The worker returns plain data. The UI builds a `Blob`, downloads it with an object URL
+   that is revoked shortly afterwards, and derives a safe output name from the input.
+5. The original file is never mutated. Word count, for example, exports
+   `notes-word-count.txt` without touching `notes.txt`.
 
 Server code is limited to `/api/ai`, which enforces acknowledgement, input length, rate
 limits, a timeout and streaming, and never logs prompt bodies.
@@ -86,10 +117,15 @@ limits, a timeout and streaming, and never logs prompt bodies.
 - Bengali headings get a taller line box than Tailwind's display defaults; the rule lives
   outside `@layer base` so it wins over `text-*` utilities.
 
-## Known Phase 1 limits
+## Known Phase 2 limits
 
-- No tool registry yet (Phase 2) and no file processing (Phases 3–4). The home page
-  labels tool groups and popular jobs as planned instead of faking counts or links.
+- Only **Word count** is ready. The other 56 registry entries are explicitly marked
+  planned, with the phase in which they arrive. PDF and image tools are Phase 3.
+- Word count accepts text files up to 5 MB and pasted text. The live preview is skipped
+  above 200,000 characters; the worker still counts the full input. Characters are counted
+  as code points, not grapheme clusters. Paragraphs are separated by line breaks.
+- The worker is bundled by Turbopack. `worker-src 'self' blob:` is in the CSP for this and
+  future worker previews.
 - The CSP allows `'unsafe-inline'` for scripts/styles until a nonce pipeline is added in
   the Phase 8 security pass. This is tracked, not forgotten.
 - Fonts currently use a system stack. Noto Sans Bengali will be self-hosted in Phase 5.

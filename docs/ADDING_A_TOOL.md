@@ -1,60 +1,111 @@
 # Adding a tool
 
-This process is finalised in Phase 2 with the typed registry. Until then, this is the
-contract the implementation must satisfy.
+The framework is live. A tool is not finished by adding a card: the registry entry, pure
+logic, UI states and tests must all land together.
 
 ## 1. Add one registry entry
 
-`src/tools/registry.ts` is the only list of tools. The catalogue, search, header menus,
-related-tools list, sitemap and tests all read from it.
+`src/tools/registry.ts` is the only list of tools. The catalogue, search, header dialog,
+home counts, related tools and tests all read from it.
 
 ```ts
-{
+defineTool({
   slug: 'merge',
   group: 'pdf',
-  section: 'Organise',
-  name: { en: 'Merge PDF', bn: 'পিডিএফ একত্র করুন' },
-  blurb: { en: '...', bn: '...' },
-  accepts: ['application/pdf'],
+  section: 'organise',
+  name: { en: 'Merge PDF', bn: 'পিডিএফ মার্জ' },
+  blurb: { en: 'Combine several PDFs...', bn: 'একাধিক পিডিএফ...' },
+  accepts: ['application/pdf', '.pdf'],
   runsOn: 'browser',
-  component: lazy(() => import('./pdf/merge/merge-tool')),
-  seo: { title: { en: '...', bn: '...' }, description: { en: '...', bn: '...' } },
-  popular: true,
-}
+  status: 'planned',
+  phase: 3,
+});
 ```
 
-Registry rules:
+When the implementation is ready, make it visible:
+
+```ts
+status: 'ready',
+phase: 3,
+componentKey: 'merge-pdf', // add this key to ToolComponentKey
+```
+
+Rules:
 
 - `slug` is unique, URL-safe and never changes after launch.
-- `runsOn: 'ai-server'` requires the acknowledgement notice and the shared `/api/ai` route.
+- Start planned. Only mark `ready` when a component key and a working, tested UI exist.
+- `runsOn: 'ai-server'` requires the Phase 6 consent flow and the shared `/api/ai` route.
 - `accepts` uses MIME types plus extensions where browsers are inconsistent.
-- Both locales are required. A missing translation fails the registry test.
+- Both locales are required. Registry tests fail on empty copy or duplicate slugs.
+- `seo` is derived from the localized name and blurb; override it only when a shorter
+  search title is genuinely better.
+- `section` is a typed search/catalogue grouping, not a free string. Extend `ToolSection`
+  if a real new section appears.
 
-## 2. Write the pure module first
+## 2. Register the lazy component
+
+Add the key to `ToolComponentKey` in `src/tools/registry.ts`, then map it in
+`src/components/tools/tool-loader.tsx`:
+
+```ts
+const MergePdfTool = dynamic(
+  () => import('./merge-pdf-tool').then((module) => module.MergePdfTool),
+  { ssr: false, loading: () => <ToolLoading /> },
+);
+```
+
+Keep the registry serializable. Do not import React components into it; search data and
+home cards cross the server/client boundary.
+
+## 3. Write the pure module first
 
 ```
-src/tools/<group>/<slug>/
-  run.ts          pure: input files + options -> output files
-  run.test.ts     Vitest, fixture files in tests/fixtures/
-  worker.ts       optional, for work over ~50 ms
-  <slug>-tool.tsx thin UI
+src/tools/<slug>/
+  logic.ts        pure: typed input + options -> typed result or Uint8Array
+  protocol.ts     worker request/response types when a worker is used
+src/workers/
+  <slug>.worker.ts
 ```
 
 The pure module must not import React, `window`, `document` or `URL.createObjectURL`.
-Options are a typed object with defaults, not free-form records.
+Options are a typed object with defaults, not free-form records. Throw typed, mapped error
+codes rather than user-facing English strings; the UI owns translation.
 
-## 3. Use the shared tool frame
+## 4. Use the shared frame
 
-The page renders the six required states: loading, empty, options (with live preview),
-working (progress + cancel), done (download + start over + size delta) and error (plain
-language). Do not reimplement the drop zone, progress bar or download helper.
+`ToolLayout` renders the breadcrumb, group/ready badges, privacy line and related tools.
+Inside it, implement all six states:
 
-## 4. Tests
+| State   | Requirement                                         |
+| ------- | --------------------------------------------------- |
+| Loading | The dynamic import shows `ToolLoading`              |
+| Empty   | `FileDrop` plus the tool's alternate input          |
+| Options | Source summary, typed controls, live preview        |
+| Working | Worker run, progress bar, cancel                    |
+| Done    | Counts/size delta, download, start over             |
+| Error   | Plain language and a retry path to empty or options |
 
-- Unit: happy path, malformed input, empty input, a Bengali fixture where relevant.
-- Playwright: one happy path, one error path, 360 px viewport, no unexpected network.
-- Add the tool to the registry-driven privacy test so it runs with the Phase 8 suite.
+Do not reimplement the drop zone or download helper. `FileDrop` handles drag, click,
+picker, disabled state and the active drop label. `downloadText` / `downloadBlob` in
+`src/lib/download.ts` own object URLs and revocation; `safeBaseName` preserves Bengali
+letters and combining marks.
 
-## 5. Docs and changelog
+For workers, follow `word-count.worker.ts` and `word-count-tool.tsx`: type the messages,
+terminate on cancel and unmount, ignore late results, and check the worker reference before
+updating state.
 
-Update `docs/LIMITATIONS.md` with what the tool cannot do, and add a CHANGELOG line.
+## 5. Tests
+
+- Unit: happy path, empty input, malformed input, Bengali fixture where relevant, and the
+  option/result mapping.
+- Registry: the entry has both locales, a valid phase, and a component key only when ready.
+- Playwright: catalogue card, one happy path, cancel/working where meaningful, one error
+  path, 360 px overflow and the Bengali page.
+- Confirm no request carries file content. The Phase 8 privacy test will make this a hard
+  gate for every tool.
+
+## 6. Docs and changelog
+
+Update `docs/LIMITATIONS.md` with what the tool cannot do. Add a `CHANGELOG.md` line and,
+when the phase finishes, update `docs/ROADMAP.md`. Run format, lint, typecheck, unit tests,
+build and Playwright before reporting.
