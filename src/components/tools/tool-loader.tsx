@@ -13,6 +13,8 @@ const WordCountTool = dynamic(
 
 const loadPdfTools = () => import('./pdf/pdf-tools');
 const loadImageTools = () => import('./image/image-tools');
+const loadTextTools = () => import('./file/text-tools');
+const loadZipTools = () => import('./file/zip-tools');
 
 const MergePdfTool = dynamic(() => loadPdfTools().then((module) => module.MergePdfTool), {
   ssr: false,
@@ -78,6 +80,55 @@ const PdfToTextTool = dynamic(
   () => import('./pdf/pdf-to-text-tool').then((module) => module.PdfToTextTool),
   { ssr: false, loading },
 );
+const EditPdfTool = dynamic(
+  () => import('./pdf/edit-pdf-tool').then((module) => module.EditPdfTool),
+  { ssr: false, loading },
+);
+
+const HashTool = dynamic(() => import('./file/hash-tool').then((module) => module.HashTool), {
+  ssr: false,
+  loading,
+});
+const QrTool = dynamic(() => import('./file/qr-tool').then((module) => module.QrTool), {
+  ssr: false,
+  loading,
+});
+const PasswordTool = dynamic(
+  () => import('./file/password-tool').then((module) => module.PasswordTool),
+  { ssr: false, loading },
+);
+const CsvToJsonTool = dynamic(() => loadTextTools().then((module) => module.CsvTool), {
+  ssr: false,
+  loading,
+});
+const JsonToCsvTool = dynamic(() => loadTextTools().then((module) => module.CsvTool), {
+  ssr: false,
+  loading,
+});
+const Base64Tool = dynamic(() => loadTextTools().then((module) => module.Base64Tool), {
+  ssr: false,
+  loading,
+});
+const CaseTool = dynamic(() => loadTextTools().then((module) => module.CaseTool), {
+  ssr: false,
+  loading,
+});
+const JsonFormatTool = dynamic(() => loadTextTools().then((module) => module.JsonFormatTool), {
+  ssr: false,
+  loading,
+});
+const BijoyTool = dynamic(() => loadTextTools().then((module) => module.BijoyTool), {
+  ssr: false,
+  loading,
+});
+const CreateZipTool = dynamic(() => loadZipTools().then((module) => module.CreateZipTool), {
+  ssr: false,
+  loading,
+});
+const UnzipTool = dynamic(() => loadZipTools().then((module) => module.UnzipTool), {
+  ssr: false,
+  loading,
+});
 
 const ResizeImageTool = dynamic(() => loadImageTools().then((module) => module.ResizeImageTool), {
   ssr: false,
@@ -147,5 +198,29 @@ export function ToolLoader({ componentKey }: { componentKey: ToolComponentKey })
       return <ConvertImageTool />;
     case 'rotate-image':
       return <RotateImageTool />;
+    case 'edit-pdf':
+      return <EditPdfTool />;
+    case 'hash-generator':
+      return <HashTool />;
+    case 'qr-code':
+      return <QrTool />;
+    case 'password-generator':
+      return <PasswordTool />;
+    case 'csv-to-json':
+      return <CsvToJsonTool direction="csv-to-json" />;
+    case 'json-to-csv':
+      return <JsonToCsvTool direction="json-to-csv" />;
+    case 'base64':
+      return <Base64Tool />;
+    case 'change-case':
+      return <CaseTool />;
+    case 'format-json':
+      return <JsonFormatTool />;
+    case 'bijoy-to-unicode':
+      return <BijoyTool />;
+    case 'create-zip':
+      return <CreateZipTool />;
+    case 'unzip':
+      return <UnzipTool />;
   }
 }

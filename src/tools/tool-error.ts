@@ -15,6 +15,12 @@ export type ToolErrorCode =
   | 'noPages'
   | 'tooManyOutputs'
   | 'passwordRequired'
+  | 'invalidInput'
+  | 'invalidJson'
+  | 'invalidCsv'
+  | 'invalidBase64'
+  | 'invalidZip'
+  | 'emptyOutput'
   | 'failed';
 
 /** A typed, translatable failure raised by a tool or worker. */
@@ -53,6 +59,15 @@ export function toToolError(error: unknown, fallback: ToolErrorCode = 'failed'):
   }
   if (lower.includes('winansi') || lower.includes('cannot encode')) {
     return new ToolError('unsupportedText', message);
+  }
+  if (lower.includes('json') && (lower.includes('parse') || lower.includes('position'))) {
+    return new ToolError('invalidJson', message);
+  }
+  if (lower.includes('zip') || lower.includes('archive')) {
+    return new ToolError('invalidZip', message);
+  }
+  if (lower.includes('base64') || lower.includes('invalid character')) {
+    return new ToolError('invalidBase64', message);
   }
   if (
     lower.includes('image') &&

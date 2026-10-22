@@ -7,7 +7,7 @@ next **continue**.
 Source of truth for scope: `filedeck-style-build-prompt.md`. This file tracks progress and
 the concrete exit criteria for each phase.
 
-Last updated: Phase 3 complete (October 2026).
+Last updated: Phase 4 complete (October 2026).
 
 ## Status at a glance
 
@@ -17,8 +17,8 @@ Last updated: Phase 3 complete (October 2026).
 | 1     | Shell: header, footer, home, static content pages          | Complete    |
 | 2     | Framework: registry, catalogue, tool page, worker harness  | Complete    |
 | 3     | Tier 1 PDF + image tools (editor excluded)                 | Complete    |
-| 4     | Tier 1 file/data + Bijoy, then the PDF editor              | **Next**    |
-| 5     | Bengali pass: fonts, shaping, fixtures, full translation   | Not started |
+| 4     | Tier 1 file/data + Bijoy, then the PDF editor              | Complete    |
+| 5     | Bengali pass: fonts, shaping, fixtures, full translation   | **Next**    |
 | 6     | AI route + Tier 3 tools                                    | Not started |
 | 7     | Tier 2 tools                                               | Not started |
 | 8     | PWA, SEO, performance, accessibility, privacy test, deploy | Not started |
@@ -102,16 +102,29 @@ instead of being faked.
 Deferrals: unknown-font text shaping and Bengali PDF output wait for Phase 5; OCR,
 redaction, signing and other Tier 2 work wait for Phase 7.
 
-### Phase 4 — Tier 1 file/data tools, Bijoy, PDF editor
+### Phase 4 — Tier 1 file/data tools, Bijoy, PDF editor (complete)
 
-File/data: QR code, CSV→JSON, JSON→CSV, ZIP create, unzip, case convert, JSON format,
-Base64, hashes, password generator. (Word count was completed early as the Phase 2 pilot.)
-Bengali: Bijoy→Unicode. Then the flagship PDF editor: add text, images and shapes; edit
-existing text; the original text is removed rather than covered; untouched pages keep their
-content.
+- Added the remaining **11 file/data tools** — hashes, CSV→JSON, JSON→CSV, Base64,
+  change case, JSON format, QR, password generator, ZIP create and ZIP extract — plus
+  **Bijoy→Unicode** and the **PDF editor**.
+- Added a typed `data.worker.ts` pipeline and a reusable text workbench. CSV/JSON parsing,
+  hashing, ZIP work and Bijoy conversion are pure modules with fixture coverage; ZIP
+  extraction validates entry count and claimed sizes before decompressing.
+- Added a strict JSON parser with line/column errors, because V8's `JSON.parse` messages
+  omit a usable position for some syntax errors.
+- Added the flagship editor with text, image, rectangle, ellipse, arrow, freehand and
+  highlight objects, select/move/resize/delete, page navigation, zoom, undo/redo and worker
+  export. Existing text is removed from content streams, not covered, and untouched pages
+  keep their content streams.
+- Added 117 unit tests and 17 Playwright cases per profile for Phase 4 (218 unit tests and
+  327 browser cases in total across Chromium, WebKit and Pixel 7).
+- Documented the editor's real limit: existing text is only editable when PDF.js text items
+  pair one-to-one with content-stream show operators. Text in Form XObjects and complex
+  layouts becomes read-only instead of being edited unsafely.
 
-Exit: 12 more tools, the editor's edit/undo/export flow covered, and documented limits for
-unknown fonts and complex layouts.
+Exit met: **34 of 57 tools are ready** and 23 remain planned for Phases 5–7. The editor
+covers add/undo/redo/export and original-text removal. Bengali PDF shaping, complex text
+layouts and OCR remain explicit Phase 5/7 work.
 
 ### Phase 5 — Bengali pass
 

@@ -572,6 +572,7 @@ export function JobTool<O>({
 }
 
 function acceptsFile(file: File, accept: string): boolean {
+  if (!accept.trim()) return true;
   const name = file.name.toLowerCase();
   const type = file.type.toLowerCase();
   return accept

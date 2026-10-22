@@ -106,8 +106,9 @@ updating state.
 - Registry: the entry has both locales, a valid phase, and a component key only when ready.
 - Playwright: catalogue card, one happy path, cancel/working where meaningful, one error
   path, 360 px overflow and the Bengali page.
-- Confirm no request carries file content. The Phase 3 suite already audits PDF merge and
-  text extraction; extend it when a tool adds a new request type. Phase 8 keeps it as a
+- Confirm no request carries file content. The Phase 3/4 suites already record requests during PDF merges, text extraction, a
+  CSV conversion and a PDF editor export; extend that audit when a tool adds a new request
+  type. Phase 8 keeps it as a
   release gate for every tool.
 
 ## 6. Docs and changelog

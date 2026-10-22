@@ -36,7 +36,19 @@ export type ToolComponentKey =
   | 'compress-image'
   | 'crop-image'
   | 'convert-image'
-  | 'rotate-image';
+  | 'rotate-image'
+  | 'hash-generator'
+  | 'csv-to-json'
+  | 'json-to-csv'
+  | 'base64'
+  | 'qr-code'
+  | 'password-generator'
+  | 'create-zip'
+  | 'unzip'
+  | 'change-case'
+  | 'format-json'
+  | 'bijoy-to-unicode'
+  | 'edit-pdf';
 export type ToolSection =
   | 'organise'
   | 'optimise'
@@ -254,8 +266,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: PDF,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 4,
+    componentKey: 'edit-pdf',
     popular: true,
   }),
   defineTool({
@@ -504,8 +517,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: [...PDF, ...IMAGE, ...TEXT],
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 4,
+    componentKey: 'hash-generator',
   }),
 
   // File and data — convert
@@ -520,8 +534,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: ['text/csv', '.csv'],
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 4,
+    componentKey: 'csv-to-json',
     popular: true,
   }),
   defineTool({
@@ -535,8 +550,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: ['application/json', '.json'],
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 4,
+    componentKey: 'json-to-csv',
   }),
   defineTool({
     slug: 'base64',
@@ -549,8 +565,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 4,
+    componentKey: 'base64',
   }),
 
   // File and data — generate
@@ -565,8 +582,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 4,
+    componentKey: 'qr-code',
     popular: true,
   }),
   defineTool({
@@ -580,8 +598,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: [],
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 4,
+    componentKey: 'password-generator',
     popular: true,
   }),
 
@@ -597,8 +616,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: [],
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 4,
+    componentKey: 'create-zip',
   }),
   defineTool({
     slug: 'unzip',
@@ -611,8 +631,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: ['application/zip', '.zip'],
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 4,
+    componentKey: 'unzip',
   }),
 
   // File and data — text
@@ -627,8 +648,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 4,
+    componentKey: 'change-case',
   }),
   defineTool({
     slug: 'format-json',
@@ -641,8 +663,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: ['application/json', '.json'],
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 4,
+    componentKey: 'format-json',
   }),
 
   // File and data — Bengali
@@ -657,8 +680,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'browser',
-    status: 'planned',
+    status: 'ready',
     phase: 4,
+    componentKey: 'bijoy-to-unicode',
   }),
 
   // Writing — AI (Phase 6)

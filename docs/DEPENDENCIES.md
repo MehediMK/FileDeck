@@ -47,20 +47,33 @@ They are served from the site origin under `NEXT_PUBLIC_BASE_PATH` (empty at the
 No PDF.js request goes to a CDN. `public/pdfjs/**` is excluded from Prettier and ESLint
 because it is vendored, unmodified upstream code.
 
+## Installed in Phase 4
+
+| Package             | Version | Licence | Purpose                                      |
+| ------------------- | ------- | ------- | -------------------------------------------- |
+| fflate              | 0.8.3   | MIT     | ZIP create/extract and compression streams   |
+| qrcode              | 1.5.4   | MIT     | QR matrix and canvas/PNG rendering           |
+| bijoy2unicode       | 1.0.2   | MIT     | Legacy Bijoy/Sutonny MJ → Unicode conversion |
+| @types/qrcode (dev) | 1.5.6   | MIT     | Type definitions for `qrcode`                |
+
+ZIP creation and extraction both run inside `data.worker.ts`. `fflate` is used in two
+passes for extraction: the central directory is read first under entry/size limits, then
+only the validated entries are decompressed. QR generation stays on the main thread because
+it draws to a canvas; the input is short and the work is bounded.
+
 ## Planned — client-side tools
 
-| Package         | Planned version | Licence    | Phase | Purpose                                 |
-| --------------- | --------------- | ---------- | ----- | --------------------------------------- |
-| fflate          | 0.8.3           | MIT        | 4     | ZIP create/extract, compression streams |
-| qrcode          | 1.5.4           | MIT        | 4     | QR generation                           |
-| tesseract.js    | 7.0.0           | Apache-2.0 | 5     | English/Bengali OCR (lazy)              |
-| harfbuzzjs      | 1.6.3           | MIT        | 5     | Bengali shaping before PDF drawing      |
-| exceljs         | pinned in 7     | MIT        | 7     | CSV <-> XLSX data tools                 |
-| fast-xml-parser | pinned in 7     | MIT        | 7     | XML <-> JSON                            |
+| Package         | Planned version | Licence    | Phase | Purpose                            |
+| --------------- | --------------- | ---------- | ----- | ---------------------------------- |
+| tesseract.js    | 7.0.0           | Apache-2.0 | 5     | English/Bengali OCR (lazy)         |
+| harfbuzzjs      | 1.6.3           | MIT        | 5     | Bengali shaping before PDF drawing |
+| exceljs         | pinned in 7     | MIT        | 7     | CSV <-> XLSX data tools            |
+| fast-xml-parser | pinned in 7     | MIT        | 7     | XML <-> JSON                       |
 
 Image compression is written in-house on the Canvas API rather than pulling a wrapper
-library. CSV parsing is in-house unless it proves error-prone, at which point `papaparse`
-(MIT) is the fallback.
+library. CSV and JSON parsing are in-house: the CSV reader tracks quotes and embedded line
+breaks, and a small strict JSON parser supplies line/column positions for errors. There is
+no spreadsheet formula engine.
 
 ## Fonts and data assets
 

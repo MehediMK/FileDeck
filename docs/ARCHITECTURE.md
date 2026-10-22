@@ -94,16 +94,23 @@ phase badge. This keeps the catalogue honest without dead links.
    from a bundled URL (`new Worker(new URL('...', import.meta.url), { type: 'module' })`).
    pdf-lib operations run in `src/workers/pdf.worker.ts`; image transforms run in
    `src/workers/image.worker.ts` on an `OffscreenCanvas`.
-3. PDF.js has its own worker for parsing, page rendering and text extraction. Its worker,
+3. Data tools use `src/workers/data.worker.ts`; the PDF editor exports through
+   `src/workers/pdf-editor.worker.ts`. Both receive structured byte arrays and return
+   transferable buffers. PDF.js has its own worker for parsing, page rendering and text
+   extraction. Its worker,
    cmaps, standard fonts, ICC profiles and WebAssembly decoders are self-hosted under
    `public/pdfjs/`, so PDF compatibility does not depend on a CDN. The small amount of
    canvas orchestration stays on the main thread.
 4. The UI receives typed progress messages, enforces a short minimum visible working state
    to avoid flicker, and can terminate the worker on cancel.
-5. Workers return transferable byte buffers. The UI builds `Blob`s, downloads them with
+5. The PDF editor keeps overlays in PDF coordinates and converts them through the PDF.js
+   page viewport for display. Existing-text removal rewrites only the selected page content
+   stream, so untouched pages keep their original content stream. Export copies the source
+   bytes into the editor worker so the in-memory editor state stays usable afterwards.
+6. Workers return transferable byte buffers. The UI builds `Blob`s, downloads them with
    object URLs that are revoked on reset or unmount, and derives safe output names from the
    input.
-6. The original file is never mutated. Merge, for example, exports `notes-merged.pdf`
+7. The original file is never mutated. Merge, for example, exports `notes-merged.pdf`
    without touching `notes.pdf`.
 
 Server code is limited to `/api/ai`, which enforces acknowledgement, input length, rate
@@ -132,22 +139,32 @@ limits, a timeout and streaming, and never logs prompt bodies.
 - Bengali headings get a taller line box than Tailwind's display defaults; the rule lives
   outside `@layer base` so it wins over `text-*` utilities.
 
-## Known Phase 3 limits
+## Known Phase 4 limits
 
-- **22 tools are ready** (Word count plus the 21 Phase 3 PDF/image tools). The other 35
-  registry entries remain planned and show their phase instead of a dead link.
+- **34 tools are ready** (Word count, 21 Phase 3 PDF/image tools and 12 Phase 4 tools). The
+  other 23 registry entries remain planned and show their phase instead of a dead link.
 - PDF structural operations are capped at 20 files, 100 MB per file and 100 outputs. Strong
   compression and PDF-to-image rendering are capped at 100 selected pages.
 - Strong compression rasterizes pages, so selectable text, links and annotations are lost;
   safe compression only rewrites object streams. Neither is OCR.
-- Page numbers and watermarks use Helvetica and reject non-WinAnsi text, including Bengali.
-  Shaping is a Phase 5 task.
+- Page numbers, watermarks and PDF editor text use Helvetica and reject non-WinAnsi text,
+  including Bengali. Shaping is a Phase 5 task.
+- The PDF editor removes existing text only when PDF.js text items map one-to-one to
+  content-stream show operators. Complex layouts, Form XObjects and unusual encodings make
+  the page read-only. It does not reflow text, edit images or OCR scans.
+- File/data caps: 5 MB text workbench input, 100 MB hash input, 2,000 QR characters (real
+  capacity is lower with high error correction), 100 ZIP files, 200 MB ZIP input, 100 MB ZIP
+  archive and 200 MB claimed extraction output.
+- CSV/JSON support is strict, not a spreadsheet engine: no formulas, comments, JSON5 or
+  nested-object flattening. Bijoy conversion covers the common legacy mapping, not custom
+  fonts.
 - Image export uses Canvas and therefore does not preserve colour profiles or EXIF
   metadata. JPEG output flattens transparency to white.
 - A worker can be terminated while running; the in-flight operation rejects with an abort
-  error and the tool returns to its options state.
-- The worker is bundled by Turbopack. `worker-src 'self' blob:` is in the CSP for this and
-  future worker previews.
+  error and the tool returns to its options state. PDF editor export copies the source and
+  can need two to three times the file size in memory.
+- Workers are bundled by Turbopack. `worker-src 'self' blob:` is in the CSP for the data,
+  PDF, image and editor workers.
 - The CSP allows `'unsafe-inline'` for scripts/styles until a nonce pipeline is added in
   the Phase 8 security pass, and `wasm-unsafe-eval` for PDF.js WebAssembly. This is tracked,
   not forgotten.

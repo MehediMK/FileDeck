@@ -39,12 +39,16 @@ function abortError(): DOMException {
   return new DOMException('The job was cancelled.', 'AbortError');
 }
 
-type OpenPdf = { pdf: PDFDocumentProxy; destroy: () => Promise<void> };
+export type OpenPdf = { pdf: PDFDocumentProxy; destroy: () => Promise<void> };
 
-async function openPdf(file: File): Promise<OpenPdf> {
+export async function openPdfDocument(file: File): Promise<OpenPdf> {
+  return openPdfBytes(new Uint8Array(await file.arrayBuffer()));
+}
+
+export async function openPdfBytes(bytes: Uint8Array): Promise<OpenPdf> {
   let loadingTask: ReturnType<typeof getDocument> | null = null;
   try {
-    const data = new Uint8Array(await file.arrayBuffer());
+    const data = bytes.slice();
     loadingTask = getDocument({
       data,
       useSystemFonts: true,
@@ -130,7 +134,7 @@ export async function extractPdfText(
   onProgress: (value: number) => void,
   signal: AbortSignal,
 ): Promise<PdfTextResult> {
-  const { pdf, destroy } = await openPdf(file);
+  const { pdf, destroy } = await openPdfDocument(file);
   try {
     if (pages.length === 0) throw new ToolError('invalidRange');
     const texts: string[] = [];
@@ -169,7 +173,7 @@ export async function renderPdfPages(
   if (options.pages.length === 0) throw new ToolError('invalidRange');
   if (options.pages.length > MAX_IMAGE_OUTPUTS) throw new ToolError('tooManyOutputs');
 
-  const { pdf, destroy } = await openPdf(file);
+  const { pdf, destroy } = await openPdfDocument(file);
   const scale = dpiToScale(options.dpi);
   const baseName = outputBaseName(file.name);
   const extension = options.format === 'jpeg' ? 'jpg' : 'png';
@@ -202,7 +206,7 @@ export async function drawPdfPreview(
   maxHeight: number,
   signal: AbortSignal,
 ): Promise<void> {
-  const { pdf, destroy } = await openPdf(file);
+  const { pdf, destroy } = await openPdfDocument(file);
   let page: PDFPageProxy | null = null;
   try {
     page = await pdf.getPage(1);
@@ -236,7 +240,7 @@ export async function rasterizePdf(
   onProgress: (value: number) => void,
   signal: AbortSignal,
 ): Promise<{ blob: Blob; pageCount: number }> {
-  const { pdf, destroy } = await openPdf(file);
+  const { pdf, destroy } = await openPdfDocument(file);
   const output = await PDFDocument.create();
   const scale = dpiToScale(options.dpi);
 

@@ -56,19 +56,75 @@ Honest limits, by area. This file is updated with every tool phase.
 - **Output names** are derived from the first input file. Bengali letters and combining
   marks are preserved; separators that are unsafe on common filesystems become hyphens.
 
-## PDF editor (Phase 4, not ready)
+## File and data tools (ready)
 
-- **Text editing fidelity.** Editing existing PDF text means rewriting content-stream
-  operators. Embedded or subset fonts are preserved when possible; unknown encodings fall
-  back to a close standard font and the UI says which fallback was used. Complex layouts,
-  rotated text and text inside forms may not be editable.
-- **Byte equality.** Pages the user did not touch should keep equivalent content streams.
-  Full byte-for-byte file equality is not guaranteed because cross-reference tables and
-  object ordering may be rewritten by `pdf-lib`.
-- **Scanned PDFs.** No text layer means no text editing. The editor offers to run OCR
-  first; OCR output is a new text layer and is not pixel-perfect.
-- **PDF/A, repair.** Strict PDF/A conversion and deep repair are not planned client-side;
-  they need heavy validation tooling.
+- **CSV↔JSON.** Delimiters are comma, tab, semicolon or pipe. Quoted fields, escaped
+  quotes and line breaks inside quoted fields are supported. JSON→CSV expects an array of
+  objects (or a single object); nested objects and arrays become JSON strings in a cell.
+  Headers are made unique. Type detection turns numbers, booleans and `null` into JSON
+  values, but identifiers with leading zeroes stay text. There is no spreadsheet formula
+  evaluation.
+- **JSON format.** The parser is strict JSON, not JSON5 or JavaScript object literals.
+  Comments, trailing commas, `NaN` and unquoted keys are rejected with a line and column.
+  Duplicate object keys are accepted; the last value wins.
+- **Base64.** Encoding uses UTF-8. Decoding accepts the standard and URL-safe alphabets,
+  optional padding and a `data:…;base64,` prefix. Invalid characters or impossible padding
+  produce a translated error. This is encoding, not encryption.
+- **Change case.** Works on Unicode text. Sentence and title case are deliberately simple
+  rules, not natural-language title detection; acronyms and names may need manual edits.
+- **Hashes.** SHA-256, SHA-384 and SHA-512 use Web Crypto. Up to 100 MB per file and
+  100 MB per text input. A hash verifies integrity; it does not prove who created a file.
+- **Passwords.** Generated with `crypto.getRandomValues`, with at least one character from
+  every selected class. Length 8–128 and up to 10 passwords at once. Entropy is an
+  estimate, not a guarantee against a compromised device or weak storage. There is no
+  password manager or recovery feature.
+- **QR codes.** Messages are capped at 2,000 characters, but the real capacity depends on
+  the chosen error-correction level and byte length. A message that fits the textarea may
+  still be too large for a QR symbol; the tool then explains the capacity failure. Scannable
+  output also depends on print size and contrast.
+- **ZIP creation.** Up to 100 files, 200 MB of input and 100 MB archive size. Entry names are
+  flattened and made safe for common filesystems. Compression level changes size and speed,
+  not integrity.
+- **ZIP extraction.** Inspects the central directory before decompression, then enforces
+  100 entries and 200 MB of claimed output. Encrypted ZIP entries and unsupported
+  compression methods are rejected. It does not preserve macOS resource forks, extended
+  attributes or symlinks.
+- **Bijoy→Unicode.** The MIT `bijoy2unicode` mapping covers the common Bijoy/Sutonny MJ
+  character set and handles pre-base vowels, reph and conjuncts. Custom legacy fonts,
+  unusual ligatures and mixed encoding can still need manual correction. Keep a copy of
+  the original text.
+
+## PDF editor (ready)
+
+- **Adding objects.** Supports text, PNG/JPEG images, rectangles, ellipses, arrows,
+  highlights and freehand drawing, with select, move, resize, delete, page navigation,
+  zoom and 40-step undo/redo. Overlays become ordinary PDF page content; they are not
+  editable PDF annotations or form fields.
+- **Text fonts.** Added and replacement text uses Helvetica with WinAnsi encoding. Bengali
+  and other non-Latin text is blocked in the UI with a Phase 5 explanation; delete still
+  works. Text inside source images and scanned pages cannot be edited.
+- **Existing text removal.** The editor removes text-showing operators (`Tj`, `TJ`, `'`,
+  `"`) from the page content stream instead of painting a cover rectangle. This only works
+  when PDF.js text items pair one-to-one with those operators. Text inside Form XObjects,
+  optional-content groups, patterns, clipped fragments, complex encodings or unusual
+  layouts may not match; the page then becomes read-only and says so.
+- **Touch-up limits.** Removing an operator does not reflow surrounding text, so gaps can
+  remain. It does not remove images, vector glyphs, annotations or OCR layers. Replacing text
+  can change its width; the new text is not auto-fitted.
+- **Rotated pages.** Objects are placed through the PDF.js viewport, so click positions map
+  back to page coordinates. A rectangle drawn on a heavily rotated page can still appear
+  as an axis-aligned box around the rotated view; check the export before relying on precise
+  placement.
+- **Forms and signatures.** Existing AcroForm field appearances are not regenerated. Any
+  edit invalidates existing digital signatures. The editor does not sign or certify PDFs.
+- **Unchanged pages.** Pages without edits keep their original content streams. Full
+  byte-for-byte file equality is not guaranteed because `pdf-lib` rewrites object streams,
+  the cross-reference table and metadata ordering.
+- **Memory and speed.** Files up to 100 MB are accepted. Export copies the source for the
+  worker and can need two to three times the file size in memory; very large files may fail
+  with an out-of-memory message. Rendering is capped by browser canvas limits.
+- **PDF/A and repair.** Strict PDF/A conversion and deep repair are not available; they need
+  heavy validation tooling.
 - **No MuPDF.** MuPDF is AGPL and is not used anywhere in this project.
 
 ## Office formats (Tier 4)
@@ -106,14 +162,15 @@ ship them.
 ## Bengali
 
 - Bengali PDF text shaping needs HarfBuzz. `pdf-lib`'s `drawText` alone does not shape
-  conjuncts, so Phase 3 page numbers and watermarks use Helvetica and accept Latin text
-  only. Bengali shaping arrives in Phase 5.
-- Legacy Bijoy/ANSI documents may use font-specific glyph mappings. `bijoy2unicode` covers
-  the common mapping and reorders pre-base vowels, but unusual conjuncts or custom fonts
-  can need manual correction. The UI will say so.
-- OCR accuracy for Bengali is lower than English, especially on low-resolution scans.
+  conjuncts, so Phase 3 page numbers and watermarks, and Phase 4 PDF editor text, use
+  Helvetica and accept WinAnsi text only. Bengali shaping arrives in Phase 5.
+- **Bijoy→Unicode is ready.** It covers the common Bijoy/Sutonny MJ mapping and reorders
+  pre-base vowels, but unusual conjuncts or custom legacy fonts can need manual correction;
+  the UI says so.
+- OCR accuracy for Bengali is lower than English, especially on low-resolution scans. OCR
+  is not part of Phase 4.
 - PDFs produced from legacy non-Unicode Bengali fonts may extract as garbage. `pdf2txt`
-  and `pdf2md` surface a warning instead of pretending the text is valid.
+  surfaces the extracted text rather than pretending it is valid Unicode.
 
 ## AI tools
 

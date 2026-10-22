@@ -2,6 +2,35 @@
 
 All notable changes are recorded here. One line per phase or tool.
 
+## [0.5.0] — Phase 4: file/data tools, Bijoy and the PDF editor
+
+- Add **12 tools**: SHA-256/384/512 hashes, CSV→JSON, JSON→CSV, Base64,
+  change case, JSON format/minify, QR generation, password generation, ZIP create, ZIP
+  extract, Bijoy→Unicode and the PDF editor. The registry now has **34 ready** entries and
+  23 planned Phase 5–7 tools.
+- Add a typed `data.worker.ts` and a reusable text workbench with paste, text-file input,
+  translated validation, error locations for JSON, copy, download and start-over states.
+- Add a strict JSON parser so syntax errors report line and column instead of only a
+  generic parse failure.
+- Add ZIP creation/extraction with a two-pass `fflate` check: entry count and claimed sizes
+  are validated before decompression, names are made download-safe, and the 100 MB archive
+  / 200 MB input and output limits are enforced.
+- Add a client-only QR generator (PNG download), cryptographic password generator with
+  class guarantees, and file/text hashing through Web Crypto. Nothing is uploaded.
+- Add **Bijoy→Unicode** with pre-base vowel reordering, reph placement and conjunct
+  sequences. The unit fixture table covers **73 known word pairs**.
+- Add the **PDF editor**: text, image, rectangle, ellipse, arrow, freehand and highlight
+  objects; select/move/resize/delete; page navigation; zoom; undo/redo; local export in a
+  dedicated worker. Existing text is removed from the content stream rather than covered,
+  and pages without edits keep their original content stream.
+- Refuse unsafe existing-text edits when PDF.js text items do not pair one-to-one with
+  content-stream text-showing operators, and explain the limitation in the UI.
+- Raise the suite to **218 unit tests** and **109 Playwright cases per browser profile**
+  (327 across Chromium, WebKit and Pixel 7). Phase 4 adds happy and error coverage for
+  every new tool, editor undo/redo, download and original-text removal.
+- Update home, footer, roadmap, limitation and dependency copy for Phase 4. The registry
+  now reports 34 ready tools.
+
 ## [0.4.0] — Phase 3: PDF and image tools
 
 - Add **21 local tools**: merge, split, compress, rotate, remove pages, extract pages,

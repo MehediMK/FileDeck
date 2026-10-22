@@ -3,12 +3,13 @@
 Private, in-browser file tools with an English and Bengali interface. Files are processed
 on the user's device; there is no account, upload step or watermark.
 
-> Status: **Phase 3 (PDF and image tools)** complete. Twenty-two local tools are ready:
-> Word count plus PDF merge, split, compress, rotate, page removal/extraction, organising,
-> numbering, watermarking, protection, unlocking, metadata, image/PDF conversions and text
-> extraction, plus image resize, compress, crop, convert and rotate. Everything runs on the
-> device; only the Phase 6 AI tools will send text, with an explicit warning. The remaining
-> data tools and the PDF editor arrive in Phase 4.
+> Status: **Phase 4 (file/data tools and the PDF editor)** complete. Thirty-four local
+> tools are ready: Word count; PDF merge, split, compress, rotate, page removal/extraction,
+> organising, numbering, watermarking, protection, unlocking, metadata, conversions, text
+> extraction and the PDF editor; image resize, compress, crop, convert and rotate; hashes,
+> CSV↔JSON, Base64, change case, JSON format, QR, passwords, ZIP create/extract and
+> Bijoy→Unicode. Everything runs on the device; only the Phase 6 AI tools will send text,
+> with an explicit warning.
 
 ## Requirements
 
@@ -42,17 +43,17 @@ The first Playwright run needs browsers: `npx playwright install chromium webkit
 
 ## Routes
 
-| Route                                              | Status                   |
-| -------------------------------------------------- | ------------------------ |
-| `/`                                                | redirects to `/en`       |
-| `/en`, `/bn`                                       | bilingual home           |
-| `/features` `/faq` `/security` `/about` `/contact` | content pages            |
-| `/privacy` `/terms` `/cookies` `/donation`         | legal drafts / support   |
-| `/tools`                                           | catalogue + search       |
-| `/tools/word-count`                                | working local tool       |
-| `/tools/*`                                         | 21 ready PDF/image tools |
-| `/api/health`                                      | health probe             |
-| `/api/ai`                                          | Phase 6                  |
+| Route                                              | Status                 |
+| -------------------------------------------------- | ---------------------- |
+| `/`                                                | redirects to `/en`     |
+| `/en`, `/bn`                                       | bilingual home         |
+| `/features` `/faq` `/security` `/about` `/contact` | content pages          |
+| `/privacy` `/terms` `/cookies` `/donation`         | legal drafts / support |
+| `/tools`                                           | catalogue + search     |
+| `/tools/word-count`                                | working local tool     |
+| `/tools/*`                                         | 33 other ready tools   |
+| `/api/health`                                      | health probe           |
+| `/api/ai`                                          | Phase 6                |
 
 ## Design and engineering rules
 
