@@ -1,0 +1,31 @@
+{
+  "Metadata": {
+    "title": "FileDeck — private file tools that run in your browser",
+    "description": "Merge, edit, convert and understand your files without uploading them. Free, no sign-up, English and Bengali."
+  },
+  "Chrome": {
+    "skipToContent": "Skip to content",
+    "homeLabel": "FileDeck home",
+    "languageLabel": "Change language",
+    "themeLabel": "Change colour theme",
+    "english": "English",
+    "bengali": "বাংলা",
+    "privacyLine": "Files are processed on your device. No upload, no account."
+  },
+  "Home": {
+    "eyebrow": "Private by design",
+    "title": "Your files stay on your device.",
+    "subtitle": "Everyday PDF, image and data jobs, done in your browser instead of someone else's server.",
+    "promise1Title": "Nothing uploaded",
+    "promise1Body": "File tools run locally. There is no upload step and no account to create.",
+    "promise2Title": "Free and unlimited",
+    "promise2Body": "No paywall, no watermark and no daily limit on local tools.",
+    "promise3Title": "English and Bengali",
+    "promise3Body": "Switch the whole interface with one click, including Bengali PDF output.",
+    "foundationNote": "The toolkit is being built in phases. The bilingual shell, design tokens and privacy-first routing are ready."
+  },
+  "Footer": {
+    "tagline": "Quiet tools for loud deadlines.",
+    "builtWith": "Built to keep your files where they belong."
+  }
+}
