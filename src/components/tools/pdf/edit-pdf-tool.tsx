@@ -137,6 +137,7 @@ export function EditPdfTool() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const openRef = useRef<OpenPdf | null>(null);
   const dragRef = useRef<DragState | null>(null);
   const drawingRef = useRef<{ start: { x: number; y: number }; tool: ShapeTool } | null>(null);
@@ -303,6 +304,21 @@ export function EditPdfTool() {
   function changeZoom(delta: number) {
     setViewport(null);
     setZoom((value) => Math.min(2.5, Math.max(0.5, Number((value + delta).toFixed(2)))));
+  }
+
+  function fitWidth() {
+    const container = scrollRef.current;
+    if (!container || !viewport) return;
+    const style = getComputedStyle(container);
+    const available =
+      container.clientWidth -
+      Number.parseFloat(style.paddingLeft) -
+      Number.parseFloat(style.paddingRight) -
+      4;
+    const baseWidth = viewport.width / zoom;
+    if (!Number.isFinite(baseWidth) || baseWidth <= 0) return;
+    setViewport(null);
+    setZoom(Math.min(2.5, Math.max(0.5, Number((available / baseWidth).toFixed(2)))));
   }
 
   function setPage(next: number) {
@@ -858,9 +874,20 @@ export function EditPdfTool() {
           >
             +
           </button>
+          <button
+            type="button"
+            onClick={fitWidth}
+            disabled={!viewport}
+            className="inline-flex min-h-11 items-center rounded-control px-2 text-xs font-semibold text-foreground hover:bg-surface-strong disabled:opacity-40"
+          >
+            {t('fitWidth')}
+          </button>
         </div>
 
-        <div className="mt-3 max-h-[70vh] overflow-auto rounded-card border border-border bg-surface p-3 sm:p-5">
+        <div
+          ref={scrollRef}
+          className="mt-3 max-h-[70vh] overflow-auto rounded-card border border-border bg-surface p-3 sm:p-5"
+        >
           {!viewport ? (
             <div className="flex min-h-80 items-center justify-center" role="status">
               <span className="size-7 animate-spin rounded-full border-2 border-border border-t-primary" />

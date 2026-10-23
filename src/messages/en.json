@@ -1035,7 +1035,10 @@
       "placementNote": "Page size: {width} × {height} pt.",
       "run": "Place signature",
       "doneNote": "The signature is drawn as an image; the original text stays selectable.",
-      "note": "A hand-drawn image is not a cryptographic signature. For legally binding seals, ask your authority for the accepted format."
+      "note": "A hand-drawn image is not a cryptographic signature. For legally binding seals, ask your authority for the accepted format.",
+      "previewLabel": "Page preview",
+      "clickToPlace": "Click the page to place the signature.",
+      "saveFirst": "Save your signature, then click the page to place it."
     },
     "redact": {
       "dropTitle": "Drop the PDF to redact",
@@ -2045,7 +2048,8 @@
       "failed": "The job stopped unexpectedly. Try again.",
       "invalidJsonAt": "JSON syntax error at line {line}, column {column}."
     },
-    "unsupportedTextNote": "This text contains emoji or a script other than Latin or Bengali. Remove those characters to export, or use the text as an image."
+    "unsupportedTextNote": "This text contains emoji or a script other than Latin or Bengali. Remove those characters to export, or use the text as an image.",
+    "fitWidth": "Fit width"
   },
   "AiTools": {
     "consentTitle": "Your text will leave this device",

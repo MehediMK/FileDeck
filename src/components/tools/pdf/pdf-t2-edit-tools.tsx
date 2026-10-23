@@ -7,6 +7,7 @@ import { downloadBlob, safeBaseName } from '@/lib/download';
 import {
   readEditorPageInfo,
   readEditorTextItems,
+  renderEditorPage,
   type EditorPageInfo,
   type EditorTextItemInfo,
 } from '@/lib/pdf-editor-render';
@@ -82,6 +83,7 @@ export function SignPdfTool() {
   const mountedRef = useRef(true);
   const openRef = useRef<OpenPdf | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const previewRef = useRef<HTMLCanvasElement | null>(null);
   const drawingRef = useRef(false);
   const pickerRef = useRef<HTMLInputElement>(null);
 
@@ -134,6 +136,47 @@ export function SignPdfTool() {
     } finally {
       /* open finished */
     }
+  }
+
+  useEffect(() => {
+    if (!file || stage === 'working' || stage === 'done' || stage === 'error') return;
+    const opened = openRef.current;
+    const target = previewRef.current;
+    if (!opened || !target) return;
+    const page = Number(options.page);
+    if (!Number.isInteger(page) || page < 1 || page > pageCount) return;
+
+    let cancelled = false;
+    const scratch = document.createElement('canvas');
+    void renderEditorPage(opened.pdf, page, scratch, 1.4)
+      .then(() => {
+        if (cancelled || !previewRef.current) return;
+        const canvas = previewRef.current;
+        canvas.width = scratch.width;
+        canvas.height = scratch.height;
+        const context = canvas.getContext('2d', { alpha: false });
+        if (!context) return;
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(scratch, 0, 0);
+      })
+      .catch(() => undefined);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [file, stage, options.page, pageCount]);
+
+  function placeOnPage(event: React.MouseEvent<HTMLDivElement>) {
+    if (!signature) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+    setOptions((current) => ({
+      ...current,
+      xCenter: Math.round(Math.min(95, Math.max(5, x))),
+      yTop: Math.round(Math.min(Math.max(0, 100 - current.heightPct), Math.max(0, y))),
+    }));
   }
 
   function pointerDraw(event: React.PointerEvent<HTMLCanvasElement>) {
@@ -378,6 +421,40 @@ export function SignPdfTool() {
                 </button>
               </div>
             )}
+          </div>
+
+          <div className="rounded-card border border-border bg-surface p-3 sm:p-4">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm font-semibold text-foreground">{t('previewLabel')}</p>
+              <p className="text-xs text-muted-foreground">
+                {signature ? t('clickToPlace') : t('saveFirst')}
+              </p>
+            </div>
+            <div
+              className="relative mx-auto w-fit max-w-full cursor-crosshair"
+              onClick={placeOnPage}
+            >
+              <canvas
+                ref={previewRef}
+                aria-hidden="true"
+                className="block h-auto max-h-[45vh] w-auto max-w-full rounded-[2px] border border-border bg-white shadow-sm"
+              />
+              {signature ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={signature.dataUrl}
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -translate-x-1/2"
+                  style={{
+                    top: `${options.yTop}%`,
+                    left: `${options.xCenter}%`,
+                    height: `${options.heightPct}%`,
+                    maxWidth: '94%',
+                  }}
+                />
+              ) : null}
+            </div>
           </div>
 
           <div className="grid gap-5">

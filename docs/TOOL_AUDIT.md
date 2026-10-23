@@ -43,7 +43,17 @@ errors and no overflow.
 
 - **PDF editor, sign, redact, forms:** zoom controls, undo/redo, touch-friendly handles,
   page thumbnails and a clearer “apply to page” model.
+  - Done: the editor keeps its zoom and undo/redo controls and now has a **Fit width**
+    action that measures the scroll area instead of guessing a percentage.
+  - Done: Sign PDF now shows a live page preview with the saved signature overlaid.
+    Clicking the preview places the signature and syncs both position sliders, so the
+    page can be positioned visually rather than only by percentages.
+  - Remaining: page thumbnails, touch-friendly resize handles, and an equivalent
+    visual placement flow for Redact and Fill forms.
 - **OCR:** per-page progress, cancel, language picker and a side-by-side text preview.
+  - Done: PDF and image OCR both have a **Cancel** action that aborts the worker,
+    returns to the configured form, and ignores late progress updates.
+  - Remaining: side-by-side page thumbnails/text preview in the results stage.
 
 ### P2 — common PDF and image tasks
 

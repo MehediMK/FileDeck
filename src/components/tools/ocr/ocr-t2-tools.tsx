@@ -17,7 +17,17 @@ type Stage = 'input' | 'working' | 'done' | 'error';
 
 const MAX_OCR_IMAGE_BYTES = 15 * 1024 * 1024;
 
-function OcrWorking({ percent, page, total }: { percent: number; page: number; total: number }) {
+function OcrWorking({
+  percent,
+  page,
+  total,
+  onCancel,
+}: {
+  percent: number;
+  page: number;
+  total: number;
+  onCancel: () => void;
+}) {
   const t = useTranslations('FileTools.workbench');
   return (
     <div
@@ -44,6 +54,14 @@ function OcrWorking({ percent, page, total }: { percent: number; page: number; t
         />
       </div>
       <p className="mt-2 text-xs text-muted-foreground">{percent}%</p>
+      <button
+        type="button"
+        onClick={onCancel}
+        className={buttonClass('secondary', 'mt-5')}
+        data-testid="ocr-cancel"
+      >
+        {t('cancel')}
+      </button>
     </div>
   );
 }
@@ -144,17 +162,21 @@ export function PdfOcrTool() {
   const mountedRef = useRef(true);
   const openRef = useRef<OpenPdf | null>(null);
   const pickerRef = useRef<HTMLInputElement>(null);
+  const ocrAbortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
+      ocrAbortRef.current?.abort();
       void openRef.current?.destroy();
       openRef.current = null;
     };
   }, []);
 
   function reset() {
+    ocrAbortRef.current?.abort();
+    ocrAbortRef.current = null;
     openRef.current?.destroy();
     openRef.current = null;
     setStage('input');
@@ -209,14 +231,18 @@ export function PdfOcrTool() {
       return;
     }
 
+    const controller = new AbortController();
+    ocrAbortRef.current = controller;
     setStage('working');
     setPage(0);
     setProgress(0.02);
     try {
       const images: { name: string; file: File }[] = [];
       for (const [index, pageNumber] of selected.entries()) {
+        if (controller.signal.aborted) return;
         const canvas = document.createElement('canvas');
         await renderEditorPage(opened.pdf, pageNumber, canvas, Math.max(0.8, dpi / 72));
+        if (controller.signal.aborted) return;
         const blob = await new Promise<Blob>((resolve, reject) => {
           canvas.toBlob(
             (value) => (value ? resolve(value) : reject(new ToolError('failed'))),
@@ -231,31 +257,43 @@ export function PdfOcrTool() {
         setProgress(0.02 + ((index + 1) / selected.length) * 0.2);
       }
 
-      const ocrController = new AbortController();
       const ocrResults = await runOcrJob(
         images,
         language,
         ({ page: pageIndex, value }) => {
-          if (!mountedRef.current) return;
+          if (!mountedRef.current || controller.signal.aborted) return;
           setPage(pageIndex);
           setProgress(0.25 + value * 0.7);
         },
-        ocrController.signal,
+        controller.signal,
       );
-      if (!mountedRef.current) return;
+      if (!mountedRef.current || controller.signal.aborted) return;
       setResults(ocrResults);
       setOutputName(`${safeBaseName(file.name)}-ocr.txt`);
       setProgress(1);
       setStage('done');
     } catch (error) {
+      if (controller.signal.aborted) return;
       setErrorCode(toToolError(error, 'failed').code);
       setStage('error');
+    } finally {
+      if (ocrAbortRef.current === controller) ocrAbortRef.current = null;
     }
   }
 
   if (stage === 'working') {
     return (
-      <OcrWorking percent={Math.round(progress * 100)} page={page} total={Math.max(1, pageCount)} />
+      <OcrWorking
+        percent={Math.round(progress * 100)}
+        page={page}
+        total={Math.max(1, pageCount)}
+        onCancel={() => {
+          ocrAbortRef.current?.abort();
+          setProgress(0);
+          setPage(0);
+          setStage('input');
+        }}
+      />
     );
   }
   if (stage === 'error') {
@@ -365,15 +403,19 @@ export function ImageOcrTool() {
   const [results, setResults] = useState<OcrPageResult[] | null>(null);
   const [errorCode, setErrorCode] = useState<ToolErrorCode>('failed');
   const mountedRef = useRef(true);
+  const ocrAbortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
+      ocrAbortRef.current?.abort();
     };
   }, []);
 
   function reset() {
+    ocrAbortRef.current?.abort();
+    ocrAbortRef.current = null;
     setStage('input');
     setFiles([]);
     setResults(null);
@@ -384,6 +426,8 @@ export function ImageOcrTool() {
 
   async function run() {
     if (files.length === 0) return;
+    const controller = new AbortController();
+    ocrAbortRef.current = controller;
     setStage('working');
     setPage(0);
     setProgress(0.05);
@@ -392,19 +436,22 @@ export function ImageOcrTool() {
         files.map((file) => ({ name: file.name, file })),
         language,
         ({ page: pageIndex, value }) => {
-          if (!mountedRef.current) return;
+          if (!mountedRef.current || controller.signal.aborted) return;
           setPage(pageIndex);
           setProgress(0.05 + value * 0.93);
         },
-        new AbortController().signal,
+        controller.signal,
       );
-      if (!mountedRef.current) return;
+      if (!mountedRef.current || controller.signal.aborted) return;
       setResults(results);
       setProgress(1);
       setStage('done');
     } catch (error) {
+      if (controller.signal.aborted) return;
       setErrorCode(toToolError(error, 'failed').code);
       setStage('error');
+    } finally {
+      if (ocrAbortRef.current === controller) ocrAbortRef.current = null;
     }
   }
 
@@ -414,6 +461,12 @@ export function ImageOcrTool() {
         percent={Math.round(progress * 100)}
         page={page}
         total={Math.max(1, files.length)}
+        onCancel={() => {
+          ocrAbortRef.current?.abort();
+          setProgress(0);
+          setPage(0);
+          setStage('input');
+        }}
       />
     );
   }
