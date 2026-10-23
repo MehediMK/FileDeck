@@ -15,13 +15,13 @@ const isDev = process.env.NODE_ENV !== 'production';
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://supportkori.com https://www.supportkori.com${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
   `connect-src 'self'${isDev ? ' ws: http: https:' : ''}`,
   "worker-src 'self' blob:",
-  "frame-src 'self' blob:",
+  "frame-src 'self' blob: https://supportkori.com https://*.supportkori.com",
   "media-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",

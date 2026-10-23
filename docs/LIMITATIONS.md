@@ -307,3 +307,12 @@ ship them.
 - The contact and AI rate limiters are per instance and in memory, not distributed.
 - Lighthouse/Search Console/DNS steps need the owner's domain and account access; the
   repository ships the configuration and automated budget/a11y checks, not a live deploy.
+
+## Donation widget
+
+- The Support Kori widget is hosted by a third party and appears on every page. It loads a
+  script and a hidden iframe from `supportkori.com`, so that provider can see the page URL
+  and may set its own cookies. FilePolish's privacy and cookies pages say so explicitly.
+- The widget is unavailable offline and is not cached by the service worker. Inside its
+  iframe, payment-gateway navigation is governed by the provider; if a gateway origin is
+  blocked, add it to `frame-src` in `next.config.mjs`.

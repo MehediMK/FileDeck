@@ -158,14 +158,18 @@ Server code has three narrow entry points:
 
 ## Security baseline
 
-- A strict Content-Security-Policy is set in `next.config.mjs`. `default-src 'self'`; no
-  third-party origins. `worker-src 'self' blob:` for worker bundles and previews.
+- A strict Content-Security-Policy is set in `next.config.mjs`. `default-src 'self'`; the
+  only allowed third party is the Support Kori donation widget
+  (`script-src`/`frame-src` for `supportkori.com`). `worker-src 'self' blob:` for worker
+  bundles and previews.
 - `wasm-unsafe-eval` is allowed for pdf.js/tesseract WebAssembly; JS `eval` is not allowed
   in production.
 - Fonts, PDF cmaps and standard fonts are self-hosted, so rendering does not touch a CDN.
-- The Playwright suite records requests during tool runs and fails on cross-origin
-  requests or unexpected POSTs. The contact API and `/api/ai` are the only
-  browser-originated routes carrying user content; both are disclosed before use.
+- The Playwright suite records requests during tool runs and fails on unexpected
+  cross-origin requests or POSTs. The Support Kori donation iframe is the one allowlisted
+  embed and is excluded from that check; requests inside the iframe are the provider's.
+  The contact API and `/api/ai` are the only browser-originated routes carrying user
+  content; both are disclosed before use.
 
 ## Accessibility and theming
 

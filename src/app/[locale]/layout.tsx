@@ -9,6 +9,7 @@ import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { ThemeScript } from '@/components/theme-toggle';
 import { ServiceWorkerRegistration } from '@/components/pwa/service-worker';
+import { SupportWidget } from '@/components/support-widget';
 import '../globals.css';
 
 type LocaleLayoutProps = {
@@ -100,6 +101,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           </main>
           <SiteFooter />
         </NextIntlClientProvider>
+        <SupportWidget />
         <ServiceWorkerRegistration />
       </body>
     </html>

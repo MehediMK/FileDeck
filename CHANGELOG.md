@@ -2,6 +2,15 @@
 
 All notable changes are recorded here. One line per phase or tool.
 
+## [0.9.1] — Support Kori donation widget
+
+- Embed the Support Kori donation widget on every page, allow its script and iframe in the
+  CSP, and make the generated button keyboard-operable with a named frame for screen
+  readers. Disclosure added to the privacy, security, cookies and FAQ copy in both
+  languages.
+- Update the network-privacy and performance checks to allowlist the widget host while
+  still rejecting any other third-party origin.
+
 ## [0.9.0] — Phase 8: PWA, SEO, budgets and deployment
 
 - Add an installable PWA: manifest, 192/512/maskable icons, install button, bilingual

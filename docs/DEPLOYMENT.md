@@ -43,8 +43,10 @@ Rotate the AI and Resend keys if they were ever placed in a client-visible varia
    60-second maximum duration.
 6. Verify the checklist below before announcing the domain.
 
-No third-party scripts, fonts or analytics are loaded at runtime, so the CSP needs no CDN
-entry. If you add one, update the CSP in `next.config.mjs` and the network-privacy suite.
+The only third-party runtime embed is the Support Kori donation widget
+(`supportkori.com`), already allowed in the CSP. If its payment flow opens another origin
+inside the iframe, add that origin to `frame-src` in `next.config.mjs`. Any further embed
+needs a CSP change and a review of the network-privacy suite.
 
 ## Node host behind a CDN
 
@@ -69,7 +71,7 @@ entry. If you add one, update the CSP in `next.config.mjs` and the network-priva
 - Open an AI tool: no `/api/ai` request or banner without pressing the consent control.
 - Send one contact message or confirm the mailto fallback.
 - Lighthouse mobile on home and a tool page: Performance 90+, Accessibility 95+, SEO 100.
-- No requests to hosts other than your own origin in the Network panel.
+- No requests outside your origin and `supportkori.com` in the Network panel.
 
 ## Updating
 

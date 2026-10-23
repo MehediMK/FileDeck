@@ -244,7 +244,7 @@ before building.
 - No MuPDF (AGPL). Use MIT/Apache alternatives and state what is missing.
 - Full English and Bengali UI; Bengali shaping is tested, not assumed.
 - TypeScript strict; no `any` without a written justification.
-- No third-party runtime origins; strict CSP.
+- Strict CSP; the only third-party runtime embed is the Support Kori donation widget.
 - No ads, no paywall, no tracking cookies, no watermark.
 - Original branding, copy, colours and icons.
 

@@ -4,6 +4,7 @@ import { openTool, upload, makePng } from './phase3-fixtures';
 import { makeTextPdf, pdfFile } from './phase7-fixtures';
 
 const SITE = 'https://www.filepolish.coderabd.site';
+const SUPPORT_HOST = /(^|\.)supportkori\.com$/;
 
 async function assertNoSeriousA11yViolations(page: import('@playwright/test').Page) {
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
@@ -169,9 +170,14 @@ test.describe('performance budgets', () => {
         .reduce((total, entry) => total + entry.transferSize, 0),
     );
 
-  test('home ships a small script payload and no third-party calls', async ({ page }) => {
+  test('home ships a small script payload and only the support widget is external', async ({
+    page,
+  }) => {
     await page.goto('/en');
-    await page.waitForLoadState('networkidle');
+    // The support iframe keeps its own connection open, so `networkidle` never
+    // settles. Wait for the widget to render instead, then measure.
+    await page.locator('.sk-widget-btn').waitFor({ state: 'visible', timeout: 15_000 });
+    await page.waitForTimeout(500);
     const bytes = await scriptBytes(page);
     expect(bytes, `home script transfer: ${Math.round(bytes / 1024)} KB`).toBeLessThan(350_000);
 
@@ -181,7 +187,9 @@ test.describe('performance budgets', () => {
       ),
     ]);
     const ownOrigin = new URL(page.url()).origin;
-    expect(hosts.every((host) => host === ownOrigin)).toBe(true);
+    expect(
+      hosts.every((host) => host === ownOrigin || SUPPORT_HOST.test(new URL(host).hostname)),
+    ).toBe(true);
   });
 
   test('a tool page keeps its initial payload in budget', async ({ page }) => {
@@ -223,7 +231,9 @@ test.describe('network privacy', () => {
     const external: string[] = [];
     const posts: string[] = [];
     page.on('request', (request) => {
-      if (new URL(request.url()).origin !== origin) external.push(request.url());
+      if (request.frame() !== page.mainFrame()) return;
+      const url = new URL(request.url());
+      if (url.origin !== origin && !SUPPORT_HOST.test(url.hostname)) external.push(request.url());
       if (request.postData()) posts.push(request.url());
     });
 
