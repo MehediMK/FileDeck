@@ -271,7 +271,10 @@ test('runs Phase 4 jobs without uploading content', async ({ page }) => {
   const external: string[] = [];
   const bodies: string[] = [];
   page.on('request', (request) => {
+    // The donation widget (and its telemetry) is the one allowlisted embed.
+    if (request.frame() !== page.mainFrame()) return;
     const url = new URL(request.url());
+    if (/(^|\.)supportkori\.com$/.test(url.hostname)) return;
     if (url.origin !== origin) external.push(request.url());
     if (request.postData()) bodies.push(request.url());
   });

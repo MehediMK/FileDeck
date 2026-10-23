@@ -716,7 +716,7 @@ export function AiTool({ slug }: { slug: AiToolSlug }) {
           ) : (
             <Field
               id={languageId}
-              label={t('language')}
+              label={t('languageLabel')}
               hint={pdfMode ? t('pdf.summaryLanguageHint') : t('languageHint')}
             >
               <select
@@ -732,7 +732,7 @@ export function AiTool({ slug }: { slug: AiToolSlug }) {
           )}
 
           {config.showTone ? (
-            <Field id={toneId} label={t('tone')}>
+            <Field id={toneId} label={t('toneLabel')}>
               <select
                 id={toneId}
                 value={options.tone}
@@ -750,7 +750,7 @@ export function AiTool({ slug }: { slug: AiToolSlug }) {
           ) : null}
 
           {config.showLength ? (
-            <Field id={lengthId} label={t('length')}>
+            <Field id={lengthId} label={t('lengthLabel')}>
               <select
                 id={lengthId}
                 value={options.length}
@@ -765,7 +765,7 @@ export function AiTool({ slug }: { slug: AiToolSlug }) {
           ) : null}
 
           {config.showAudience ? (
-            <Field id={audienceId} label={t('audience')} hint={t('audienceHint')}>
+            <Field id={audienceId} label={t('audienceLabel')} hint={t('audienceHint')}>
               <input
                 id={audienceId}
                 type="text"

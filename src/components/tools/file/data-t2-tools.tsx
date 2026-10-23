@@ -95,7 +95,7 @@ function XmlOptionsPanel({
 }
 
 export function XmlTool({ direction }: { direction: 'xml-to-json' | 'json-to-xml' }) {
-  const t = useTranslations(`FileTools.${direction}`);
+  const t = useTranslations(`FileTools.${direction === 'xml-to-json' ? 'xmlToJson' : 'jsonToXml'}`);
   return (
     <TextWorkbench<XmlToolOptions>
       accept={

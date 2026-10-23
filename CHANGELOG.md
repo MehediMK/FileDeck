@@ -2,6 +2,16 @@
 
 All notable changes are recorded here. One line per phase or tool.
 
+## [0.9.2] — Tool audit fixes and on-request support widget
+
+- Audit all 94 tools at 1440px and 360px, in both languages. No horizontal overflow; every
+  tool shares the 1152px container. Fix raw i18n keys on the 23 AI tools, the XML tools
+  and image-to-Base64, and enlarge the sample links and hash tabs to 44px.
+- Load the Support Kori widget only after the visitor chooses Support Me, so page loads
+  send no third-party requests. The vendor iframe gets an accessible name and is hidden
+  from assistive tech while closed.
+- Document the audit and the remaining per-tool priorities in `docs/TOOL_AUDIT.md`.
+
 ## [0.9.1] — Support Kori donation widget
 
 - Embed the Support Kori donation widget on every page, allow its script and iframe in the

@@ -217,7 +217,7 @@ export function HashTool() {
             role="tab"
             aria-selected={mode === 'text'}
             onClick={() => setMode('text')}
-            className={`min-h-9 rounded-[3px] px-3 text-sm font-semibold ${
+            className={`min-h-11 rounded-[3px] px-3 text-sm font-semibold ${
               mode === 'text' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'
             }`}
           >
@@ -228,7 +228,7 @@ export function HashTool() {
             role="tab"
             aria-selected={mode === 'file'}
             onClick={() => setMode('file')}
-            className={`min-h-9 rounded-[3px] px-3 text-sm font-semibold ${
+            className={`min-h-11 rounded-[3px] px-3 text-sm font-semibold ${
               mode === 'file' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'
             }`}
           >

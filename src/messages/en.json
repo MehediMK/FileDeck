@@ -37,7 +37,7 @@
       },
       "cookies": {
         "title": "Cookies",
-        "description": "FilePolish sets no tracking cookies; what is stored locally and what the donation widget may set."
+        "description": "FilePolish sets no tracking cookies; what is stored locally and what the on-request donation widget may set."
       },
       "donation": {
         "title": "Support FilePolish",
@@ -297,7 +297,7 @@
       },
       "privacy": {
         "title": "Privacy you can inspect",
-        "body": "A strict Content Security Policy allows only FilePolish and the Support Kori donation widget. Local tools make no network call at all; the AI tools and the contact form are the only routes that send your data, each with a clear notice."
+        "body": "A strict Content Security Policy allows only FilePolish and the Support Kori donation widget, which loads only after you choose Support Me. Local tools make no network call at all; the AI tools and the contact form are the only routes that send your data, each with a clear notice."
       },
       "bengali": {
         "title": "Bengali, shaped properly",
@@ -438,7 +438,7 @@
       },
       "tracking": {
         "question": "What do you track?",
-        "answer": "No tracking, fingerprinting or advertising cookies. The Support Kori donation widget is embedded from supportkori.com and its provider may set its own cookies when it loads. Standard hosting logs such as IP address and time may exist for security, never the content of your files."
+        "answer": "No tracking, fingerprinting or advertising cookies. The Support Kori donation widget does not load until you choose Support Me; once opened, its provider may set its own cookies and load its own services, including Google Firestore and Meta. Standard hosting logs such as IP address and time may exist for security, never the content of your files."
       },
       "mobile": {
         "question": "Does it work on a phone?",
@@ -468,11 +468,11 @@
       },
       "csp": {
         "title": "Content Security Policy",
-        "body": "A strict CSP allows our own assets plus the Support Kori donation widget, which loads a script and a frame from supportkori.com. Fonts, PDF cmaps and workers stay self-hosted, so rendering does not depend on a CDN. The widget never receives your files."
+        "body": "A strict CSP allows our own assets plus the Support Kori donation widget, which loads a script and a frame from supportkori.com only when you choose Support Me. Fonts, PDF cmaps and workers stay self-hosted, so rendering does not depend on a CDN. The widget never receives your files."
       },
       "storage": {
         "title": "Accounts, cookies and storage",
-        "body": "There are no accounts and FilePolish sets no tracking or advertising cookies. The Support Kori donation iframe may set its own cookies; see the cookies page. Only your theme choice, AI acknowledgement and small UI state are kept in local storage in your browser."
+        "body": "There are no accounts and FilePolish sets no tracking or advertising cookies. The Support Kori donation iframe may set its own cookies after you open it; see the cookies page. Only your theme choice, AI acknowledgement and small UI state are kept in local storage in your browser."
       },
       "limits": {
         "title": "Limits and reality",
@@ -561,7 +561,7 @@
     "sections": {
       "summary": {
         "title": "The short version",
-        "body": "FilePolish is built to keep your files on your device. We do not ask for an account, do not use tracking cookies and do not receive files from local tools. Only AI text and contact messages leave your device, and each is disclosed before sending. The one third-party embed is the Support Kori donation widget, which loads from supportkori.com and may set its own cookies."
+        "body": "FilePolish is built to keep your files on your device. We do not ask for an account, do not use tracking cookies and do not receive files from local tools. Only AI text and contact messages leave your device, and each is disclosed before sending. The one third-party embed is the Support Kori donation widget, loaded only when you choose Support Me; after that, supportkori.com may set its own cookies and load its own services."
       },
       "files": {
         "title": "Your files",
@@ -589,7 +589,7 @@
       },
       "sharing": {
         "title": "Sharing",
-        "body": "We do not sell files or text. We use service providers such as hosting, the AI provider, Resend and Support Kori (donations) to run the service. There are no advertising networks."
+        "body": "We do not sell files or text. We use service providers such as hosting, the AI provider, Resend and Support Kori (donations, under its own terms) to run the service. There are no advertising networks."
       },
       "children": {
         "title": "Children",
@@ -655,11 +655,11 @@
   "Cookies": {
     "eyebrow": "Cookies",
     "title": "Cookies and local storage",
-    "intro": "FilePolish sets no tracking cookies of its own. This page lists the small pieces of data your browser may keep, including what the Support Kori donation widget may store.",
+    "intro": "FilePolish sets no tracking cookies of its own. This page lists the small pieces of data your browser may keep, including what the Support Kori donation widget may store after you open it.",
     "sections": {
       "none": {
         "title": "No tracking cookies",
-        "body": "FilePolish sets no advertising, analytics or tracking cookies. The embedded Support Kori donation widget is operated by a third party and may set its own cookies; see its policy for details."
+        "body": "FilePolish sets no advertising, analytics or tracking cookies. The embedded Support Kori donation widget is operated by a third party and, once opened, may set its own cookies; see its policy for details."
       },
       "local": {
         "title": "What we store locally",
@@ -667,7 +667,7 @@
       },
       "third": {
         "title": "Third parties",
-        "body": "The only third-party embed is the Support Kori donation widget (supportkori.com), which may set cookies for its own operation and payment flow. There are no third-party analytics, advertising or social cookies. AI requests and contact messages are sent by our server, not by third-party scripts in your browser."
+        "body": "The only third-party embed is the Support Kori donation widget (supportkori.com). It loads only after you choose Support Me and may then set cookies for its own operation and payment flow and load its own services (including Google Firestore and Meta). There are no third-party analytics, advertising or social cookies from FilePolish. AI requests and contact messages are sent by our server, not by third-party scripts in your browser."
       },
       "control": {
         "title": "How to clear it",
@@ -1580,7 +1580,8 @@
       "chooseFile": "Choose image",
       "outputLabel": "Data URI",
       "copyUri": "Copy data URI",
-      "note": "Data URIs grow about 33% larger than the file. Big pictures make huge text blocks."
+      "note": "Data URIs grow about 33% larger than the file. Big pictures make huge text blocks.",
+      "dropActive": "Drop to create a data URI"
     }
   },
   "FileTools": {

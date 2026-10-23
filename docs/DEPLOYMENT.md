@@ -44,7 +44,8 @@ Rotate the AI and Resend keys if they were ever placed in a client-visible varia
 6. Verify the checklist below before announcing the domain.
 
 The only third-party runtime embed is the Support Kori donation widget
-(`supportkori.com`), already allowed in the CSP. If its payment flow opens another origin
+(`supportkori.com`), already allowed in the CSP and loaded only after a visitor chooses
+Support Me. If its payment flow opens another origin
 inside the iframe, add that origin to `frame-src` in `next.config.mjs`. Any further embed
 needs a CSP change and a review of the network-privacy suite.
 

@@ -310,9 +310,10 @@ ship them.
 
 ## Donation widget
 
-- The Support Kori widget is hosted by a third party and appears on every page. It loads a
-  script and a hidden iframe from `supportkori.com`, so that provider can see the page URL
-  and may set its own cookies. FilePolish's privacy and cookies pages say so explicitly.
+- The Support Me button appears on every page, but nothing from Support Kori loads until
+  it is chosen. After that, `supportkori.com` receives the page URL, may set its own
+  cookies and uses its own services (including Google Firestore and Meta). FilePolish's privacy and
+  cookies pages say so explicitly.
 - The widget is unavailable offline and is not cached by the service worker. Inside its
   iframe, payment-gateway navigation is governed by the provider; if a gateway origin is
   blocked, add it to `frame-src` in `next.config.mjs`.

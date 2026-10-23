@@ -387,7 +387,7 @@ export function TextWorkbench<O>({
                 setFileName(null);
                 setOptionError(null);
               }}
-              className="font-semibold text-primary underline-offset-2 hover:underline"
+              className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-2 hover:underline"
             >
               {t('useSample')}
             </button>

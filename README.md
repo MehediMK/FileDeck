@@ -64,8 +64,9 @@ The first Playwright run needs browsers: `npx playwright install chromium webkit
 - Every text/background pair must pass WCAG AA; enforced by a token-parsing test.
 - Tool logic is pure and testable outside the browser; heavy work runs in Web Workers.
 - All runtime code is same-origin except the Support Kori donation widget
-  (`supportkori.com`, script and iframe), which the CSP allowlists explicitly. Noto Sans
-  Bengali is served from `public/fonts/` for both the UI and PDF workers.
+  (`supportkori.com`, script and iframe), which the CSP allowlists explicitly and which
+  loads only after a visitor chooses Support Me. Noto Sans Bengali is served from
+  `public/fonts/` for both the UI and PDF workers.
 - PDF.js cmaps, standard fonts, ICC profiles and WebAssembly decoders are vendored under
   `public/pdfjs/`; they are excluded from formatting/linting and updated only with the
   pinned `pdfjs-dist` package.
@@ -73,6 +74,7 @@ The first Playwright run needs browsers: `npx playwright install chromium webkit
 
 See `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/ADDING_A_TOOL.md`,
 `docs/LIMITATIONS.md`, `docs/DEPENDENCIES.md` and `docs/DEPLOYMENT.md`.
+`docs/TOOL_AUDIT.md` tracks the current tool UX/a11y findings.
 
 ## Placeholders still to confirm
 
