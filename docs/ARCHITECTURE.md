@@ -1,6 +1,6 @@
 # Architecture
 
-FileDeck is a bilingual (English/Bengali) file toolkit. The defining constraint is that
+FilePolish is a bilingual (English/Bengali) file toolkit. The defining constraint is that
 document, image and data tools run **inside the browser**; the server handles health checks,
 contact-email delivery through Resend and a server-only AI route.
 
@@ -134,7 +134,7 @@ Server code has three narrow entry points:
 - `/api/ai` is server-only and provider-agnostic. It validates the AI tool slug,
   acknowledgement, bounded input and options, checks the origin and same-session consent,
   applies an in-memory rate limit, sends one OpenAI-compatible streaming request and
-  re-emits only FileDeck's own `delta`/`done`/`error` SSE frames. It never logs prompt
+  re-emits only FilePolish's own `delta`/`done`/`error` SSE frames. It never logs prompt
   bodies or results, never accepts arbitrary prompts and confines the key to server env.
 
 ## AI route
@@ -150,7 +150,7 @@ Server code has three narrow entry points:
   effort because the counter is per serverless instance.
 - Only `AI_API_KEY`, `AI_MODEL` and `AI_BASE_URL` are read on the server. No
   `NEXT_PUBLIC_` prefix is used and no provider key is reachable in the browser.
-- FileDeck defines its own stable errors: `forbidden`, `invalidInput`, `unsupported`,
+- FilePolish defines its own stable errors: `forbidden`, `invalidInput`, `unsupported`,
   `tooLong`, `rateLimited`, `quota`, `timeout`, `unavailable` and `failed`. Provider error
   bodies are consumed or ignored, not passed through to the UI.
 - Unit tests cover consent, slug, size, origin, streaming and quota. E2E tests use

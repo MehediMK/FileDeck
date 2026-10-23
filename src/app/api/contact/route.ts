@@ -13,10 +13,10 @@ export const maxDuration = 10;
 type Bucket = { count: number; resetAt: number };
 
 type ContactGlobals = typeof globalThis & {
-  __filedeckContactBuckets?: Map<string, Bucket>;
+  __filepolishContactBuckets?: Map<string, Bucket>;
 };
 
-const buckets = ((globalThis as ContactGlobals).__filedeckContactBuckets ??= new Map());
+const buckets = ((globalThis as ContactGlobals).__filepolishContactBuckets ??= new Map());
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_MESSAGES = 8;
 

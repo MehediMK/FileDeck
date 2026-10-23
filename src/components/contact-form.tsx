@@ -95,7 +95,7 @@ export function ContactForm({ email, mode }: { email: string; mode: ContactMode 
     }
 
     const body = `${value.message}\n\n— ${value.name} (${value.email})`;
-    const mailSubject = value.subject || `FileDeck message from ${value.name}`;
+    const mailSubject = value.subject || `FilePolish message from ${value.name}`;
     window.location.href = buildMailtoUrl({ to: email, subject: mailSubject, body });
   }
 

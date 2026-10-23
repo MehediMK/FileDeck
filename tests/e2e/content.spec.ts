@@ -76,7 +76,7 @@ test.describe('static content pages', () => {
     ).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Choose, run, download' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Made for real deadlines' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'What is FileDeck?' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'What is FilePolish?' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Questions people ask' })).toBeVisible();
   });
 

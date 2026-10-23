@@ -19,10 +19,10 @@ test.describe('File and data tools', () => {
     await gotoTool(page, 'hash-generator');
     const run = page.getByRole('button', { name: 'Generate hash', exact: true });
     await expect(run).toBeDisabled();
-    await page.locator('textarea').fill('FileDeck');
+    await page.locator('textarea').fill('FilePolish');
     await run.click();
     await expect(page.getByTestId('hash-done')).toBeVisible();
-    const expected = createHash('sha256').update('FileDeck').digest('hex');
+    const expected = createHash('sha256').update('FilePolish').digest('hex');
     await expect(page.getByTestId('hash-done').locator('code')).toHaveText(expected);
   });
 

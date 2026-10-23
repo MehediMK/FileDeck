@@ -1,4 +1,4 @@
-# Build Prompt: Private, In-Browser File Toolkit (FileDeck-style)
+# Build Prompt: Private, In-Browser File Toolkit (FilePolish-style)
 
 Paste everything below the line into your CLI agent in an empty project folder.
 Replace the `{{...}}` placeholders first. Run it phase by phase, not all at once.
@@ -136,10 +136,10 @@ Build this carefully. It is the hardest and most valuable tool.
 ## DESIGN DIRECTION (original, not a copy)
 
 - Calm, minimal, card-based; centred hero with one big upload card; rounded tiles; generous spacing
-- Pick my own palette: primary `{{FileDeck}}`, plus neutrals; check every text/background pair for WCAG AA contrast and write the check as a test
+- Pick my own palette: primary `{{FilePolish}}`, plus neutrals; check every text/background pair for WCAG AA contrast and write the check as a test
 - Light and dark mode
 - Mobile-first, touch targets at least 44px
-- Home page sections in this order: hero upload, four tool-group cards with counts, key points (free / private / unlimited / bilingual), popular tools grid with filter chips, how-it-works (3 steps), feature showcases (editor, privacy, Bengali, cross-device), "What is {{FileDeck}}?" explainer, popular jobs links, trust points, FAQ preview, optional donation card, footer
+- Home page sections in this order: hero upload, four tool-group cards with counts, key points (free / private / unlimited / bilingual), popular tools grid with filter chips, how-it-works (3 steps), feature showcases (editor, privacy, Bengali, cross-device), "What is {{FilePolish}}?" explainer, popular jobs links, trust points, FAQ preview, optional donation card, footer
 - Use original illustrations and icons (open-licence icon set is fine, with attribution if required). No copied images.
 
 ## PRIVACY, SECURITY, PERFORMANCE

@@ -26,7 +26,7 @@ export default defineConfig({
       // Exercise the Resend-backed form without sending real email. Every API
       // call is intercepted by the contact tests.
       RESEND_API_KEY: 're_playwright_test',
-      CONTACT_FROM_EMAIL: 'FileDeck <contact@example.com>',
+      CONTACT_FROM_EMAIL: 'FilePolish <contact@example.com>',
       CONTACT_TO_EMAIL: 'inbox@example.com',
     },
   },

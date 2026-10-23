@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next';
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'FileDeck — private PDF, image and data tools',
-    short_name: 'FileDeck',
+    name: 'FilePolish — private PDF, image and data tools',
+    short_name: 'FilePolish',
     description:
       'Edit PDFs, images and data in your browser. Files stay on your device unless you send AI text yourself.',
     id: '/en',

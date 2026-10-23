@@ -3,7 +3,7 @@ export const dynamic = 'force-dynamic';
 export function GET() {
   return Response.json({
     status: 'ok',
-    service: 'filedeck',
+    service: 'filepolish',
     time: new Date().toISOString(),
   });
 }

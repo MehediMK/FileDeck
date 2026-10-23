@@ -6,7 +6,7 @@
 export const AI_MAX_INPUT_CHARS = 40_000;
 export const AI_MAX_PDF_PAGES = 80;
 export const AI_MAX_OUTPUT_TOKENS = 1_600;
-export const AI_CONSENT_KEY = 'filedeck-ai-consent';
+export const AI_CONSENT_KEY = 'filepolish-ai-consent';
 export const AI_CONSENT_VERSION = 'ai-text-v1';
 
 export const AI_TONES = [

@@ -27,12 +27,12 @@ import { TextWorkbench } from './text-workbench';
 import { FileDrop } from '../file-drop';
 
 const XML_SAMPLE =
-  '<?xml version="1.0" encoding="UTF-8"?>\n<library>\n  <book id="1">\n    <title>FileDeck Guide</title>\n    <year>2026</year>\n  </book>\n  <book id="2">\n    <title>নমুনা বই</title>\n    <year>2025</year>\n  </book>\n</library>\n';
+  '<?xml version="1.0" encoding="UTF-8"?>\n<library>\n  <book id="1">\n    <title>FilePolish Guide</title>\n    <year>2026</year>\n  </book>\n  <book id="2">\n    <title>নমুনা বই</title>\n    <year>2025</year>\n  </book>\n</library>\n';
 const JSON_XML_SAMPLE = JSON.stringify(
   {
     library: {
       book: [
-        { '@_id': '1', title: 'FileDeck Guide', year: '2026' },
+        { '@_id': '1', title: 'FilePolish Guide', year: '2026' },
         { '@_id': '2', title: 'নমুনা বই', year: '2025' },
       ],
     },

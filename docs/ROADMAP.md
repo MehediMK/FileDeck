@@ -1,10 +1,10 @@
 # Roadmap
 
-FileDeck is built in phases. Each phase ends with lint, type checks, unit tests, a
+FilePolish is built in phases. Each phase ends with lint, type checks, unit tests, a
 production build, Playwright checks and a written status report. Work stops there until the
 next **continue**.
 
-Source of truth for scope: `filedeck-style-build-prompt.md`. This file tracks progress and
+Source of truth for scope: `filepolish-style-build-prompt.md`. This file tracks progress and
 the concrete exit criteria for each phase.
 
 Last updated: Phase 8 complete (October 2026).
@@ -147,7 +147,7 @@ layouts and OCR remain explicit Phase 5/7 work.
 - Added **Resend** contact delivery through `/api/contact`, with validation, a honeypot,
   same-origin checks, short field limits, a best-effort in-memory rate limit and an explicit
   mailto fallback when the server variables are missing. Messages are never logged by
-  FileDeck. Privacy, security and FAQ copy disclose the new route.
+  FilePolish. Privacy, security and FAQ copy disclose the new route.
 
 Exit met: conjuncts survive export, `ActualText` preserves the logical Unicode string for
 external extraction, the suite passes, and every UI key exists in both locales.
@@ -161,7 +161,7 @@ external extraction, the suite passes, and every UI key exists in both locales.
   origin, applies an in-memory **12 requests / 10 minutes / IP** limit and enforces a
   45-second provider timeout.
 - Streamed responses use an OpenAI-compatible endpoint configured with server-only
-  `AI_API_KEY`, `AI_MODEL` and `AI_BASE_URL`. The route re-emits only FileDeck's own
+  `AI_API_KEY`, `AI_MODEL` and `AI_BASE_URL`. The route re-emits only FilePolish's own
   `delta`/`done`/`error` SSE events, never provider frames or raw prompt bodies.
 - PDF tools extract text locally with PDF.js and send only that text to the server. The PDF
   itself never leaves the device. Summaries accept 40,000 characters over up to 80 pages;
@@ -261,7 +261,7 @@ installs them with `--with-deps`. Local runs use Chromium and the mobile profile
 
 ## Open decisions
 
-- Final product name (FileDeck is provisional).
+- Final product name (FilePolish is provisional).
 - `CONTACT_FROM_EMAIL` / `CONTACT_TO_EMAIL` and the verified Resend domain.
 - `NEXT_PUBLIC_DONATION_URL`.
 - Legal review of privacy, terms and cookies.

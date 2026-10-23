@@ -5,14 +5,14 @@ describe('PDF text support', () => {
   it('detects Bengali script and joiners', () => {
     expect(containsBengali('বাংলা')).toBe(true);
     expect(containsBengali('ক্ষ\u200c')).toBe(true);
-    expect(containsBengali('FileDeck')).toBe(false);
+    expect(containsBengali('FilePolish')).toBe(false);
   });
 
   it('accepts Latin, Bengali and common typographic punctuation', () => {
     for (const text of [
-      'FileDeck',
+      'FilePolish',
       'বাংলা যুক্তাক্ষর',
-      'FileDeck — বাংলা',
+      'FilePolish — বাংলা',
       '“সঠিক” ফাইল',
       'মূল্য ₹১০',
       'Line one\nLine two',

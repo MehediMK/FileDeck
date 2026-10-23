@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { openTool, upload, makePng } from './phase3-fixtures';
 import { makeTextPdf, pdfFile } from './phase7-fixtures';
 
-const SITE = 'https://www.filedeck.mehedimk.site';
+const SITE = 'https://www.filepolish.mehedimk.site';
 
 async function assertNoSeriousA11yViolations(page: import('@playwright/test').Page) {
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
@@ -95,8 +95,8 @@ test.describe('SEO and discovery', () => {
     expect(manifest.status()).toBe(200);
     const data = await manifest.json();
     expect(data).toMatchObject({
-      name: expect.stringContaining('FileDeck'),
-      short_name: 'FileDeck',
+      name: expect.stringContaining('FilePolish'),
+      short_name: 'FilePolish',
       start_url: '/en',
       display: 'standalone',
       theme_color: '#0e726f',

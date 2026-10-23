@@ -82,7 +82,7 @@ export function buildContactEmail(message: ContactMessage): {
   html: string;
 } {
   const subject = singleLine(
-    `[FileDeck] ${message.subject || `Message from ${message.name}`}`,
+    `[FilePolish] ${message.subject || `Message from ${message.name}`}`,
   ).slice(0, 200);
 
   const paragraphs = message.message

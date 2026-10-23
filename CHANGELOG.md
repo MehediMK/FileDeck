@@ -43,7 +43,7 @@ All notable changes are recorded here. One line per phase or tool.
   validates the slug/options/body, checks the origin, applies an in-memory 12-requests-per-10-minutes
   limit and enforces a 45-second provider timeout.
 - Stream results through a single OpenAI-compatible endpoint configured with server-only
-  `AI_API_KEY`, `AI_MODEL` and `AI_BASE_URL`. The route re-emits only FileDeck's own
+  `AI_API_KEY`, `AI_MODEL` and `AI_BASE_URL`. The route re-emits only FilePolish's own
   `delta`/`done`/`error` SSE events, never provider frames or raw prompt bodies. No prompt
   or output is logged, and provider error bodies are consumed rather than surfaced.
 - Extract PDF text locally with PDF.js before sending anything; the PDF itself never leaves
@@ -74,7 +74,7 @@ All notable changes are recorded here. One line per phase or tool.
   and a mailto fallback when Resend is not configured. The API key never reaches the browser.
 - Add English and Bengali contact states for sending, success, unavailable, rate limit,
   validation and network failure, plus a contact section in the privacy draft.
-- Make `https://www.filedeck.mehedimk.site` the canonical site URL at the root path; no
+- Make `https://www.filepolish.mehedimk.site` the canonical site URL at the root path; no
   `NEXT_PUBLIC_BASE_PATH` is active for the custom domain.
 - Raise the suite to **253 unit tests in 18 files** and **117 Playwright cases per browser
   profile** (234 across the local Chromium and mobile-Chromium matrix; WebKit runs in CI).

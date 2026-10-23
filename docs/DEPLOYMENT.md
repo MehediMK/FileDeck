@@ -1,6 +1,6 @@
 # Deployment
 
-FileDeck is a Next.js 16 app with a static shell, client-side workers, and three small
+FilePolish is a Next.js 16 app with a static shell, client-side workers, and three small
 server routes. The browser never uploads files; only contact messages and the AI tools'
 explicitly confirmed text reach a server.
 
@@ -19,17 +19,17 @@ the alternative.
 
 ## Environment variables
 
-| Variable                    | Scope  | Required | Notes                                             |
-| --------------------------- | ------ | -------- | ------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`      | client | yes      | Canonical origin, e.g. `https://filedeck.example` |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | client | no       | Shown as a mailto fallback                        |
-| `NEXT_PUBLIC_DONATION_URL`  | client | no       | Hides the support card while empty                |
-| `AI_API_KEY`                | server | for AI   | Never prefix with `NEXT_PUBLIC_`                  |
-| `AI_MODEL`                  | server | for AI   | OpenAI-compatible model id                        |
-| `AI_BASE_URL`               | server | no       | Defaults to the provider base URL                 |
-| `RESEND_API_KEY`            | server | for mail | Contact delivery                                  |
-| `CONTACT_FROM_EMAIL`        | server | for mail | Must be a verified Resend sender                  |
-| `CONTACT_TO_EMAIL`          | server | no       | Inbox override                                    |
+| Variable                    | Scope  | Required | Notes                                               |
+| --------------------------- | ------ | -------- | --------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`      | client | yes      | Canonical origin, e.g. `https://filepolish.example` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | client | no       | Shown as a mailto fallback                          |
+| `NEXT_PUBLIC_DONATION_URL`  | client | no       | Hides the support card while empty                  |
+| `AI_API_KEY`                | server | for AI   | Never prefix with `NEXT_PUBLIC_`                    |
+| `AI_MODEL`                  | server | for AI   | OpenAI-compatible model id                          |
+| `AI_BASE_URL`               | server | no       | Defaults to the provider base URL                   |
+| `RESEND_API_KEY`            | server | for mail | Contact delivery                                    |
+| `CONTACT_FROM_EMAIL`        | server | for mail | Must be a verified Resend sender                    |
+| `CONTACT_TO_EMAIL`          | server | no       | Inbox override                                      |
 
 Rotate the AI and Resend keys if they were ever placed in a client-visible variable.
 

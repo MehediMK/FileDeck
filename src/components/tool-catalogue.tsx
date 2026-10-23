@@ -7,7 +7,7 @@ import { CloseIcon, SearchIcon } from '@/components/icons';
 import { ToolCard } from './tools/tool-card';
 
 const GROUPS: ToolGroupFilter[] = ['all', 'pdf', 'image', 'write', 'file'];
-const URL_CHANGE_EVENT = 'filedeck:urlchange';
+const URL_CHANGE_EVENT = 'filepolish:urlchange';
 
 function subscribeToUrl(onChange: () => void) {
   window.addEventListener('popstate', onChange);

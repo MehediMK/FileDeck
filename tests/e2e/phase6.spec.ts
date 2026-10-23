@@ -46,7 +46,7 @@ test.describe(PDF_WORK, () => {
         name: 'meeting.pdf',
         mimeType: 'application/pdf',
         buffer: await makePdf(2, {
-          text: 'The committee agreed to review the FileDeck phase plan.',
+          text: 'The committee agreed to review the FilePolish phase plan.',
         }),
       });
 
@@ -83,7 +83,7 @@ test.describe(PDF_WORK, () => {
       .setInputFiles({
         name: 'report.pdf',
         mimeType: 'application/pdf',
-        buffer: await makePdf(1, { text: 'FileDeck runs files on the device.' }),
+        buffer: await makePdf(1, { text: 'FilePolish runs files on the device.' }),
       });
 
     await expect(page.getByText('report.pdf')).toBeVisible({ timeout: 20_000 });
@@ -103,7 +103,7 @@ test.describe(PDF_WORK, () => {
       consent: true,
       tone: 'neutral',
       targetLanguage: 'bn',
-      text: expect.stringContaining('FileDeck runs files on the device.'),
+      text: expect.stringContaining('FilePolish runs files on the device.'),
     });
   });
 

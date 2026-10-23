@@ -334,7 +334,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* What is FileDeck */}
+      {/* What is FilePolish */}
       <section className="py-16 sm:py-20">
         <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
           <h2 className="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl">

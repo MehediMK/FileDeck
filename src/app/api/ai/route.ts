@@ -14,10 +14,10 @@ const TIMEOUT_MS = 45_000;
 
 type Bucket = { count: number; resetAt: number };
 type AiGlobals = typeof globalThis & {
-  __filedeckAiBuckets?: Map<string, Bucket>;
+  __filepolishAiBuckets?: Map<string, Bucket>;
 };
 
-const buckets = ((globalThis as AiGlobals).__filedeckAiBuckets ??= new Map());
+const buckets = ((globalThis as AiGlobals).__filepolishAiBuckets ??= new Map());
 
 function json(body: unknown, status = 200): Response {
   return Response.json(body, {

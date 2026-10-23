@@ -1,9 +1,9 @@
-/* FileDeck service worker — hand-written, no third-party runtime. */
+/* FilePolish service worker — hand-written, no third-party runtime. */
 /* eslint-disable no-undef */
 
 const VERSION = 'v1';
-const SHELL_CACHE = `filedeck-shell-${VERSION}`;
-const ASSET_CACHE = `filedeck-assets-${VERSION}`;
+const SHELL_CACHE = `filepolish-shell-${VERSION}`;
+const ASSET_CACHE = `filepolish-assets-${VERSION}`;
 
 const OFFLINE_PAGES = {
   en: '/en/offline',

@@ -92,7 +92,7 @@ describe('contact email payload', () => {
 
   it('prefixes the subject and keeps the plain-text body', () => {
     const email = buildContactEmail(message);
-    expect(email.subject).toBe('[FileDeck] A question');
+    expect(email.subject).toBe('[FilePolish] A question');
     expect(email.text).toBe(
       'First line\nSecond line\n\n<b>Not bold</b>\n\n— M <script> <person@example.com>',
     );
@@ -112,7 +112,7 @@ describe('contact email payload', () => {
 
   it('falls back to the sender name in the subject', () => {
     expect(buildContactEmail({ ...message, subject: '' }).subject).toBe(
-      '[FileDeck] Message from M <script>',
+      '[FilePolish] Message from M <script>',
     );
   });
 });

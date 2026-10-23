@@ -164,7 +164,7 @@ describe('AI stream helpers', () => {
     ]);
   });
 
-  it('decodes FileDeck events and OpenAI chunks', () => {
+  it('decodes FilePolish events and OpenAI chunks', () => {
     expect(decodeAiFrame({ event: 'delta', data: '{"text":"filetek"}' })).toEqual({
       type: 'delta',
       text: 'filetek',

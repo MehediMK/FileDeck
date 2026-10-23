@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "title": "FileDeck — private file tools that run in your browser",
+    "title": "FilePolish — private file tools that run in your browser",
     "description": "Merge, edit, convert and understand your files without uploading them. Free, no sign-up, English and Bengali.",
     "pages": {
       "features": {
@@ -17,11 +17,11 @@
       },
       "security": {
         "title": "Security and privacy",
-        "description": "How FileDeck keeps files on your device, what the AI tools send, and how to report a vulnerability."
+        "description": "How FilePolish keeps files on your device, what the AI tools send, and how to report a vulnerability."
       },
       "about": {
         "title": "About",
-        "description": "Why FileDeck exists, who it is for, and how it is being built."
+        "description": "Why FilePolish exists, who it is for, and how it is being built."
       },
       "contact": {
         "title": "Contact",
@@ -29,25 +29,25 @@
       },
       "privacy": {
         "title": "Privacy policy",
-        "description": "What FileDeck does with your files, text and local storage. Draft policy."
+        "description": "What FilePolish does with your files, text and local storage. Draft policy."
       },
       "terms": {
         "title": "Terms of use",
-        "description": "The rules for using FileDeck. Draft terms."
+        "description": "The rules for using FilePolish. Draft terms."
       },
       "cookies": {
         "title": "Cookies",
-        "description": "FileDeck uses no tracking cookies. What is stored locally and why."
+        "description": "FilePolish uses no tracking cookies. What is stored locally and why."
       },
       "donation": {
-        "title": "Support FileDeck",
-        "description": "Help keep FileDeck free, private and ad-free."
+        "title": "Support FilePolish",
+        "description": "Help keep FilePolish free, private and ad-free."
       }
     }
   },
   "Chrome": {
     "skipToContent": "Skip to content",
-    "homeLabel": "FileDeck home",
+    "homeLabel": "FilePolish home",
     "languageLabel": "Change language",
     "themeLabel": "Change colour theme",
     "english": "English",
@@ -63,7 +63,7 @@
       "about": "About"
     },
     "status": "Phase 8 complete: 94 tools, 71 local and 23 AI-assisted. Install it as an app and visited tools work offline.",
-    "installApp": "Install FileDeck as an app"
+    "installApp": "Install FilePolish as an app"
   },
   "Footer": {
     "tagline": "Quiet tools for loud deadlines.",
@@ -191,7 +191,7 @@
       "failed": "The count stopped unexpectedly. Try again."
     },
     "report": {
-      "heading": "FileDeck — Word count",
+      "heading": "FilePolish — Word count",
       "file": "File",
       "generated": "Generated",
       "readingTime": "Estimated reading time",
@@ -288,7 +288,7 @@
       "step3Body": "Check the size before and after, rename if you like, then save the new file."
     },
     "showcase": {
-      "eyebrow": "Why FileDeck",
+      "eyebrow": "Why FilePolish",
       "title": "Made for real deadlines",
       "subtitle": "Designed around the small jobs students, office workers and freelancers do every week.",
       "editor": {
@@ -309,8 +309,8 @@
       }
     },
     "about": {
-      "title": "What is FileDeck?",
-      "p1": "FileDeck is a calm, ad-free collection of browser-based file tools. Small PDF, image, data and writing jobs in one place — without an account, a sign-up wall or a watermark.",
+      "title": "What is FilePolish?",
+      "p1": "FilePolish is a calm, ad-free collection of browser-based file tools. Small PDF, image, data and writing jobs in one place — without an account, a sign-up wall or a watermark.",
       "p2": "Most work happens on your device. Only the AI tools and the contact form send text, and each explains what leaves the device first. English and Bengali are both first-class: the interface, the fonts and the PDF output."
     },
     "trust": {
@@ -340,7 +340,7 @@
     },
     "donation": {
       "title": "Keep it free and ad-free",
-      "body": "Hosting, fonts and AI credits cost money. If FileDeck saves you time, you can chip in. No feature is ever unlocked by paying.",
+      "body": "Hosting, fonts and AI credits cost money. If FilePolish saves you time, you can chip in. No feature is ever unlocked by paying.",
       "cta": "Support the project",
       "note": "Optional. Every tool stays free for everyone."
     },
@@ -397,7 +397,7 @@
         "answer": "No. PDF, image, file and data tools run in your browser. There is no code path that sends the file to a server. Only AI text and contact messages leave the browser, and each is disclosed first."
       },
       "free": {
-        "question": "Is FileDeck really free?",
+        "question": "Is FilePolish really free?",
         "answer": "Yes. Local tools have no sign-up, paywall or watermark. AI tools have rate and size limits to control provider cost, but they do not require payment."
       },
       "account": {
@@ -414,7 +414,7 @@
       },
       "offline": {
         "question": "Does it work offline?",
-        "answer": "Once a tool has loaded, local work continues without a network connection. Install FileDeck as an app and the shell plus the tools you have opened stay available offline. AI tools always need the internet."
+        "answer": "Once a tool has loaded, local work continues without a network connection. Install FilePolish as an app and the shell plus the tools you have opened stay available offline. AI tools always need the internet."
       },
       "limits": {
         "question": "What is the file size limit?",
@@ -456,7 +456,7 @@
   "Security": {
     "eyebrow": "Security",
     "title": "Security and privacy",
-    "intro": "By default, FileDeck does not upload your files. This page explains the exceptions and the parts you should not take on trust.",
+    "intro": "By default, FilePolish does not upload your files. This page explains the exceptions and the parts you should not take on trust.",
     "sections": {
       "local": {
         "title": "Where your files go",
@@ -480,7 +480,7 @@
       },
       "logs": {
         "title": "Server logs",
-        "body": "Our host, the AI route and Resend may keep standard security or delivery logs: time, IP address, request type and status. File contents, AI prompts and contact messages are not logged by FileDeck."
+        "body": "Our host, the AI route and Resend may keep standard security or delivery logs: time, IP address, request type and status. File contents, AI prompts and contact messages are not logged by FilePolish."
       },
       "disclosure": {
         "title": "Reporting a vulnerability",
@@ -491,9 +491,9 @@
   "About": {
     "eyebrow": "About",
     "title": "A quiet toolkit, built in the open",
-    "intro": "FileDeck is an independent project for fast file jobs where privacy is not an optional feature.",
+    "intro": "FilePolish is an independent project for fast file jobs where privacy is not an optional feature.",
     "whyTitle": "Why it exists",
-    "whyBody": "Students, office workers and freelancers get stuck on small file jobs every week: joining two PDFs, shrinking a photo for a form, changing a data format. Many sites turn those jobs into an upload, an account and a watermark. FileDeck takes the opposite path: do the work where the file already is.",
+    "whyBody": "Students, office workers and freelancers get stuck on small file jobs every week: joining two PDFs, shrinking a photo for a form, changing a data format. Many sites turn those jobs into an upload, an account and a watermark. FilePolish takes the opposite path: do the work where the file already is.",
     "principlesTitle": "The principles we do not compromise on",
     "principles": {
       "privacy": {
@@ -544,7 +544,7 @@
       "rateLimited": "Too many messages. Please wait a few minutes.",
       "tooLong": "That message is longer than the allowed limit.",
       "unavailable": "Email sending is not configured yet.",
-      "apiHint": "This form sends your message to FileDeck through Resend. Do not include passwords or sensitive files.",
+      "apiHint": "This form sends your message to FilePolish through Resend. Do not include passwords or sensitive files.",
       "required": "Please fill in this field.",
       "invalidEmail": "Please enter a valid email address.",
       "unavailableTitle": "Contact details are being finalised",
@@ -552,16 +552,16 @@
     },
     "privacyNote": "Do not include passwords, documents or sensitive files in your message. If we need a sample, we will ask first.",
     "asideTitle": "Before you send",
-    "responseNote": "We aim to reply within a few working days. FileDeck is a small project, so thank you for your patience."
+    "responseNote": "We aim to reply within a few working days. FilePolish is a small project, so thank you for your patience."
   },
   "Privacy": {
     "eyebrow": "Privacy",
     "title": "Privacy policy",
-    "intro": "This policy explains what FileDeck does with your files, text and browser storage. It is written to match the code, not to describe an aspiration.",
+    "intro": "This policy explains what FilePolish does with your files, text and browser storage. It is written to match the code, not to describe an aspiration.",
     "sections": {
       "summary": {
         "title": "The short version",
-        "body": "FileDeck is built to keep your files on your device. We do not ask for an account, do not use tracking cookies and do not receive files from local tools. Only AI text and contact messages leave your device, and each is disclosed before sending."
+        "body": "FilePolish is built to keep your files on your device. We do not ask for an account, do not use tracking cookies and do not receive files from local tools. Only AI text and contact messages leave your device, and each is disclosed before sending."
       },
       "files": {
         "title": "Your files",
@@ -581,7 +581,7 @@
       },
       "logs": {
         "title": "Server logs",
-        "body": "Our hosting provider, the AI route and Resend may keep standard security or delivery logs: time, IP address, request type and status. File contents, AI prompts and contact messages are not logged by FileDeck."
+        "body": "Our hosting provider, the AI route and Resend may keep standard security or delivery logs: time, IP address, request type and status. File contents, AI prompts and contact messages are not logged by FilePolish."
       },
       "analytics": {
         "title": "Analytics",
@@ -593,7 +593,7 @@
       },
       "children": {
         "title": "Children",
-        "body": "FileDeck is not directed at children and has no accounts. We do not knowingly collect personal information from children."
+        "body": "FilePolish is not directed at children and has no accounts. We do not knowingly collect personal information from children."
       },
       "rights": {
         "title": "Your choices",
@@ -608,15 +608,15 @@
   "Terms": {
     "eyebrow": "Terms",
     "title": "Terms of use",
-    "intro": "These terms cover your use of FileDeck. They are a draft and will be reviewed before public launch.",
+    "intro": "These terms cover your use of FilePolish. They are a draft and will be reviewed before public launch.",
     "sections": {
       "acceptance": {
         "title": "Acceptance",
-        "body": "By using FileDeck, you agree to these terms. If you do not agree, please do not use the site."
+        "body": "By using FilePolish, you agree to these terms. If you do not agree, please do not use the site."
       },
       "service": {
         "title": "The service",
-        "body": "FileDeck provides browser-based file tools and limited AI writing help. The service is free, but uptime and specific results are not guaranteed."
+        "body": "FilePolish provides browser-based file tools and limited AI writing help. The service is free, but uptime and specific results are not guaranteed."
       },
       "warranty": {
         "title": "No warranty",
@@ -624,7 +624,7 @@
       },
       "use": {
         "title": "Acceptable use",
-        "body": "Do not use FileDeck to process illegal or harmful content, or content that violates someone else's rights. Do not use the AI tools for harassment, fraud or generating malicious code."
+        "body": "Do not use FilePolish to process illegal or harmful content, or content that violates someone else's rights. Do not use the AI tools for harassment, fraud or generating malicious code."
       },
       "files": {
         "title": "Your files and content",
@@ -640,7 +640,7 @@
       },
       "changes": {
         "title": "Changes",
-        "body": "We may change features and these terms. Significant changes will be announced on the site; continuing to use FileDeck means you accept the updated terms."
+        "body": "We may change features and these terms. Significant changes will be announced on the site; continuing to use FilePolish means you accept the updated terms."
       },
       "law": {
         "title": "Governing law",
@@ -655,7 +655,7 @@
   "Cookies": {
     "eyebrow": "Cookies",
     "title": "Cookies and local storage",
-    "intro": "FileDeck does not use tracking cookies. This page lists the small pieces of data your browser may keep.",
+    "intro": "FilePolish does not use tracking cookies. This page lists the small pieces of data your browser may keep.",
     "sections": {
       "none": {
         "title": "No tracking cookies",
@@ -663,7 +663,7 @@
       },
       "local": {
         "title": "What we store locally",
-        "body": "We use local storage for your theme choice, your AI acknowledgement and small UI state. The key filedeck-theme holds only light or dark."
+        "body": "We use local storage for your theme choice, your AI acknowledgement and small UI state. The key filepolish-theme holds only light or dark."
       },
       "third": {
         "title": "Third parties",
@@ -682,7 +682,7 @@
   "Donation": {
     "eyebrow": "Support",
     "title": "Keep the deck free",
-    "intro": "FileDeck has no ads, paywall or tracking. If it saves you time, you can help cover hosting and AI credits.",
+    "intro": "FilePolish has no ads, paywall or tracking. If it saves you time, you can help cover hosting and AI credits.",
     "whereTitle": "Where the money goes",
     "items": {
       "hosting": {
@@ -2048,7 +2048,7 @@
   },
   "AiTools": {
     "consentTitle": "Your text will leave this device",
-    "consentBody": "This tool sends the text you enter to an AI provider to produce the result. FileDeck does not store prompts or results; a third-party AI provider processes them under its own terms.",
+    "consentBody": "This tool sends the text you enter to an AI provider to produce the result. FilePolish does not store prompts or results; a third-party AI provider processes them under its own terms.",
     "consentSensitive": "Do not paste passwords, ID numbers or private personal data.",
     "consentOnce": "You will see this once per browser session. You can start over without using it.",
     "consentAccept": "I understand — send my text",

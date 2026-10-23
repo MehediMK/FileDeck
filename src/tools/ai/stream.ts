@@ -86,7 +86,7 @@ export function readOpenAiChunk(payload: string): OpenAiChunk | null {
   return { kind: 'text', text: content };
 }
 
-/** Decodes one of FileDeck's own SSE frames. */
+/** Decodes one of FilePolish's own SSE frames. */
 export function decodeAiFrame(frame: SseFrame): AiStreamEvent | null {
   if (frame.event === 'done') return { type: 'done' };
   if (frame.event !== 'delta' && frame.event !== 'error') return null;

@@ -11,8 +11,8 @@ export function socialImages(locale: string) {
       height: 630,
       alt:
         suffix === 'bn'
-          ? 'FileDeck — আপনার ফাইল আপনার কাছেই থাকে'
-          : 'FileDeck — your files stay on your device',
+          ? 'FilePolish — আপনার ফাইল আপনার কাছেই থাকে'
+          : 'FilePolish — your files stay on your device',
     },
   ];
 }

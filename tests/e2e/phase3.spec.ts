@@ -170,12 +170,12 @@ test.describe('PDF tools', () => {
 
   test('extracts selectable text', async ({ page }) => {
     await openTool(page, 'pdf-to-text');
-    await upload(page, [pdf(await makePdf(1, { text: 'Hello from FileDeck' }))]);
+    await upload(page, [pdf(await makePdf(1, { text: 'Hello from FilePolish' }))]);
     await runAndWait(page, 'Extract text');
-    await expect(page.getByTestId('job-done')).toContainText('Hello from FileDeck');
+    await expect(page.getByTestId('job-done')).toContainText('Hello from FilePolish');
     const { buffer, download: file } = await download(page);
     expect(file.suggestedFilename()).toBe('source-text.txt');
-    expect(buffer.toString('utf8')).toContain('Hello from FileDeck');
+    expect(buffer.toString('utf8')).toContain('Hello from FilePolish');
   });
 });
 

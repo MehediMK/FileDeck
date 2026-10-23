@@ -11,7 +11,7 @@ vi.mock('resend', () => ({
 import { POST } from '@/app/api/contact/route';
 
 type ContactGlobals = typeof globalThis & {
-  __filedeckContactBuckets?: Map<string, unknown>;
+  __filepolishContactBuckets?: Map<string, unknown>;
 };
 
 const payload = {
@@ -44,9 +44,9 @@ async function body(response: Response): Promise<unknown> {
 beforeEach(() => {
   sendMock.mockReset();
   sendMock.mockResolvedValue({ error: null });
-  (globalThis as ContactGlobals).__filedeckContactBuckets?.clear();
+  (globalThis as ContactGlobals).__filepolishContactBuckets?.clear();
   vi.stubEnv('RESEND_API_KEY', 're_test');
-  vi.stubEnv('CONTACT_FROM_EMAIL', 'FileDeck <contact@example.com>');
+  vi.stubEnv('CONTACT_FROM_EMAIL', 'FilePolish <contact@example.com>');
   vi.stubEnv('CONTACT_TO_EMAIL', 'inbox@example.com');
   vi.stubEnv('NEXT_PUBLIC_CONTACT_EMAIL', '');
 });
@@ -95,10 +95,10 @@ describe('contact API', () => {
     expect(sendMock).toHaveBeenCalledTimes(1);
     expect(sendMock).toHaveBeenCalledWith(
       expect.objectContaining({
-        from: 'FileDeck <contact@example.com>',
+        from: 'FilePolish <contact@example.com>',
         to: ['inbox@example.com'],
         replyTo: 'mehedi@example.com',
-        subject: '[FileDeck] A question',
+        subject: '[FilePolish] A question',
       }),
     );
   });

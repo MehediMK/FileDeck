@@ -7,7 +7,7 @@ vi.stubGlobal('fetch', fetchMock);
 import { POST } from '@/app/api/ai/route';
 
 type AiGlobals = typeof globalThis & {
-  __filedeckAiBuckets?: Map<string, unknown>;
+  __filepolishAiBuckets?: Map<string, unknown>;
 };
 
 function sseBody(...frames: string[]): Response {
@@ -48,7 +48,7 @@ async function json(response: Response): Promise<Record<string, unknown>> {
 
 beforeEach(() => {
   fetchMock.mockReset();
-  (globalThis as AiGlobals).__filedeckAiBuckets?.clear();
+  (globalThis as AiGlobals).__filepolishAiBuckets?.clear();
   vi.stubEnv('AI_API_KEY', 'ai_test_key');
   vi.stubEnv('AI_MODEL', 'test-model');
   vi.stubEnv('AI_BASE_URL', 'https://provider.example/v1');
@@ -93,7 +93,7 @@ describe('AI route', () => {
     }
   });
 
-  it('streams the provider result as FileDeck-only SSE events', async () => {
+  it('streams the provider result as FilePolish-only SSE events', async () => {
     fetchMock.mockResolvedValue(
       sseBody(
         'data: {"choices":[{"delta":{"content":"বাংলা "}}]}\n\n',
@@ -126,7 +126,7 @@ describe('AI route', () => {
     );
     expect(providerBody).toMatchObject({ model: 'test-model', stream: true, max_tokens: 900 });
     expect(providerBody.messages[0]?.role).toBe('system');
-    expect(providerBody.messages[0]?.content).toContain("FileDeck's writing assistant");
+    expect(providerBody.messages[0]?.content).toContain("FilePolish's writing assistant");
     expect(providerBody.messages[1]?.content).toContain('rainy mornings.');
   });
 

@@ -195,14 +195,14 @@ ship them.
 
 ## Contact form
 
-- The form sends the name, email address, optional subject and message to the FileDeck
+- The form sends the name, email address, optional subject and message to the FilePolish
   server, which delivers them through **Resend**. This is the only non-AI route that sends
   user text. The form says so before submission and links to the privacy policy.
 - The server validates lengths and email syntax, checks the request origin, ignores a
   filled honeypot field and applies a small in-memory rate limit. Serverless instances do
   not share that counter, so it is a speed bump, not a guarantee.
 - Do not send passwords, identity documents or sensitive files. There are no attachments.
-  Email is not end-to-end encrypted; FileDeck does not log the message, but Resend and the
+  Email is not end-to-end encrypted; FilePolish does not log the message, but Resend and the
   receiving mailbox provider may retain delivery metadata under their own policies.
 - Without `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` and a recipient, the page falls back to a
   mailto draft when `NEXT_PUBLIC_CONTACT_EMAIL` is set, or shows a "being finalised" notice.
@@ -223,15 +223,15 @@ ship them.
   capped at 80 pages and 100 MB per file. The provider request timeout is 45 seconds.
 - The rate limiter is in memory and per serverless instance, so it is a speed bump, not a
   distributed quota. It does not make the AI tools "unlimited".
-- Prompts and results are not logged by FileDeck. The configured AI provider's retention
+- Prompts and results are not logged by FilePolish. The configured AI provider's retention
   and privacy policies still apply, so clients should not send passwords, ID numbers or
   sensitive personal data.
 - The provider must be configured with server-only `AI_API_KEY`, `AI_MODEL` and
   `AI_BASE_URL` (OpenAI-compatible `/chat/completions`); without them the tools return a
   friendly unavailable state rather than fake output.
 - Output is streamed from the provider and labelled "AI generated". It can be wrong, and
-  FileDeck does not store or auto-save it; users choose whether to copy or download it.
-- Provider model behaviour is not deterministic and cannot be guaranteed by FileDeck:
+  FilePolish does not store or auto-save it; users choose whether to copy or download it.
+- Provider model behaviour is not deterministic and cannot be guaranteed by FilePolish:
   formatting, length and tone may vary. PDF summary quality depends on the quality of the
   PDF text layer; scanned pages without text need OCR, which is not available in this
   phase.
