@@ -7,7 +7,7 @@ next **continue**.
 Source of truth for scope: `filedeck-style-build-prompt.md`. This file tracks progress and
 the concrete exit criteria for each phase.
 
-Last updated: Phase 5 complete (October 2026).
+Last updated: Phase 6 complete (October 2026).
 
 ## Status at a glance
 
@@ -19,7 +19,7 @@ Last updated: Phase 5 complete (October 2026).
 | 3     | Tier 1 PDF + image tools (editor excluded)                 | Complete    |
 | 4     | Tier 1 file/data + Bijoy, then the PDF editor              | Complete    |
 | 5     | Bengali pass: fonts, shaping, fixtures, full translation   | Complete    |
-| 6     | AI route + Tier 3 tools                                    | **Next**    |
+| 6     | AI route + Tier 3 tools                                    | Complete    |
 | 7     | Tier 2 tools                                               | Not started |
 | 8     | PWA, SEO, performance, accessibility, privacy test, deploy | Not started |
 
@@ -152,14 +152,28 @@ layouts and OCR remain explicit Phase 5/7 work.
 Exit met: conjuncts survive export, `ActualText` preserves the logical Unicode string for
 external extraction, the suite passes, and every UI key exists in both locales.
 
-### Phase 6 — AI route and Tier 3 tools
+### Phase 6 — AI route and Tier 3 tools (complete)
 
-Server-only `/api/ai` with request validation, rate limiting, timeouts and no prompt/output
-logging. A clear notice and one-click acknowledgement before text leaves the device. No
-accounts. Tier 3: 21 writing tools plus PDF summarise and translate.
+- Added the 23 Tier 3 tools to the registry as ready: 21 writing tools plus
+  **PDF summarise** and **PDF translate**.
+- Added one server-only `/api/ai` route. It requires an explicit consent acknowledgement
+  per browser session, validates the slug, bounded text and options, checks the request
+  origin, applies an in-memory **12 requests / 10 minutes / IP** limit and enforces a
+  45-second provider timeout.
+- Streamed responses use an OpenAI-compatible endpoint configured with server-only
+  `AI_API_KEY`, `AI_MODEL` and `AI_BASE_URL`. The route re-emits only FileDeck's own
+  `delta`/`done`/`error` SSE events, never provider frames or raw prompt bodies.
+- PDF tools extract text locally with PDF.js and send only that text to the server. The PDF
+  itself never leaves the device. Summaries accept 40,000 characters over up to 80 pages;
+  translation accepts 12,000 characters per run.
+- Added the shared AI client with explicit consent copy, per-tool input limits and an
+  "AI generated" label plus a check-facts disclaimer on every result.
+- Added unit coverage for request validation, SSE decoding, prompts and the route itself,
+  plus browser coverage of consent, streaming, copy/lifecycle, PDF summarise/translate,
+  local extraction, error paths and a check that the request does **not** contain PDF bytes.
 
-Exit: the AI route is one of only two user-content routes, alongside the disclosed contact
-form; limits and failure modes are tested; the UI labels AI output clearly.
+Exit met: the AI route is one of only two user-content routes, alongside the disclosed
+contact form; limits and failure modes are tested; the UI labels AI output clearly.
 
 ### Phase 7 — Tier 2 tools
 
@@ -185,7 +199,8 @@ Tier 1 (Phases 3–4, with word count completed in Phase 2): 34 tools — 17 PDF
 
 Tier 2 (Phase 7): 37 tools — 17 PDF, 13 image, 7 file/data.
 
-Tier 3 (Phase 6, AI server): 23 tools — 21 writing, PDF summarise and translate.
+Tier 3 (Phase 6, AI server): 23 tools — 21 writing, PDF summarise and translate. All
+23 are ready behind consent.
 
 Tier 4 (only on request): Word/PPT/Excel→PDF and PDF→Word/PPT/Excel/PDF/A. High-fidelity
 Office conversion is not feasible fully client-side; options must be proposed and approved
@@ -219,9 +234,8 @@ installs them with `--with-deps`. Local runs use Chromium and the mobile profile
 - Final product name (FileDeck is provisional).
 - `CONTACT_FROM_EMAIL` / `CONTACT_TO_EMAIL` and the verified Resend domain.
 - `NEXT_PUBLIC_DONATION_URL`.
-- Final product name and legal review.
 - Legal review of privacy, terms and cookies.
-- Hosting and AI provider before Phase 6.
+- Hosted AI provider credentials: `AI_API_KEY`, `AI_MODEL` and `AI_BASE_URL`.
 
 ## Updating this file
 

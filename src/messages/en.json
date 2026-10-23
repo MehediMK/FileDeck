@@ -78,7 +78,7 @@
     "cookies": "Cookies",
     "contact": "Contact",
     "donation": "Support the project",
-    "status": "Phase 5: 34 local tools, now with Bengali shaping in PDFs. No uploads."
+    "status": "Phase 6: 23 AI tools ready, alongside the local tools. Every writing tool asks for consent."
   },
   "Common": {
     "seeAllFaq": "See all questions",
@@ -203,7 +203,7 @@
     "subtitle": "Everyday PDF, image and data jobs, done in your browser instead of someone else's server.",
     "primaryCta": "Browse the tools",
     "secondaryCta": "How it works",
-    "status": "Phase 5 is ready: 34 local tools for PDF, images, text and data. Bengali PDF text is shaped and embedded.",
+    "status": "Phase 6: 57 tools ready across PDF, images, files, data and AI-assisted writing.",
     "card": {
       "title": "This device is the whole pipeline",
       "subtitle": "There is no upload step to disable. It does not exist.",
@@ -342,7 +342,7 @@
       "cta": "Support the project",
       "note": "Optional. Every tool stays free for everyone."
     },
-    "statusBody": "Phase 5 is complete: 34 local tools, including PDF merge, compression, protection and editing, image resize, PDF text extraction, CSV and JSON conversion, ZIP archives, QR codes and legacy Bijoy conversion. Bengali text is now shaped and embedded in PDFs. The writing tools arrive in Phase 6."
+    "statusBody": "Phase 6 is complete: 34 local tools plus the 23 AI writing and PDF tools, including PDF summarising and translation. The AI tools ask for consent before any text leaves the device."
   },
   "Features": {
     "eyebrow": "Features",
@@ -371,7 +371,7 @@
       },
       "free": {
         "title": "Free, without the usual limits",
-        "body": "No paywall, watermark or daily limit on local tools. AI tools have a reasonable limit because they cost money to run."
+        "body": "No paywall, watermark or daily limit on local tools. AI has rate and size limits because provider requests cost money."
       },
       "devices": {
         "title": "From 360px to desktop",
@@ -396,7 +396,7 @@
       },
       "free": {
         "question": "Is FileDeck really free?",
-        "answer": "Yes. Local tools have no sign-up, paywall or watermark. AI tools may have a daily limit to control cost, but they do not require payment."
+        "answer": "Yes. Local tools have no sign-up, paywall or watermark. AI tools have rate and size limits to control provider cost, but they do not require payment."
       },
       "account": {
         "question": "Do I need an account?",
@@ -404,7 +404,7 @@
       },
       "ai": {
         "question": "What is sent when I use an AI tool?",
-        "answer": "Only the text you provide. Not your images or PDFs. You see a notice and give one-click consent before the first run. We do not log prompts or store results."
+        "answer": "Only the text you provide. PDF tools extract text locally first; the PDF itself never leaves the device. You see a notice and give one-click consent before the first run. We do not log prompts or store results."
       },
       "languages": {
         "question": "How good is the Bengali support?",
@@ -514,7 +514,7 @@
     "buildTitle": "How it is being built",
     "buildBody": "In phases, with tests. PDF work uses pdf-lib and pdf.js; Bengali shaping uses OpenType layout with Noto Sans Bengali; OCR will use Tesseract. All are MIT or OFL licensed. MuPDF is AGPL and is deliberately not used. Every phase ends with lint, type checks, unit tests and a production build.",
     "statusTitle": "Where it is now",
-    "statusBody": "Phase 5 is complete: 34 local tools, including PDF merge, compression, protection and editing, image resize, PDF text extraction, CSV and JSON conversion, ZIP archives, QR codes and legacy Bijoy conversion. Bengali text is now shaped and embedded in PDFs. The writing tools arrive in Phase 6.",
+    "statusBody": "Phase 6 is complete: 34 local tools plus the 23 AI writing and PDF tools, including PDF summarising and translation. The AI tools ask for consent before any text leaves the device.",
     "cta": "Browse the tools"
   },
   "Contact": {
@@ -1478,5 +1478,167 @@
       "invalidJsonAt": "JSON syntax error at line {line}, column {column}."
     },
     "unsupportedTextNote": "This text contains emoji or a script other than Latin or Bengali. Remove those characters to export, or use the text as an image."
+  },
+  "AiTools": {
+    "consentTitle": "Your text will leave this device",
+    "consentBody": "This tool sends the text you enter to an AI provider to produce the result. FileDeck does not store prompts or results; a third-party AI provider processes them under its own terms.",
+    "consentSensitive": "Do not paste passwords, ID numbers or private personal data.",
+    "consentOnce": "You will see this once per browser session. You can start over without using it.",
+    "consentAccept": "I understand — send my text",
+    "consentCancel": "Not now",
+    "aiBadge": "AI generated",
+    "inputLabel": "What should the AI work with?",
+    "inputHint": "Write a topic, paste a draft, or describe what you need. Up to {limit} characters.",
+    "characterCount": "{count} / {limit} characters",
+    "optionsTitle": "Shape the result",
+    "languageLabel": "Result language",
+    "languageHint": "The AI will write the result in this language.",
+    "languageEn": "English",
+    "languageBn": "Bengali",
+    "toneLabel": "Tone",
+    "toneNeutral": "Balanced",
+    "toneFormal": "Formal",
+    "toneFriendly": "Friendly",
+    "toneConfident": "Confident",
+    "tonePersuasive": "Persuasive",
+    "toneSimple": "Plain and simple",
+    "lengthLabel": "Length",
+    "lengthShort": "Short",
+    "lengthMedium": "Medium",
+    "lengthLong": "Long",
+    "audienceLabel": "Audience (optional)",
+    "audiencePlaceholder": "e.g. university students, a new client",
+    "audienceHint": "Leave blank if the audience does not matter.",
+    "run": "Generate with AI",
+    "runHint": "The text above is sent only after you agree.",
+    "cancel": "Cancel",
+    "workingTitle": "AI is writing…",
+    "workingHint": "Words appear as they arrive. Stop whenever you like; nothing is saved.",
+    "stop": "Stop",
+    "endedEarly": "Stopped. You can keep the partial draft or start again.",
+    "doneTitle": "AI draft ready",
+    "doneNote": "This is AI-generated. Check facts, names and numbers before you rely on it.",
+    "characters": "characters",
+    "copy": "Copy text",
+    "copied": "Copied",
+    "download": "Download text",
+    "startOver": "Start over",
+    "errorTitle": "The AI run did not finish",
+    "retry": "Try again",
+    "removeLabel": "Remove PDF",
+    "pdf": {
+      "dropTitle": "Drop a PDF here",
+      "dropHint": "Up to 80 pages and 100 MB. Text is read on this device; the PDF file is never uploaded.",
+      "chooseFile": "Choose a PDF",
+      "dropActive": "Release to read the PDF",
+      "reading": "Reading the PDF on this device…",
+      "source": "Source PDF",
+      "pages": "{count, plural, one {# page} other {# pages}}",
+      "remove": "Remove {name}",
+      "pagesLabel": "Pages to read",
+      "pagesHint": "Use commas and ranges, for example 1-5, 8. Up to 80 pages.",
+      "extractingTitle": "Reading the text on this device…",
+      "extractingHint": "The file stays here. Only the extracted text can be sent after you agree.",
+      "targetLabel": "Translate into",
+      "targetHint": "Only the extracted text is sent, not the PDF file.",
+      "summaryLanguageHint": "The summary will be written in this language."
+    },
+    "targetLanguages": {
+      "en": "English",
+      "bn": "বাংলা",
+      "hi": "हिन्दी",
+      "ar": "العربية",
+      "es": "Español",
+      "fr": "Français",
+      "de": "Deutsch",
+      "zh": "简体中文",
+      "ja": "日本語"
+    },
+    "prompts": {
+      "paragraph-writer": {
+        "placeholder": "A topic, angle or paragraph to develop…"
+      },
+      "essay-writer": {
+        "placeholder": "The subject, question or argument for the essay…"
+      },
+      "article-writer": {
+        "placeholder": "The topic, reader and main message…"
+      },
+      "text-completion": {
+        "placeholder": "The sentence or paragraph to finish…"
+      },
+      "story-writer": {
+        "placeholder": "The theme, character or scene…"
+      },
+      "email-writer": {
+        "placeholder": "Who it is for, why you are writing and the key message…"
+      },
+      "rewrite": {
+        "placeholder": "The text you want rewritten…"
+      },
+      "grammar-fix": {
+        "placeholder": "The text with spelling or grammar issues…"
+      },
+      "improve-writing": {
+        "placeholder": "The text you want clearer and tighter…"
+      },
+      "humanise": {
+        "placeholder": "The text that needs a natural voice…"
+      },
+      "summarise": {
+        "placeholder": "The writing to summarise…"
+      },
+      "change-tone": {
+        "placeholder": "The message, and the tone you want instead…"
+      },
+      "outline": {
+        "placeholder": "The piece or presentation to outline…"
+      },
+      "idea-generator": {
+        "placeholder": "The topic that needs fresh ideas…"
+      },
+      "instagram-caption": {
+        "placeholder": "The photo or post, and its main message…"
+      },
+      "linkedin-post": {
+        "placeholder": "Your experience, achievement or lesson…"
+      },
+      "headline-writer": {
+        "placeholder": "The article, post or offer…"
+      },
+      "faq-generator": {
+        "placeholder": "The topic or document, and who reads it…"
+      },
+      "business-name": {
+        "placeholder": "What the business does, its values and preferred style…"
+      },
+      "video-script": {
+        "placeholder": "The video topic, duration and audience…"
+      },
+      "product-description": {
+        "placeholder": "The product, features and the people it helps…"
+      }
+    },
+    "errors": {
+      "consent": "Agree to the consent notice before sending your text.",
+      "invalidInput": "Add some text before asking the AI to write.",
+      "tooLong": "That text is over this tool’s limit shown above. Trim it or use fewer pages.",
+      "rateLimited": "You have made several AI requests in a short time. Wait a few minutes and try again.",
+      "quota": "The AI provider is busy or over its quota. Try again later.",
+      "timeout": "The AI provider took too long to answer. Try a shorter request or try again.",
+      "unavailable": "AI tools are not configured on this deployment yet. Your text was not sent.",
+      "forbidden": "This request was blocked. Reload the page and try again.",
+      "failed": "The AI run stopped unexpectedly. Try again or use a local tool.",
+      "wrongType": "Choose a PDF file.",
+      "tooLarge": "That PDF is larger than the allowed size. Choose a smaller file.",
+      "empty": "Add some text before continuing.",
+      "invalidPdf": "This PDF could not be read. Try another PDF.",
+      "encrypted": "This PDF is password-protected. Unlock it locally first, then try again.",
+      "emptyPdf": "No selectable text was found on those pages. Scanned PDFs need OCR, which is not available yet.",
+      "pdfTooLong": "Those pages contain more text than this tool accepts. Select fewer pages.",
+      "extractionFailed": "Reading text from the PDF stopped. Try fewer pages or another PDF.",
+      "pageLimit": "Select no more than 80 pages.",
+      "invalidRange": "Enter page numbers that exist in this PDF."
+    }
   }
 }

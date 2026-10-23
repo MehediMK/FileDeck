@@ -48,7 +48,8 @@ export type ToolComponentKey =
   | 'change-case'
   | 'format-json'
   | 'bijoy-to-unicode'
-  | 'edit-pdf';
+  | 'edit-pdf'
+  | 'ai-tool';
 export type ToolSection =
   | 'organise'
   | 'optimise'
@@ -282,8 +283,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: PDF,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'pdf-translate',
@@ -296,8 +298,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: PDF,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
 
   // PDF — secure
@@ -697,8 +700,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'essay-writer',
@@ -711,8 +715,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'article-writer',
@@ -725,8 +730,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'text-completion',
@@ -739,8 +745,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'story-writer',
@@ -753,8 +760,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'email-writer',
@@ -767,8 +775,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
     popular: true,
   }),
   defineTool({
@@ -782,8 +791,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'grammar-fix',
@@ -796,8 +806,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'improve-writing',
@@ -810,8 +821,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'humanise',
@@ -824,8 +836,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'summarise',
@@ -838,8 +851,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'change-tone',
@@ -852,8 +866,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'outline',
@@ -866,8 +881,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'idea-generator',
@@ -880,8 +896,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'instagram-caption',
@@ -894,8 +911,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'linkedin-post',
@@ -908,8 +926,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'headline-writer',
@@ -922,8 +941,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'faq-generator',
@@ -936,8 +956,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'business-name',
@@ -950,8 +971,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'video-script',
@@ -964,8 +986,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
   defineTool({
     slug: 'product-description',
@@ -978,8 +1001,9 @@ export const tools: readonly ToolMeta[] = [
     },
     accepts: TEXT,
     runsOn: 'ai-server',
-    status: 'planned',
+    status: 'ready',
     phase: 6,
+    componentKey: 'ai-tool',
   }),
 ];
 

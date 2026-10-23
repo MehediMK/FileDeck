@@ -43,11 +43,24 @@ describe('locale files', () => {
   it('do not reuse English copy for Bengali-only keys', () => {
     // Language names are shown in their own script, and the email field uses a
     // format example, not prose.
+    const languageNames = [
+      'AiTools.targetLanguages.bn',
+      'AiTools.targetLanguages.en',
+      'AiTools.targetLanguages.hi',
+      'AiTools.targetLanguages.ar',
+      'AiTools.targetLanguages.es',
+      'AiTools.targetLanguages.fr',
+      'AiTools.targetLanguages.de',
+      'AiTools.targetLanguages.zh',
+      'AiTools.targetLanguages.ja',
+    ];
     const allowedIdentical = new Set([
       'Chrome.english',
       'Chrome.bengali',
       'Contact.form.emailPlaceholder',
+      ...languageNames,
     ]);
+
     for (const [key, value] of bengali) {
       if (allowedIdentical.has(key)) continue;
       expect(value, `bn: ${key} still contains English copy`).not.toBe(english.get(key));
@@ -56,7 +69,19 @@ describe('locale files', () => {
 
   it('contains Bengali script in Bengali messages', () => {
     const bengaliScript = /[\u0980-\u09FF]/;
-    const nonProse = new Set(['Chrome.english', 'Contact.form.emailPlaceholder']);
+    const nonProse = new Set([
+      'Chrome.english',
+      'Contact.form.emailPlaceholder',
+      'AiTools.targetLanguages.bn',
+      'AiTools.targetLanguages.en',
+      'AiTools.targetLanguages.hi',
+      'AiTools.targetLanguages.ar',
+      'AiTools.targetLanguages.es',
+      'AiTools.targetLanguages.fr',
+      'AiTools.targetLanguages.de',
+      'AiTools.targetLanguages.zh',
+      'AiTools.targetLanguages.ja',
+    ]);
     for (const [key, value] of bengali) {
       if (nonProse.has(key)) continue;
       expect(bengaliScript.test(value), `bn: ${key} has no Bengali script`).toBe(true);

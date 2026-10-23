@@ -80,6 +80,11 @@ viewers that support it.
 `RESEND_API_KEY` on the server and must never use a `NEXT_PUBLIC_` name. Without server
 configuration the contact page uses the mailto fallback.
 
+## Installed in Phase 6
+
+No new runtime dependency was added for the AI tools. The provider call is a plain `fetch`
+from the server route, so the API key and provider endpoint never enter the browser bundle.
+
 ## Planned — client-side tools
 
 | Package         | Planned version | Licence    | Phase | Purpose                    |

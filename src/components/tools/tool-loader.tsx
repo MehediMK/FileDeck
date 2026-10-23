@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { isAiToolSlug, type AiToolSlug } from '@/tools/ai/types';
 import type { ToolComponentKey } from '@/tools/registry';
 import { ToolLoading } from './tool-loading';
 
@@ -8,6 +9,11 @@ const loading = () => <ToolLoading />;
 
 const WordCountTool = dynamic(
   () => import('./word-count-tool').then((module) => module.WordCountTool),
+  { ssr: false, loading },
+);
+
+const AiTool = dynamic(
+  () => import('@/components/tools/ai/ai-tool').then((module) => module.AiTool),
   { ssr: false, loading },
 );
 
@@ -151,8 +157,12 @@ const RotateImageTool = dynamic(() => loadImageTools().then((module) => module.R
   loading,
 });
 
-/** Maps serializable registry keys to lazy client bundles. */
-export function ToolLoader({ componentKey }: { componentKey: ToolComponentKey }) {
+type ToolLoaderProps = {
+  componentKey: ToolComponentKey;
+  slug?: string;
+};
+
+export function ToolLoader({ componentKey, slug }: ToolLoaderProps) {
   switch (componentKey) {
     case 'word-count':
       return <WordCountTool />;
@@ -222,5 +232,9 @@ export function ToolLoader({ componentKey }: { componentKey: ToolComponentKey })
       return <CreateZipTool />;
     case 'unzip':
       return <UnzipTool />;
+    case 'ai-tool': {
+      if (!slug || !isAiToolSlug(slug)) return null;
+      return <AiTool slug={slug as AiToolSlug} />;
+    }
   }
 }

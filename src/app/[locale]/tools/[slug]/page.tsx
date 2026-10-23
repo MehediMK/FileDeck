@@ -52,7 +52,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
   return (
     <ToolLayout tool={tool} locale={toAppLocale(locale)}>
-      <ToolLoader componentKey={componentKey} />
+      <ToolLoader componentKey={componentKey} slug={slug} />
     </ToolLayout>
   );
 }

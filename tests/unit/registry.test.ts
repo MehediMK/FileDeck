@@ -41,10 +41,15 @@ describe('tool registry', () => {
     }
   });
 
-  it('has at least one ready tool in every non-AI phase', () => {
+  it('has one ready tool for each delivered phase', () => {
     const ready = getReadyTools();
     expect(ready.length).toBeGreaterThan(0);
-    expect(ready.every((tool) => tool.phase !== 6)).toBe(true);
+    for (const phase of [2, 3, 4, 6] as const) {
+      expect(
+        ready.some((tool) => tool.phase === phase),
+        `phase ${phase} has a ready tool`,
+      ).toBe(true);
+    }
     expect(getTool('word-count')?.status).toBe('ready');
   });
 
@@ -56,10 +61,14 @@ describe('tool registry', () => {
     expect(Object.values(counts).reduce((sum, count) => sum + count, 0)).toBe(tools.length);
   });
 
-  it('keeps AI tools planned for Phase 6', () => {
+  it('ships the 23 Tier 3 AI tools with the shared client', () => {
     const aiTools = tools.filter((tool) => tool.runsOn === 'ai-server');
-    expect(aiTools.length).toBeGreaterThan(0);
-    expect(aiTools.every((tool) => tool.status === 'planned' && tool.phase === 6)).toBe(true);
+    expect(aiTools).toHaveLength(23);
+    expect(
+      aiTools.every(
+        (tool) => tool.status === 'ready' && tool.phase === 6 && tool.componentKey === 'ai-tool',
+      ),
+    ).toBe(true);
   });
 
   it('returns a small related list from the same group', () => {

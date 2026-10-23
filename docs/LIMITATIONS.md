@@ -209,13 +209,38 @@ ship them.
   The sender domain must be verified in Resend before production use.
 - Contact, privacy, terms and cookies pages remain drafts pending legal review.
 
-## AI tools (Phase 6)
+## AI tools
 
-- AI tools will be the other features that send content off-device. They will require an
-  explicit acknowledgement per session and show a notice before every first run.
-- Output can be wrong. The UI labels it as a draft and never auto-saves it.
-- Rate limits and provider quotas mean these tools are not "unlimited"; only local tools
-  are.
+- The AI tools are one of the two routes that carry user content. The client extracts PDF
+  text locally and sends only the extracted text; PDF bytes and images are never uploaded.
+  Writing tools send only the text in the textarea.
+- The shared `/api/ai` route requires an explicit consent acknowledgement per browser
+  session, validates the tool slug and options, checks the origin, applies an in-memory
+  rate limit and forwards the request to an OpenAI-compatible chat endpoint with
+  streaming.
+- Input is bounded by tool: writing and PDF summaries accept 40,000 characters; PDF
+  translation accepts 12,000 characters because its output is longer. PDF text work is
+  capped at 80 pages and 100 MB per file. The provider request timeout is 45 seconds.
+- The rate limiter is in memory and per serverless instance, so it is a speed bump, not a
+  distributed quota. It does not make the AI tools "unlimited".
+- Prompts and results are not logged by FileDeck. The configured AI provider's retention
+  and privacy policies still apply, so clients should not send passwords, ID numbers or
+  sensitive personal data.
+- The provider must be configured with server-only `AI_API_KEY`, `AI_MODEL` and
+  `AI_BASE_URL` (OpenAI-compatible `/chat/completions`); without them the tools return a
+  friendly unavailable state rather than fake output.
+- Output is streamed from the provider and labelled "AI generated". It can be wrong, and
+  FileDeck does not store or auto-save it; users choose whether to copy or download it.
+- Provider model behaviour is not deterministic and cannot be guaranteed by FileDeck:
+  formatting, length and tone may vary. PDF summary quality depends on the quality of the
+  PDF text layer; scanned pages without text need OCR, which is not available in this
+  phase.
+- PDF text extraction can reorder a pre-base vowel because PDF.js ignores `ActualText`.
+  Legacy Bengali PDFs may extract as garbage and then be summarised or translated badly.
+- PDF translation output is capped by max_tokens and the input limit, so long documents
+  need to be split across page ranges rather than translated in one run.
+
+## Contact form
 
 ## Browser support
 

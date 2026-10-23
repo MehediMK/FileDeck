@@ -2,7 +2,7 @@
 
 FileDeck is a bilingual (English/Bengali) file toolkit. The defining constraint is that
 document, image and data tools run **inside the browser**; the server handles health checks,
-contact-email delivery through Resend and the optional AI route added in Phase 6.
+contact-email delivery through Resend and a server-only AI route.
 
 ## Stack
 
@@ -42,7 +42,7 @@ uses them, so early installs stay small.
 
 ```
 src/
-  app/            routes, layouts, metadata, /api/contact and the future /api/ai handler
+  app/            routes, layouts, metadata, /api/contact and /api/ai
   components/     shared shell, page header, FAQ list, legal frame, contact form
   config/         product constants (name, URLs, contact email) and nav items
   i18n/           routing, navigation wrappers, request config
@@ -131,8 +131,30 @@ Server code has three narrow entry points:
 - `/api/contact` validates a bounded JSON body, checks the request origin, ignores a filled
   honeypot, applies a best-effort in-memory rate limit and sends the message through
   Resend. It never logs the message and never exposes `RESEND_API_KEY` to the client.
-- `/api/ai` (Phase 6) will enforce acknowledgement, input length, rate limits, a timeout and
-  streaming, and will never log prompt bodies.
+- `/api/ai` is server-only and provider-agnostic. It validates the AI tool slug,
+  acknowledgement, bounded input and options, checks the origin and same-session consent,
+  applies an in-memory rate limit, sends one OpenAI-compatible streaming request and
+  re-emits only FileDeck's own `delta`/`done`/`error` SSE frames. It never logs prompt
+  bodies or results, never accepts arbitrary prompts and confines the key to server env.
+
+## AI route
+
+- One route serves all 23 AI tools. Tool slugs map to server-side system prompts; the
+  browser cannot choose an arbitrary persona or disable consent.
+- The route accepts the configured tool slug, bounded text and at most tone, length,
+  audience, result language and translation-target options. Unknown options are rejected.
+- PDF summarise and translate extract their text in the browser with PDF.js and send only
+  selected-page text, not the PDF itself. The text limit is 40,000 characters for
+  summaries (12,000 for translation) and 80 pages.
+- Each request has a 45 s timeout and 12 requests per IP in 10 minutes. Both are best
+  effort because the counter is per serverless instance.
+- Only `AI_API_KEY`, `AI_MODEL` and `AI_BASE_URL` are read on the server. No
+  `NEXT_PUBLIC_` prefix is used and no provider key is reachable in the browser.
+- FileDeck defines its own stable errors: `forbidden`, `invalidInput`, `unsupported`,
+  `tooLong`, `rateLimited`, `quota`, `timeout`, `unavailable` and `failed`. Provider error
+  bodies are consumed or ignored, not passed through to the UI.
+- Unit tests cover consent, slug, size, origin, streaming and quota. E2E tests use
+  intercepted same-origin responses and assert that the request carries only text.
 
 ## Security baseline
 
@@ -141,9 +163,9 @@ Server code has three narrow entry points:
 - `wasm-unsafe-eval` is allowed for pdf.js/tesseract WebAssembly; JS `eval` is not allowed
   in production.
 - Fonts, PDF cmaps and standard fonts are self-hosted, so rendering does not touch a CDN.
-- The Playwright suite records every request during a PDF merge and a PDF text extraction.
-  It fails on cross-origin requests or any request carrying a body. The contact API is the
-  only browser-originated POST in the tested local flow and is disclosed in the UI.
+- The Playwright suite records requests during tool runs and fails on cross-origin
+  requests or unexpected POSTs. The contact API and `/api/ai` are the only
+  browser-originated routes carrying user content; both are disclosed before use.
 
 ## Accessibility and theming
 
@@ -156,10 +178,10 @@ Server code has three narrow entry points:
 - Bengali headings get a taller line box than Tailwind's display defaults; the rule lives
   outside `@layer base` so it wins over `text-*` utilities.
 
-## Known Phase 5 limits
+## Known Phase 6 limits
 
-- **34 tools are ready** (Word count, 21 Phase 3 PDF/image tools and 12 Phase 4 tools). The
-  other 23 registry entries remain planned and show their phase instead of a dead link.
+- **57 tools are ready** (34 local tools plus the 23 Phase 6 AI tools). Planned Tier 2
+  tools remain visible with a phase badge instead of dead links.
 - Watermarks and editor text support Latin and Bengali. Page numbers remain Helvetica with
   Latin digits. Emoji and other scripts are rejected instead of producing missing glyphs.
 - Bengali is shaped through `@cantoo/fontkit` and embedded as a subset. `ActualText` gives

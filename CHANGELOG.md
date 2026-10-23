@@ -2,6 +2,26 @@
 
 All notable changes are recorded here. One line per phase or tool.
 
+## [0.7.0] — Phase 6: AI tools and the server-only `/api/ai` route
+
+- Mark the **23 Tier 3 AI tools** ready: 21 writing tools plus **PDF summarise** and
+  **PDF translate**. The 34 local tools are unchanged.
+- Add the shared `/api/ai` server route. It requires explicit consent per browser session,
+  validates the slug/options/body, checks the origin, applies an in-memory 12-requests-per-10-minutes
+  limit and enforces a 45-second provider timeout.
+- Stream results through a single OpenAI-compatible endpoint configured with server-only
+  `AI_API_KEY`, `AI_MODEL` and `AI_BASE_URL`. The route re-emits only FileDeck's own
+  `delta`/`done`/`error` SSE events, never provider frames or raw prompt bodies. No prompt
+  or output is logged, and provider error bodies are consumed rather than surfaced.
+- Extract PDF text locally with PDF.js before sending anything; the PDF itself never leaves
+  the device. PDF work is bounded to 80 pages/100 MB and 40,000 characters (12,000 for
+  translation).
+- Add the shared AI client with explicit consent copy, per-tool input limits and an
+  "AI generated" label plus a check-facts disclaimer on every result.
+- Add Phase 6 unit tests for request validation, SSE decoding, prompts and the route, plus
+  browser coverage of consent, streaming, copy/lifecycle, PDF summarise/translate, error
+  paths and a check that the request does not contain PDF bytes. Bump the package to 0.7.0.
+
 ## [0.6.0] — Phase 5: Bengali PDFs, Resend contact and the canonical domain
 
 - Add the self-hosted OFL-licensed **Noto Sans Bengali** variable font. The UI serves it
