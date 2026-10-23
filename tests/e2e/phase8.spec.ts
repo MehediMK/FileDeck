@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { openTool, upload, makePng } from './phase3-fixtures';
 import { makeTextPdf, pdfFile } from './phase7-fixtures';
 
-const SITE = 'https://www.filepolish.mehedimk.site';
+const SITE = 'https://www.filepolish.coderabd.site';
 
 async function assertNoSeriousA11yViolations(page: import('@playwright/test').Page) {
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();

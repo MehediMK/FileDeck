@@ -4,7 +4,7 @@
  */
 export const site = {
   name: 'FilePolish',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.filepolish.mehedimk.site',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.filepolish.coderabd.site',
   donationUrl: process.env.NEXT_PUBLIC_DONATION_URL ?? '',
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? '',
   themeStorageKey: 'filepolish-theme',

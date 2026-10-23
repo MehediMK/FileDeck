@@ -74,7 +74,7 @@ All notable changes are recorded here. One line per phase or tool.
   and a mailto fallback when Resend is not configured. The API key never reaches the browser.
 - Add English and Bengali contact states for sending, success, unavailable, rate limit,
   validation and network failure, plus a contact section in the privacy draft.
-- Make `https://www.filepolish.mehedimk.site` the canonical site URL at the root path; no
+- Make `https://www.filepolish.coderabd.site` the canonical site URL at the root path; no
   `NEXT_PUBLIC_BASE_PATH` is active for the custom domain.
 - Raise the suite to **253 unit tests in 18 files** and **117 Playwright cases per browser
   profile** (234 across the local Chromium and mobile-Chromium matrix; WebKit runs in CI).

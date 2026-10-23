@@ -81,13 +81,13 @@ See `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/ADDING_A_TOOL.md`,
 - `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` — server-only and required for API delivery. The
   form uses the mailto fallback until both are available and the sending domain is verified
   in Resend. `CONTACT_TO_EMAIL` is the recipient override.
-- `NEXT_PUBLIC_SITE_URL` — the default is `https://www.filepolish.mehedimk.site`; override it
+- `NEXT_PUBLIC_SITE_URL` — the default is `https://www.filepolish.coderabd.site`; override it
   for previews.
 - `AI_API_KEY` / `AI_MODEL` — server-only; required for the AI tools.
 
 ## Live site
 
-The public deployment is <https://www.filepolish.mehedimk.site>, hosted on Vercel. Configure
+The public deployment is <https://www.filepolish.coderabd.site>, hosted on Vercel. Configure
 the variables above in the Vercel project; never put `RESEND_API_KEY` in a
 `NEXT_PUBLIC_` variable. Step-by-step instructions, the Node-host alternative and the
 post-deploy checklist are in `docs/DEPLOYMENT.md`.
