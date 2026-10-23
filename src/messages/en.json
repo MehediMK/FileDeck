@@ -80,7 +80,7 @@
     "cookies": "Cookies",
     "contact": "Contact",
     "donation": "Support the project",
-    "status": "Phase 6: 23 AI tools ready, alongside the local tools. Every writing tool asks for consent."
+    "status": "94 tools ready: PDF, images, files, data and AI-assisted writing. Files stay on your device."
   },
   "Common": {
     "seeAllFaq": "See all questions",
@@ -226,25 +226,25 @@
         "name": "PDF",
         "body": "Merge, split, compress, sign and edit documents without shipping them to a server.",
         "examples": "Merge · Split · Compress · Edit",
-        "phase": "Phase 4"
+        "phase": "Ready"
       },
       "image": {
         "name": "Image",
         "body": "Resize, crop, convert and compress photos for forms, websites and applications.",
         "examples": "Resize · Crop · Convert",
-        "phase": "Phase 3"
+        "phase": "Ready"
       },
       "write": {
         "name": "Writing",
         "body": "Draft and polish emails, essays and posts with clearly labelled AI help.",
         "examples": "Rewrite · Summarise · Outline",
-        "phase": "Phase 6"
+        "phase": "Ready"
       },
       "file": {
         "name": "Files and data",
         "body": "Clean up CSV, JSON, text, archives and QR codes, all locally.",
         "examples": "CSV ↔ JSON · ZIP · QR",
-        "phase": "Phase 4"
+        "phase": "Ready"
       }
     },
     "promises": {
@@ -344,7 +344,7 @@
       "cta": "Support the project",
       "note": "Optional. Every tool stays free for everyone."
     },
-    "statusBody": "Phase 7 is complete: 71 local tools plus the 23 AI writing and PDF tools. Sign, redact, forms, OCR and document conversion all run on your device; AI tools ask for consent before any text leaves it."
+    "statusBody": "Phase 8 is complete: 71 local tools plus 23 AI writing tools. Sign, redact, forms, OCR and document conversion all run on your device; AI tools ask for consent before any text leaves it."
   },
   "Features": {
     "eyebrow": "Features",
@@ -516,7 +516,7 @@
     "buildTitle": "How it is being built",
     "buildBody": "In phases, with tests. PDF work uses pdf-lib and pdf.js; Bengali shaping uses OpenType layout with Noto Sans Bengali; OCR will use Tesseract. All are MIT or OFL licensed. MuPDF is AGPL and is deliberately not used. Every phase ends with lint, type checks, unit tests and a production build.",
     "statusTitle": "Where it is now",
-    "statusBody": "Phase 7 is complete: 71 local tools plus the 23 AI writing and PDF tools. Sign, redact, forms, OCR and document conversion all run on your device; AI tools ask for consent before any text leaves it.",
+    "statusBody": "Phase 8 is complete: 71 local tools plus 23 AI writing tools. Sign, redact, forms, OCR and document conversion all run on your device; AI tools ask for consent before any text leaves it.",
     "cta": "Browse the tools"
   },
   "Contact": {
