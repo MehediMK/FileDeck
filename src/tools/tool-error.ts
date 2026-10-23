@@ -20,6 +20,7 @@ export type ToolErrorCode =
   | 'invalidCsv'
   | 'invalidBase64'
   | 'invalidZip'
+  | 'invalidXml'
   | 'emptyOutput'
   | 'failed';
 

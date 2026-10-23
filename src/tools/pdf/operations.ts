@@ -19,6 +19,15 @@ import {
   parsePageSelection,
   parseRangeGroups,
 } from './page-ranges';
+import {
+  cropPages,
+  fillForm,
+  nUp,
+  repairPdf,
+  renderDocBlocks,
+  type DocRenderOptions,
+} from './tier2';
+import type { DocBlock } from './document-blocks';
 
 export type PdfInput = { name: string; bytes: Uint8Array };
 export type PdfOutput = { name: string; bytes: Uint8Array; mime: string };
@@ -76,7 +85,12 @@ export type PdfOperation =
   | { kind: 'unlock'; password: string }
   | { kind: 'metadata'; metadata: PdfMetadata }
   | { kind: 'jpg-to-pdf'; pageSize: 'fit' | 'a4'; margin: number }
-  | { kind: 'compress-safe' };
+  | { kind: 'compress-safe' }
+  | { kind: 'crop'; top: number; right: number; bottom: number; left: number; pages: string }
+  | { kind: 'n-up'; per: 2 | 4 | 6; margin: number; gap: number }
+  | { kind: 'forms-fill'; values: Record<string, string>; flatten: boolean }
+  | { kind: 'repair' }
+  | { kind: 'doc-to-pdf'; blocks: DocBlock[]; options: DocRenderOptions };
 
 export type TextPosition =
   'bottom-left' | 'bottom-center' | 'bottom-right' | 'top-left' | 'top-center' | 'top-right';
@@ -634,5 +648,21 @@ export async function runPdfOperation(
       return imagesToPdf(files, operation, progress);
     case 'compress-safe':
       return compressSafe(first);
+    case 'crop':
+      return cropPages(first, operation);
+    case 'n-up':
+      return nUp(first, operation, progress);
+    case 'forms-fill':
+      return fillForm(first, operation);
+    case 'repair':
+      return repairPdf(first);
+    case 'doc-to-pdf':
+      return [
+        {
+          name: `${baseName(first.name, 'text')}-converted.pdf`,
+          bytes: await renderDocBlocks(operation.blocks, operation.options, resources, progress),
+          mime: PDF_MIME,
+        },
+      ];
   }
 }

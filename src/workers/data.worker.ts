@@ -2,10 +2,13 @@ import { toToolError, ToolError } from '../tools/tool-error';
 import { convertBase64 } from '../tools/data/base64';
 import { changeCase } from '../tools/data/case';
 import { csvToJson, jsonToCsv } from '../tools/data/csv';
+import { splitCsv } from '../tools/data/csv-split';
 import { bijoyToUnicode } from '../tools/data/bijoy';
 import { encodeUtf8 } from '../tools/data/bytes';
+import { csvToExcel, excelToCsv, listExcelSheets } from '../tools/data/excel';
 import { hashBytes } from '../tools/data/hash';
 import { formatJson } from '../tools/data/json-format';
+import { jsonToXml, xmlToJson } from '../tools/data/xml';
 import { createZip, unzipArchive } from '../tools/data/zip';
 import type {
   DataOperation,
@@ -115,6 +118,49 @@ async function runOperation(
         mime: mimeForName(file.outputName),
         bytes: toArrayBuffer(file.bytes),
       }));
+    }
+    case 'xml-to-json': {
+      const text = xmlToJson(operation.text, operation.options);
+      progress(1);
+      return [textOutput('data.json', text, 'application/json')];
+    }
+    case 'json-to-xml': {
+      const text = jsonToXml(operation.text, operation.options);
+      progress(1);
+      return [textOutput('data.xml', text, 'application/xml')];
+    }
+    case 'csv-to-excel': {
+      progress(0.3);
+      const bytes = await csvToExcel(operation.text, operation.delimiter, operation.name);
+      progress(1);
+      return [
+        {
+          name: operation.name,
+          mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          bytes: toArrayBuffer(bytes),
+        },
+      ];
+    }
+    case 'excel-to-csv': {
+      progress(0.3);
+      const result = await excelToCsv(new Uint8Array(operation.bytes), {
+        sheetIndex: operation.sheetIndex,
+        delimiter: operation.delimiter,
+        includeHeader: operation.includeHeader,
+      });
+      progress(1);
+      return [textOutput('data.csv', result.text, 'text/csv;charset=utf-8')];
+    }
+    case 'excel-list-sheets': {
+      progress(0.3);
+      const sheets = await listExcelSheets(new Uint8Array(operation.bytes));
+      progress(1);
+      return [textOutput('sheets.json', JSON.stringify(sheets), 'application/json')];
+    }
+    case 'csv-split': {
+      const parsed = splitCsv(operation.text, operation.options, operation.baseName);
+      progress(0.5);
+      return parsed.chunks.map((chunk) => textOutput(chunk.name, chunk.text, 'text/csv;charset=utf-8'));
     }
     default:
       throw new ToolError('unsupported');

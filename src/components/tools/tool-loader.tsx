@@ -157,6 +157,162 @@ const RotateImageTool = dynamic(() => loadImageTools().then((module) => module.R
   loading,
 });
 
+// Phase 7 — Tier 2 tools
+const loadPdfT2Tools = () => import('./pdf/pdf-t2-tools');
+const loadPdfT2Edit = () => import('./pdf/pdf-t2-edit-tools');
+const loadPdfT2Convert = () => import('./pdf/pdf-t2-convert-tools');
+const loadImageT2 = () => import('./image/image-t2-tools');
+const loadImageT2Utils = () => import('./image/image-t2-utils-tools');
+const loadOcrT2 = () => import('./ocr/ocr-t2-tools');
+const loadDataT2 = () => import('./file/data-t2-tools');
+
+const SignPdfTool = dynamic(() => loadPdfT2Edit().then((module) => module.SignPdfTool), {
+  ssr: false,
+  loading,
+});
+const RedactPdfTool = dynamic(() => loadPdfT2Edit().then((module) => module.RedactPdfTool), {
+  ssr: false,
+  loading,
+});
+const ComparePdfTool = dynamic(() => loadPdfT2Tools().then((module) => module.ComparePdfTool), {
+  ssr: false,
+  loading,
+});
+const FlattenPdfTool = dynamic(() => loadPdfT2Tools().then((module) => module.FlattenPdfTool), {
+  ssr: false,
+  loading,
+});
+const GrayscalePdfTool = dynamic(() => loadPdfT2Tools().then((module) => module.GrayscalePdfTool), {
+  ssr: false,
+  loading,
+});
+const CropTool = dynamic(() => loadPdfT2Tools().then((module) => module.CropPdfTool), {
+  ssr: false,
+  loading,
+});
+const PageSizeTool = dynamic(() => loadPdfT2Tools().then((module) => module.PageSizePdfTool), {
+  ssr: false,
+  loading,
+});
+const NUpTool = dynamic(() => loadPdfT2Tools().then((module) => module.NUpPdfTool), {
+  ssr: false,
+  loading,
+});
+const FillFormsTool = dynamic(() => loadPdfT2Edit().then((module) => module.FillFormsTool), {
+  ssr: false,
+  loading,
+});
+const ScanToPdfTool = dynamic(() => loadPdfT2Convert().then((module) => module.ScanToPdfTool), {
+  ssr: false,
+  loading,
+});
+const PdfOcrTool = dynamic(() => loadOcrT2().then((module) => module.PdfOcrTool), {
+  ssr: false,
+  loading,
+});
+const RepairTool = dynamic(() => loadPdfT2Tools().then((module) => module.RepairPdfTool), {
+  ssr: false,
+  loading,
+});
+const MarkdownToPdfTool = dynamic(
+  () => loadPdfT2Convert().then((module) => module.MarkdownToPdfTool),
+  { ssr: false, loading },
+);
+const TextToPdfTool = dynamic(() => loadPdfT2Convert().then((module) => module.TextToPdfTool), {
+  ssr: false,
+  loading,
+});
+const HtmlToPdfTool = dynamic(() => loadPdfT2Convert().then((module) => module.HtmlToPdfTool), {
+  ssr: false,
+  loading,
+});
+const PdfToMarkdownTool = dynamic(
+  () => loadPdfT2Tools().then((module) => module.PdfToMarkdownTool),
+  { ssr: false, loading },
+);
+const WorkflowTool = dynamic(() => loadPdfT2Convert().then((module) => module.WorkflowTool), {
+  ssr: false,
+  loading,
+});
+
+const ImageTextTool = dynamic(() => loadImageT2().then((module) => module.TextImageTool), {
+  ssr: false,
+  loading,
+});
+const ImageBorderTool = dynamic(() => loadImageT2().then((module) => module.BorderImageTool), {
+  ssr: false,
+  loading,
+});
+const RoundedCornersTool = dynamic(() => loadImageT2().then((module) => module.RoundedImageTool), {
+  ssr: false,
+  loading,
+});
+const ImageEffectsTool = dynamic(() => loadImageT2().then((module) => module.EffectsImageTool), {
+  ssr: false,
+  loading,
+});
+const ImageTransparencyTool = dynamic(
+  () => loadImageT2().then((module) => module.TransparencyImageTool),
+  { ssr: false, loading },
+);
+const MemeTool = dynamic(() => loadImageT2().then((module) => module.MemeTool), {
+  ssr: false,
+  loading,
+});
+const CombineImagesTool = dynamic(() => loadImageT2().then((module) => module.CombineImagesTool), {
+  ssr: false,
+  loading,
+});
+const CollageTool = dynamic(() => loadImageT2().then((module) => module.CollageTool), {
+  ssr: false,
+  loading,
+});
+const SplitImageTool = dynamic(() => loadImageT2().then((module) => module.SplitImageTool), {
+  ssr: false,
+  loading,
+});
+const ImageOcrTool = dynamic(() => loadOcrT2().then((module) => module.ImageOcrTool), {
+  ssr: false,
+  loading,
+});
+const ImageBase64Tool = dynamic(
+  () => loadImageT2Utils().then((module) => module.ImageBase64Tool),
+  { ssr: false, loading },
+);
+const ColorExtractorTool = dynamic(
+  () => loadImageT2Utils().then((module) => module.ColorExtractorTool),
+  { ssr: false, loading },
+);
+const UpscaleImageTool = dynamic(() => loadImageT2().then((module) => module.UpscaleImageTool), {
+  ssr: false,
+  loading,
+});
+
+const JsonToXmlTool = dynamic(
+  () => loadDataT2().then((module) => module.XmlTool),
+  { ssr: false, loading },
+);
+const CsvToExcelTool = dynamic(
+  () => loadDataT2().then((module) => module.CsvToExcelTool),
+  { ssr: false, loading },
+);
+const ExcelToCsvTool = dynamic(
+  () => loadDataT2().then((module) => module.ExcelToCsvTool),
+  { ssr: false, loading },
+);
+const CsvSplitTool = dynamic(
+  () => loadDataT2().then((module) => module.CsvSplitTool),
+  { ssr: false, loading },
+);
+const EpochTool = dynamic(() => loadDataT2().then((module) => module.EpochTool), {
+  ssr: false,
+  loading,
+});
+const LoremGeneratorTool = dynamic(() => loadDataT2().then((module) => module.LoremTool), {
+  ssr: false,
+  loading,
+});
+
 type ToolLoaderProps = {
   componentKey: ToolComponentKey;
   slug?: string;
@@ -236,5 +392,82 @@ export function ToolLoader({ componentKey, slug }: ToolLoaderProps) {
       if (!slug || !isAiToolSlug(slug)) return null;
       return <AiTool slug={slug as AiToolSlug} />;
     }
+    // Phase 7 — PDF extras
+    case 'sign-pdf':
+      return <SignPdfTool />;
+    case 'redact':
+      return <RedactPdfTool />;
+    case 'compare':
+      return <ComparePdfTool />;
+    case 'flatten':
+      return <FlattenPdfTool />;
+    case 'grayscale':
+      return <GrayscalePdfTool />;
+    case 'crop-pdf':
+      return <CropTool />;
+    case 'page-size':
+      return <PageSizeTool />;
+    case 'n-up':
+      return <NUpTool />;
+    case 'fill-forms':
+      return <FillFormsTool />;
+    case 'scan-to-pdf':
+      return <ScanToPdfTool />;
+    case 'pdf-ocr':
+      return <PdfOcrTool />;
+    case 'repair':
+      return <RepairTool />;
+    case 'markdown-to-pdf':
+      return <MarkdownToPdfTool />;
+    case 'text-to-pdf':
+      return <TextToPdfTool />;
+    case 'html-to-pdf':
+      return <HtmlToPdfTool />;
+    case 'pdf-to-markdown':
+      return <PdfToMarkdownTool />;
+    case 'workflow':
+      return <WorkflowTool />;
+    // Phase 7 — image extras
+    case 'image-text':
+      return <ImageTextTool />;
+    case 'image-border':
+      return <ImageBorderTool />;
+    case 'rounded-corners':
+      return <RoundedCornersTool />;
+    case 'image-effects':
+      return <ImageEffectsTool />;
+    case 'image-transparency':
+      return <ImageTransparencyTool />;
+    case 'meme':
+      return <MemeTool />;
+    case 'combine-images':
+      return <CombineImagesTool />;
+    case 'collage':
+      return <CollageTool />;
+    case 'split-image':
+      return <SplitImageTool />;
+    case 'image-ocr':
+      return <ImageOcrTool />;
+    case 'image-base64':
+      return <ImageBase64Tool />;
+    case 'color-extractor':
+      return <ColorExtractorTool />;
+    case 'upscale-image':
+      return <UpscaleImageTool />;
+    // Phase 7 — data extras
+    case 'xml-to-json':
+      return <JsonToXmlTool direction="xml-to-json" />;
+    case 'json-to-xml':
+      return <JsonToXmlTool direction="json-to-xml" />;
+    case 'csv-to-excel':
+      return <CsvToExcelTool />;
+    case 'excel-to-csv':
+      return <ExcelToCsvTool />;
+    case 'csv-split':
+      return <CsvSplitTool />;
+    case 'epoch-converter':
+      return <EpochTool />;
+    case 'lorem-generator':
+      return <LoremGeneratorTool />;
   }
 }

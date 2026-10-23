@@ -85,6 +85,7 @@ async function renderPage(
   format: PdfRenderFormat,
   quality: number,
   signal: AbortSignal,
+  appearance: { grayscale?: boolean } = {},
 ): Promise<{ blob: Blob; width: number; height: number }> {
   if (signal.aborted) throw abortError();
 
@@ -99,6 +100,7 @@ async function renderPage(
 
   context.fillStyle = '#ffffff';
   context.fillRect(0, 0, canvas.width, canvas.height);
+  context.filter = appearance.grayscale ? 'grayscale(1)' : 'none';
 
   const renderTask = page.render({
     canvas,
@@ -236,7 +238,7 @@ export async function drawPdfPreview(
 
 export async function rasterizePdf(
   file: File,
-  options: { pages: number[]; dpi: number; quality: number },
+  options: { pages: number[]; dpi: number; quality: number; grayscale?: boolean },
   onProgress: (value: number) => void,
   signal: AbortSignal,
 ): Promise<{ blob: Blob; pageCount: number }> {
@@ -250,7 +252,9 @@ export async function rasterizePdf(
       if (pageNumber < 1 || pageNumber > pdf.numPages) throw new ToolError('invalidRange');
       const page = await pdf.getPage(pageNumber);
       const size = page.getViewport({ scale: 1 });
-      const rendered = await renderPage(page, scale, 'jpeg', options.quality, signal);
+      const rendered = await renderPage(page, scale, 'jpeg', options.quality, signal, {
+        grayscale: options.grayscale === true,
+      });
       const image = await output.embedJpg(new Uint8Array(await rendered.blob.arrayBuffer()));
       const outputPage = output.addPage([size.width, size.height]);
       outputPage.drawImage(image, {
@@ -258,6 +262,75 @@ export async function rasterizePdf(
         y: 0,
         width: size.width,
         height: size.height,
+      });
+      onProgress((index + 1) / options.pages.length);
+    }
+
+    const bytes = await output.save({
+      useObjectStreams: true,
+      addDefaultPage: false,
+      updateFieldAppearances: false,
+    });
+    return { blob: new Blob([bytes], { type: 'application/pdf' }), pageCount: pdf.numPages };
+  } finally {
+    await destroy();
+  }
+}
+
+/** Sheet sizes in PDF points. */
+export type SheetSize = 'a4' | 'letter' | 'legal';
+
+const SHEET_DIMENSIONS_IN_POINTS: Record<SheetSize, { width: number; height: number }> = {
+  a4: { width: 595.28, height: 841.89 },
+  letter: { width: 612, height: 792 },
+  legal: { width: 612, height: 1008 },
+};
+
+/**
+ * Re-renders each page and places it on a sheet of the requested size,
+ * scaled to fit inside the margins. Used by the page-size tool.
+ */
+export async function reflowPdf(
+  file: File,
+  options: {
+    pages: number[];
+    sheetSize: SheetSize;
+    orientation: 'portrait' | 'landscape';
+    margin: number;
+    dpi: number;
+    quality: number;
+  },
+  onProgress: (value: number) => void,
+  signal: AbortSignal,
+): Promise<{ blob: Blob; pageCount: number }> {
+  const { pdf, destroy } = await openPdfDocument(file);
+  const output = await PDFDocument.create();
+  const scale = dpiToScale(options.dpi);
+  const base = SHEET_DIMENSIONS_IN_POINTS[options.sheetSize] ?? SHEET_DIMENSIONS_IN_POINTS.a4;
+  const sheet =
+    options.orientation === 'landscape'
+      ? { width: Math.max(base.width, base.height), height: Math.min(base.width, base.height) }
+      : { width: Math.min(base.width, base.height), height: Math.max(base.width, base.height) };
+  const margin = Math.min(Math.max(0, options.margin), 120);
+
+  try {
+    for (const [index, pageNumber] of options.pages.entries()) {
+      if (signal.aborted) throw abortError();
+      if (pageNumber < 1 || pageNumber > pdf.numPages) throw new ToolError('invalidRange');
+      const page = await pdf.getPage(pageNumber);
+      const rendered = await renderPage(page, scale, 'jpeg', options.quality, signal);
+      const image = await output.embedJpg(new Uint8Array(await rendered.blob.arrayBuffer()));
+      const outputPage = output.addPage([sheet.width, sheet.height]);
+      const innerWidth = Math.max(1, sheet.width - margin * 2);
+      const innerHeight = Math.max(1, sheet.height - margin * 2);
+      const fit = Math.min(innerWidth / rendered.width, innerHeight / rendered.height);
+      const drawWidth = rendered.width * fit;
+      const drawHeight = rendered.height * fit;
+      outputPage.drawImage(image, {
+        x: margin + (innerWidth - drawWidth) / 2,
+        y: margin + (innerHeight - drawHeight) / 2,
+        width: drawWidth,
+        height: drawHeight,
       });
       onProgress((index + 1) / options.pages.length);
     }

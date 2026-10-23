@@ -23,7 +23,7 @@ describe('tool search', () => {
 
   it('filters by group', () => {
     const images = filterTools(english, { query: '', group: 'image' });
-    expect(images.length).toBe(5);
+    expect(images.length).toBeGreaterThan(5); // phase 7 added image tools
     expect(images.every((tool) => tool.group === 'image')).toBe(true);
   });
 

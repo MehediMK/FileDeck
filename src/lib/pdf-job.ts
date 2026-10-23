@@ -13,8 +13,7 @@ function abortError(): DOMException {
 }
 
 /** Inspects a PDF in a worker so encryption and page count never block the UI. */
-export function inspectPdfFile(file: File): Promise<PdfInfo> {
-  return new Promise((resolve, reject) => {
+export function inspectPdfFile(file: File): Promise<PdfInfo> {  return new Promise((resolve, reject) => {
     const worker = createWorker();
 
     const finish = () => {
@@ -39,6 +38,47 @@ export function inspectPdfFile(file: File): Promise<PdfInfo> {
     void file.arrayBuffer().then(
       (buffer) => {
         const request: PdfWorkerRequest = { type: 'inspect', bytes: buffer };
+        worker.postMessage(request, [buffer]);
+      },
+      () => {
+        finish();
+        reject(new ToolError('invalidPdf'));
+      },
+    );
+  });
+}
+
+/** Reads AcroForm field descriptors in the pdf worker. */
+export function inspectPdfForm(file: File): Promise<import('@/tools/pdf/tier2').FormFieldInfo[]> {
+  return new Promise((resolve, reject) => {
+    if (file.size > 100 * 1024 * 1024) {
+      reject(new ToolError('tooLarge'));
+      return;
+    }
+    const worker = createWorker();
+
+    const finish = () => {
+      worker.terminate();
+    };
+
+    worker.onmessage = (event: MessageEvent<PdfWorkerResponse>) => {
+      const message = event.data;
+      if (message.type === 'form-fields') {
+        finish();
+        resolve(message.fields);
+      } else if (message.type === 'error') {
+        finish();
+        reject(new ToolError(message.code));
+      }
+    };
+    worker.onerror = () => {
+      finish();
+      reject(new ToolError('invalidPdf'));
+    };
+
+    void file.arrayBuffer().then(
+      (buffer) => {
+        const request: PdfWorkerRequest = { type: 'forms-inspect', bytes: buffer };
         worker.postMessage(request, [buffer]);
       },
       () => {
