@@ -4,6 +4,7 @@ import { ButtonLink } from '@/components/button-link';
 import { FaqList } from '@/components/faq-list';
 import { PageHeader } from '@/components/page-header';
 import { contentMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/seo/json-ld';
 import type { LocalePageProps } from '@/types/page';
 
 const itemIds = [
@@ -36,8 +37,19 @@ export default async function FaqPage() {
     answer: t(`items.${id}.answer`),
   }));
 
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-14 sm:px-6 sm:py-16">
+      <JsonLd data={structuredData} />
       <PageHeader eyebrow={t('eyebrow')} title={t('title')} intro={t('intro')} />
 
       <div className="mt-10 rounded-card border border-border bg-card px-5 shadow-card sm:px-6">

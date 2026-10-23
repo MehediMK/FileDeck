@@ -51,6 +51,12 @@ const nextConfig = {
         source: '/(.*)',
         headers: securityHeaders,
       },
+      {
+        // A cached service worker would pin users to an old build. Browsers
+        // re-check it on update anyway; this makes the intent explicit.
+        source: '/sw.js',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }],
+      },
     ];
   },
 };

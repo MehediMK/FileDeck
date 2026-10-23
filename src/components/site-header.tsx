@@ -8,6 +8,7 @@ import { LanguageSwitcher } from './language-switcher';
 import { Logo } from './logo';
 import { MobileNav } from './mobile-nav';
 import { SearchDialog } from './search-dialog';
+import { InstallPrompt } from './pwa/install-prompt';
 import { ThemeToggle } from './theme-toggle';
 
 export async function SiteHeader() {
@@ -41,6 +42,7 @@ export async function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <SearchDialog tools={searchTools} />
+          <InstallPrompt />
           <LanguageSwitcher />
           <ThemeToggle />
           <MobileNav />

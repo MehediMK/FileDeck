@@ -180,3 +180,23 @@ export function CloseIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function InstallIcon({ className }: IconProps) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="none">
+      <path
+        d="M12 3.5v10m0 0 3.6-3.6M12 13.5 8.4 9.9"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M5 15.5v1.9A3.6 3.6 0 0 0 8.6 21h6.8a3.6 3.6 0 0 0 3.6-3.6v-1.9"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}

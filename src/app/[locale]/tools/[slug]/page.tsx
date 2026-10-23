@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ToolLoader } from '@/components/tools/tool-loader';
+import { JsonLd } from '@/components/seo/json-ld';
 import { ToolLayout } from '@/components/tools/tool-layout';
 import { toAppLocale } from '@/i18n/locale';
-import { alternatesFor } from '@/lib/seo';
+import { alternatesFor, socialImages } from '@/lib/seo';
+import { site } from '@/config/site';
 import { getReadyTools, getTool } from '@/tools/registry';
 
 type ToolPageProps = {
@@ -34,11 +36,13 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
       title,
       description,
       url: `/${locale}/tools/${slug}`,
+      images: socialImages(locale),
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images: socialImages(locale).map((image) => image.url),
     },
   };
 }
@@ -50,8 +54,24 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
   if (!tool || tool.status !== 'ready' || !componentKey) notFound();
 
+  const appLocale = toAppLocale(locale);
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: tool.name[appLocale],
+    description: tool.seo.description[appLocale],
+    url: `${site.url}/${locale}/tools/${slug}`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    inLanguage: locale === 'bn' ? 'bn-BD' : 'en',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    isPartOf: { '@type': 'WebSite', name: site.name, url: site.url },
+  };
+
   return (
-    <ToolLayout tool={tool} locale={toAppLocale(locale)}>
+    <ToolLayout tool={tool} locale={appLocale}>
+      <JsonLd data={structuredData} />
       <ToolLoader componentKey={componentKey} slug={slug} />
     </ToolLayout>
   );

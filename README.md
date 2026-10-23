@@ -3,14 +3,12 @@
 Private, in-browser file tools with an English and Bengali interface. Files are processed
 on the user's device; there is no account, upload step or watermark.
 
-> Status: **Phase 5 (Bengali pass)** complete. Thirty-four local tools are ready, with
-> shaped Bengali text embedded into PDFs. The catalogue covers Word count; PDF merge,
-> split, compress, rotate, page removal/extraction, organising, numbering, watermarking,
-> protection, unlocking, metadata, conversions, text extraction and the PDF editor; image
-> resize, compress, crop, convert and rotate; hashes, CSV↔JSON, Base64, change case, JSON
-> format, QR, passwords, ZIP create/extract and Bijoy→Unicode. Files never leave the
-> device. Contact messages and Phase 6 AI text are the only data that reaches a server,
-> each behind a clear notice.
+> Status: **Phase 8 complete.** All 94 tools are ready and the app installs as a PWA.
+> Visited local tools keep working offline. The catalogue covers PDF editing, signing,
+> redaction, forms, OCR and document conversion; image editing, batch and palette tools;
+> file/data tools from hashes to Excel; Bengali shaping and Bijoy→Unicode; and 23
+> AI-assisted writing tools. Files never leave the device. Contact messages and AI text
+> you explicitly send are the only data that reaches a server, each behind a clear notice.
 
 ## Requirements
 
@@ -44,18 +42,20 @@ The first Playwright run needs browsers: `npx playwright install chromium webkit
 
 ## Routes
 
-| Route                                              | Status                 |
-| -------------------------------------------------- | ---------------------- |
-| `/`                                                | redirects to `/en`     |
-| `/en`, `/bn`                                       | bilingual home         |
-| `/features` `/faq` `/security` `/about` `/contact` | content pages          |
-| `/privacy` `/terms` `/cookies` `/donation`         | legal drafts / support |
-| `/tools`                                           | catalogue + search     |
-| `/tools/word-count`                                | working local tool     |
-| `/tools/*`                                         | 33 other ready tools   |
-| `/api/contact`                                     | Resend contact handler |
-| `/api/health`                                      | health probe           |
-| `/api/ai`                                          | Phase 6                |
+| Route                                                | Status                 |
+| ---------------------------------------------------- | ---------------------- |
+| `/`                                                  | redirects to `/en`     |
+| `/en`, `/bn`                                         | bilingual home         |
+| `/features` `/faq` `/security` `/about` `/contact`   | content pages          |
+| `/privacy` `/terms` `/cookies` `/donation`           | legal drafts / support |
+| `/tools`                                             | catalogue + search     |
+| `/tools/word-count`                                  | working local tool     |
+| `/tools/*`                                           | 93 other ready tools   |
+| `/api/contact`                                       | Resend contact handler |
+| `/api/health`                                        | health probe           |
+| `/api/ai`                                            | AI proxy (consent)     |
+| `/offline`                                           | cached offline shell   |
+| `/manifest.webmanifest` `/sitemap.xml` `/robots.txt` | PWA + SEO routes       |
 
 ## Design and engineering rules
 
@@ -71,7 +71,7 @@ The first Playwright run needs browsers: `npx playwright install chromium webkit
 - Never invent package APIs; check the installed types before use.
 
 See `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/ADDING_A_TOOL.md`,
-`docs/LIMITATIONS.md` and `docs/DEPENDENCIES.md`.
+`docs/LIMITATIONS.md`, `docs/DEPENDENCIES.md` and `docs/DEPLOYMENT.md`.
 
 ## Placeholders still to confirm
 
@@ -83,13 +83,14 @@ See `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/ADDING_A_TOOL.md`,
   in Resend. `CONTACT_TO_EMAIL` is the recipient override.
 - `NEXT_PUBLIC_SITE_URL` — the default is `https://www.filedeck.mehedimk.site`; override it
   for previews.
-- `AI_API_KEY` / `AI_MODEL` — server-only, Phase 6.
+- `AI_API_KEY` / `AI_MODEL` — server-only; required for the AI tools.
 
 ## Live site
 
 The public deployment is <https://www.filedeck.mehedimk.site>, hosted on Vercel. Configure
 the variables above in the Vercel project; never put `RESEND_API_KEY` in a
-`NEXT_PUBLIC_` variable.
+`NEXT_PUBLIC_` variable. Step-by-step instructions, the Node-host alternative and the
+post-deploy checklist are in `docs/DEPLOYMENT.md`.
 
 ## Licence
 

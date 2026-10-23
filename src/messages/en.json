@@ -62,7 +62,8 @@
       "faq": "FAQ",
       "about": "About"
     },
-    "status": "Phase 7: 94 ready tools — 71 local and 23 AI-assisted, running in your browser."
+    "status": "Phase 8 complete: 94 tools, 71 local and 23 AI-assisted. Install it as an app and visited tools work offline.",
+    "installApp": "Install FileDeck as an app"
   },
   "Footer": {
     "tagline": "Quiet tools for loud deadlines.",
@@ -204,7 +205,7 @@
     "subtitle": "Everyday PDF, image and data jobs, done in your browser instead of someone else's server.",
     "primaryCta": "Browse the tools",
     "secondaryCta": "How it works",
-    "status": "Phase 7: 94 tools ready across PDF, images, files, data and AI-assisted writing.",
+    "status": "Phase 8 complete: 94 tools ready across PDF, images, files, data and AI-assisted writing.",
     "card": {
       "title": "This device is the whole pipeline",
       "subtitle": "There is no upload step to disable. It does not exist.",
@@ -304,7 +305,7 @@
       },
       "crossDevice": {
         "title": "One tab, any screen",
-        "body": "From a 360px phone to a desktop, with 44px touch targets, keyboard navigation and dark mode. Installable as a PWA in a later phase."
+        "body": "From a 360px phone to a desktop, with 44px touch targets, keyboard navigation and dark mode. Install it as an app and it opens like any other program."
       }
     },
     "about": {
@@ -380,7 +381,7 @@
       },
       "pwa": {
         "title": "A toolkit within reach",
-        "body": "An installable PWA with an offline shell arrives in the final phase, so the tools open quickly next time."
+        "body": "An installable PWA with an offline shell caches the tools you use, so the next visit opens fast — even without a connection."
       }
     },
     "closing": "See how the build is progressing on the about page.",
@@ -413,7 +414,7 @@
       },
       "offline": {
         "question": "Does it work offline?",
-        "answer": "Once a tool has loaded, local work can continue without a network connection. The installable PWA and offline cache arrive in Phase 8. AI tools always need the internet."
+        "answer": "Once a tool has loaded, local work continues without a network connection. Install FileDeck as an app and the shell plus the tools you have opened stay available offline. AI tools always need the internet."
       },
       "limits": {
         "question": "What is the file size limit?",
@@ -576,7 +577,7 @@
       },
       "storage": {
         "title": "Local storage",
-        "body": "Your browser stores your theme preference, AI acknowledgement and small UI state. These are not cookies and are not shared with other sites. Clearing site data removes them."
+        "body": "Your browser stores your theme preference, AI acknowledgement and small UI state. These are not cookies and are not shared with other sites. The offline worker also caches the app shell, pages you have opened and static assets such as OCR models; it never caches your files or their contents. Clearing site data removes all of it."
       },
       "logs": {
         "title": "Server logs",
@@ -2206,5 +2207,11 @@
       "pageLimit": "Select no more than 80 pages.",
       "invalidRange": "Enter page numbers that exist in this PDF."
     }
+  },
+  "Offline": {
+    "title": "You are offline",
+    "body": "The page you asked for was not cached. The tools you have already opened still work, and this page returns when you reconnect.",
+    "toolsCta": "Open cached tools",
+    "retryCta": "Try again"
   }
 }

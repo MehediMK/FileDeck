@@ -14,6 +14,7 @@ export default defineConfig([
     'test-results/**',
     'public/pdfjs/**',
     'public/ocr/**',
+    'public/sw.js',
   ]),
   {
     rules: {

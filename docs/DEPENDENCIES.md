@@ -118,3 +118,12 @@ no spreadsheet formula engine.
   `docs/LIMITATIONS.md` for the trade-off.
 - **Third-party analytics** — none in Phase 0. If added later, it must be cookieless and
   disclosed in `/privacy`.
+
+## Installed in Phase 8
+
+| Package              | Version | Licence    | Purpose                                   |
+| -------------------- | ------- | ---------- | ----------------------------------------- |
+| @axe-core/playwright | 4.14.0  | MPL-2.0    | WCAG A/AA browser audits                  |
+| sharp                | 0.35.5  | Apache-2.0 | Build-time icon and social-card rendering |
+
+`sharp` runs only through `npm run assets` and is never imported by application code.

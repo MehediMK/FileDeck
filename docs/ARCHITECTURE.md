@@ -178,10 +178,27 @@ Server code has three narrow entry points:
 - Bengali headings get a taller line box than Tailwind's display defaults; the rule lives
   outside `@layer base` so it wins over `text-*` utilities.
 
+## Delivery: PWA, SEO and budgets
+
+- `public/sw.js` precaches `/en`, `/bn`, `/en/tools`, `/bn/tools` and both offline pages.
+  Navigations are network-first and fall back to the cached page or the offline page.
+  Static assets are stale-while-revalidate, with API calls, range requests, RSC payloads
+  and worker scripts deliberately excluded.
+- `src/app/manifest.ts`, `sitemap.ts` and `robots.ts` are metadata routes built from the
+  registry, so a new tool appears in search and install metadata without extra edits.
+  Tool, home and FAQ pages emit JSON-LD; Open Graph cards are generated per locale.
+- Brand icons and social cards come from `scripts/generate-brand-assets.mjs` via
+  `npm run assets`; the generated files under `public/` are committed.
+- Playwright budgets cap script transfer (350 KB home, 500 KB tool) and axe scans keep
+  WCAG A/AA regressions visible. Both run in the normal browser suite.
+- Deployment is documented in `docs/DEPLOYMENT.md`: Vercel for the app plus API routes, or
+  a Node host behind a CDN. Static export is not supported because the AI/contact routes
+  and headers need a server.
+
 ## Known Phase 6 limits
 
-- **94 tools are ready** (71 local tools plus the 23 Phase 6 AI tools). Phase 7 added the
-  last 37 local tools; Phase 8 (PWA, SEO, performance, accessibility, deploy) remains.
+- **94 tools are ready** (71 local tools plus the 23 Phase 6 AI tools). Phase 8 added the
+  PWA, SEO routes, performance/a11y checks and the deployment guide; all phases are done.
 - Watermarks and editor text support Latin and Bengali. Page numbers remain Helvetica with
   Latin digits. Emoji and other scripts are rejected instead of producing missing glyphs.
 - Bengali is shaped through `@cantoo/fontkit` and embedded as a subset. `ActualText` gives

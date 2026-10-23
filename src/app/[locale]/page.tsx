@@ -7,6 +7,7 @@ import { ButtonLink, ExternalButtonLink, buttonClass } from '@/components/button
 import { FaqList } from '@/components/faq-list';
 import { PopularTools } from '@/components/popular-tools';
 import { SectionHeading } from '@/components/section-heading';
+import { JsonLd } from '@/components/seo/json-ld';
 import { buildSearchIndex, filterTools } from '@/tools/search';
 import { countToolsByGroup } from '@/tools/registry';
 import {
@@ -53,6 +54,7 @@ export default async function HomePage() {
   const chrome = await getTranslations('Chrome');
   const faqT = await getTranslations('Faq');
   const locale = toAppLocale(await getLocale());
+  const meta = await getTranslations('Metadata');
   const groupCounts = countToolsByGroup();
   const popularTools = filterTools(buildSearchIndex(locale), {
     query: '',
@@ -65,8 +67,38 @@ export default async function HomePage() {
     answer: faqT(`items.${id}.answer`),
   }));
 
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        name: site.name,
+        url: site.url,
+        inLanguage: locale === 'bn' ? 'bn-BD' : 'en',
+      },
+      {
+        '@type': 'SoftwareApplication',
+        name: site.name,
+        url: `${site.url}/${locale}`,
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Any',
+        description: meta('description'),
+        inLanguage: locale === 'bn' ? 'bn-BD' : 'en',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        featureList: [
+          'PDF merge, split, compress and edit',
+          'Image resize, convert and compress',
+          'CSV, JSON, hashing and Base64 tools',
+          'Bengali and English interface',
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="overflow-x-clip">
+      <JsonLd data={structuredData} />
       {/* Hero */}
       <section className="relative isolate">
         <div

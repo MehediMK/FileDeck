@@ -4,9 +4,11 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { site } from '@/config/site';
+import { socialImages } from '@/lib/seo';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { ThemeScript } from '@/components/theme-toggle';
+import { ServiceWorkerRegistration } from '@/components/pwa/service-worker';
 import '../globals.css';
 
 type LocaleLayoutProps = {
@@ -45,11 +47,17 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
       description: t('description'),
       locale: locale === 'bn' ? 'bn_BD' : 'en_US',
       url: `/${locale}`,
+      images: socialImages(locale),
     },
     twitter: {
       card: 'summary_large_image',
       title: t('title'),
       description: t('description'),
+      images: socialImages(locale).map((image) => image.url),
+    },
+    icons: {
+      icon: '/favicon.png',
+      apple: '/icons/apple-touch-icon.png',
     },
     robots: { index: true, follow: true },
   };
@@ -92,6 +100,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           </main>
           <SiteFooter />
         </NextIntlClientProvider>
+        <ServiceWorkerRegistration />
       </body>
     </html>
   );

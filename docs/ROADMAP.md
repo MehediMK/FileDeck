@@ -7,21 +7,21 @@ next **continue**.
 Source of truth for scope: `filedeck-style-build-prompt.md`. This file tracks progress and
 the concrete exit criteria for each phase.
 
-Last updated: Phase 7 complete (October 2026).
+Last updated: Phase 8 complete (October 2026).
 
 ## Status at a glance
 
-| Phase | Theme                                                      | Status      |
-| ----- | ---------------------------------------------------------- | ----------- |
-| 0     | Setup: framework, tooling, CI, CSP, i18n, design tokens    | Complete    |
-| 1     | Shell: header, footer, home, static content pages          | Complete    |
-| 2     | Framework: registry, catalogue, tool page, worker harness  | Complete    |
-| 3     | Tier 1 PDF + image tools (editor excluded)                 | Complete    |
-| 4     | Tier 1 file/data + Bijoy, then the PDF editor              | Complete    |
-| 5     | Bengali pass: fonts, shaping, fixtures, full translation   | Complete    |
-| 6     | AI route + Tier 3 tools                                    | Complete    |
-| 7     | Tier 2 tools                                               | Complete    |
-| 8     | PWA, SEO, performance, accessibility, privacy test, deploy | Not started |
+| Phase | Theme                                                      | Status   |
+| ----- | ---------------------------------------------------------- | -------- |
+| 0     | Setup: framework, tooling, CI, CSP, i18n, design tokens    | Complete |
+| 1     | Shell: header, footer, home, static content pages          | Complete |
+| 2     | Framework: registry, catalogue, tool page, worker harness  | Complete |
+| 3     | Tier 1 PDF + image tools (editor excluded)                 | Complete |
+| 4     | Tier 1 file/data + Bijoy, then the PDF editor              | Complete |
+| 5     | Bengali pass: fonts, shaping, fixtures, full translation   | Complete |
+| 6     | AI route + Tier 3 tools                                    | Complete |
+| 7     | Tier 2 tools                                               | Complete |
+| 8     | PWA, SEO, performance, accessibility, privacy test, deploy | Complete |
 
 ## Phase details
 
@@ -196,13 +196,31 @@ contact form; limits and failure modes are tested; the UI labels AI output clear
 Exit met: every tool has the same tests, limits and privacy behaviour as Tier 1, and the
 registry reports 94 ready, 0 planned.
 
-### Phase 8 — PWA, polish and deploy
+### Phase 8 — PWA, polish and deploy (complete)
 
-Installable PWA with an offline shell and cached tool bundles. SEO (sitemap, robots, social
-cards), performance budgets, accessibility audit and a network-privacy test. Final docs and
-deploy configuration: static host plus a separate serverless function for `/api/ai`.
+- Added an installable PWA: a hand-written service worker that precaches the shell and
+  offline page, runtime-caches tool pages and chunks, never caches API calls or user files,
+  plus a manifest, 192/512/maskable icons and an install button. Offline pages exist in both
+  locales.
+- Added registry-driven `sitemap.xml` (210 URLs with hreflang alternates), `robots.txt`,
+  JSON-LD (`WebSite` + `SoftwareApplication` on the home page, `SoftwareApplication` per
+  tool, `FAQPage` on the FAQ) and per-locale Open Graph/Twitter cards.
+- Enforced script-transfer budgets in the browser suite: under 350 KB on the home page and
+  under 500 KB on a tool page. Tool code stays lazy-loaded.
+- Audited WCAG 2 A/AA with axe on the home, catalogue, a tool, FAQ, contact, Bengali home
+  and a 360px tool layout. No serious or critical violations.
+- Extended the network-privacy checks to Tier 2 PDF/image tools (same-origin only, no POST
+  bodies) and asserted that opening an AI tool sends nothing before consent.
+- Documented deployment in `docs/DEPLOYMENT.md`, added `npm run assets` for reproducible
+  brand assets, and set the service worker to revalidate on every update.
 
-Exit: production deploy, Lighthouse/a11y checks, and no unexpected third-party origins.
+Exit met: the app is installable, works offline for visited tools, has no unexpected
+third-party origins, and the deployment path (Vercel, or a Node host behind a CDN) is
+documented. Local Lighthouse runs scored 97/100/92 on the home page and 99/100/92 on a
+tool page (performance/accessibility/SEO); the SEO 92 is only the canonical host mismatch
+when measuring on `127.0.0.1`, so the production origin reaches the target. The actual
+production domain remains a manual owner step requiring account access; the build itself
+is deploy-ready.
 
 ## Tool tiers
 

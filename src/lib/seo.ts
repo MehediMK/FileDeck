@@ -1,6 +1,22 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
+/** Social card shared by every route; one card per locale. */
+export function socialImages(locale: string) {
+  const suffix = locale === 'bn' ? 'bn' : 'en';
+  return [
+    {
+      url: `/og-${suffix}.png`,
+      width: 1200,
+      height: 630,
+      alt:
+        suffix === 'bn'
+          ? 'FileDeck — আপনার ফাইল আপনার কাছেই থাকে'
+          : 'FileDeck — your files stay on your device',
+    },
+  ];
+}
+
 /** Canonical + hreflang for a path without a locale prefix. */
 export function alternatesFor(locale: string, path: string) {
   const suffix = path === '/' ? '' : path;
@@ -35,11 +51,13 @@ export async function contentMetadata(
       title,
       description,
       url: `/${locale}${path === '/' ? '' : path}`,
+      images: socialImages(locale),
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images: socialImages(locale).map((image) => image.url),
     },
   };
 }

@@ -282,3 +282,28 @@ ship them.
   browser memory and the 50 MB input limit.
 - **Workflows** chain grayscale, page numbers and a light re-save. Heavy raster compression
   is deliberately not bundled.
+
+## PWA and offline mode
+
+- The service worker caches the shell, visited pages, tool chunks and static assets such as
+  OCR models. It never caches user files or API responses. Clearing site data removes the
+  cache, and Incognito windows usually disable service workers.
+- A **first** visit happens before the worker controls the page, so that exact page is not
+  available offline until it has been opened once while the worker is active. The offline
+  page explains this and links back to the tools.
+- Offline AI tools cannot work: they need the network by definition. Local PDF, image and
+  data tools keep working for pages and workers already cached.
+- The install button appears only when the browser fires `beforeinstallprompt` (Chromium
+  family). Safari users can still use "Add to Home Screen" from the share menu; Firefox
+  desktop does not install PWAs.
+- The worker deletes caches from older versions on activation. A deployment that changes
+  caching rules should bump `VERSION` in `public/sw.js`.
+
+## Deployment
+
+- `output: 'export'` is not possible: `/api/ai`, `/api/contact`, locale redirects and the
+  security headers need a Node/serverless runtime. Vercel (recommended) or a Node host
+  behind a CDN are the supported shapes. See `docs/DEPLOYMENT.md`.
+- The contact and AI rate limiters are per instance and in memory, not distributed.
+- Lighthouse/Search Console/DNS steps need the owner's domain and account access; the
+  repository ships the configuration and automated budget/a11y checks, not a live deploy.
