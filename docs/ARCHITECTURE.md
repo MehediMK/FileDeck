@@ -180,8 +180,8 @@ Server code has three narrow entry points:
 
 ## Known Phase 6 limits
 
-- **57 tools are ready** (34 local tools plus the 23 Phase 6 AI tools). Planned Tier 2
-  tools remain visible with a phase badge instead of dead links.
+- **94 tools are ready** (71 local tools plus the 23 Phase 6 AI tools). Phase 7 added the
+  last 37 local tools; Phase 8 (PWA, SEO, performance, accessibility, deploy) remains.
 - Watermarks and editor text support Latin and Bengali. Page numbers remain Helvetica with
   Latin digits. Emoji and other scripts are rejected instead of producing missing glyphs.
 - Bengali is shaped through `@cantoo/fontkit` and embedded as a subset. `ActualText` gives

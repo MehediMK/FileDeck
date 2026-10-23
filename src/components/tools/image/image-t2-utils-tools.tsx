@@ -77,7 +77,11 @@ export function ColorExtractorTool() {
       />
 
       {stage === 'error' ? (
-        <div role="alert" className="rounded-card border border-border bg-card p-6" data-testid="colour-error">
+        <div
+          role="alert"
+          className="rounded-card border border-border bg-card p-6"
+          data-testid="colour-error"
+        >
           <h2 className="text-lg font-semibold text-foreground">{commonT('errorTitle')}</h2>
           <p
             data-testid="colour-error-code"
@@ -115,17 +119,30 @@ export function ColorExtractorTool() {
             </Field>
           )}
           {isWorking && (
-            <div role="status" className="rounded-card border border-border bg-card p-6 text-center" data-testid="colour-working">
+            <div
+              role="status"
+              className="rounded-card border border-border bg-card p-6 text-center"
+              data-testid="colour-working"
+            >
               <span className="mx-auto block size-8 animate-spin rounded-full border-2 border-border border-t-primary" />
-              <h2 className="mt-4 text-lg font-semibold text-foreground">{commonT('workingTitle')}</h2>
+              <h2 className="mt-4 text-lg font-semibold text-foreground">
+                {commonT('workingTitle')}
+              </h2>
             </div>
           )}
           {stage === 'done' && colors.length > 0 && (
-            <div role="status" data-testid="colour-done" className="rounded-card border border-border bg-card p-5">
+            <div
+              role="status"
+              data-testid="colour-done"
+              className="rounded-card border border-border bg-card p-5"
+            >
               <h2 className="text-lg font-semibold text-foreground">{commonT('doneTitle')}</h2>
               {strongest && (
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  {t('dominant', { hex: strongest.hex.toUpperCase(), ratio: Math.round(strongest.ratio * 1000) / 10 })}
+                  {t('dominant', {
+                    hex: strongest.hex.toUpperCase(),
+                    ratio: Math.round(strongest.ratio * 1000) / 10,
+                  })}
                 </p>
               )}
               <ul className="mt-4 flex flex-wrap gap-3">
@@ -136,8 +153,12 @@ export function ColorExtractorTool() {
                       className="size-14 rounded-control border border-border"
                       style={{ backgroundColor: color.hex }}
                     />
-                    <span className="font-mono text-xs text-foreground">{color.hex.toUpperCase()}</span>
-                    <span className="text-xs text-muted-foreground">{Math.round(color.ratio * 1000) / 10}%</span>
+                    <span className="font-mono text-xs text-foreground">
+                      {color.hex.toUpperCase()}
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      {Math.round(color.ratio * 1000) / 10}%
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -160,7 +181,12 @@ export function ColorExtractorTool() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => downloadBlob(new Blob([ratios], { type: 'text/plain;charset=utf-8' }), 'palette.txt')}
+                  onClick={() =>
+                    downloadBlob(
+                      new Blob([ratios], { type: 'text/plain;charset=utf-8' }),
+                      'palette.txt',
+                    )
+                  }
                   className={buttonClass('secondary')}
                 >
                   {commonT('download')}
@@ -254,11 +280,18 @@ export function ImageBase64Tool() {
             <span className="truncate">
               {file.name} · {new Intl.NumberFormat().format(Math.round(dataUri.length / 1024))} KB
             </span>
-            <button type="button" onClick={reset} className="shrink-0 text-sm font-medium text-primary hover:underline">
+            <button
+              type="button"
+              onClick={reset}
+              className="shrink-0 text-sm font-medium text-primary hover:underline"
+            >
               {commonT('startOver')}
             </button>
           </p>
-          <label className="block text-sm font-medium text-foreground" htmlFor="image-base64-output">
+          <label
+            className="block text-sm font-medium text-foreground"
+            htmlFor="image-base64-output"
+          >
             {t('outputLabel')}
           </label>
           <textarea
@@ -285,7 +318,12 @@ export function ImageBase64Tool() {
             </button>
             <button
               type="button"
-              onClick={() => downloadBlob(new Blob([pureBase64], { type: 'text/plain;charset=utf-8' }), `${safeBaseName(file.name)}.base64`)}
+              onClick={() =>
+                downloadBlob(
+                  new Blob([pureBase64], { type: 'text/plain;charset=utf-8' }),
+                  `${safeBaseName(file.name)}.base64`,
+                )
+              }
               className={buttonClass('secondary')}
             >
               {commonT('download')}

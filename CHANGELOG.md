@@ -2,6 +2,24 @@
 
 All notable changes are recorded here. One line per phase or tool.
 
+## [0.8.0] — Phase 7: all 37 Tier 2 tools
+
+- Mark the last **37 tools** ready: 17 PDF, 13 image and 7 file/data tools. The registry now
+  reports **94 ready, 0 planned** (36 PDF, 18 image, 19 file/data, 21 writing).
+- Add PDF signing (canvas signature pad), text-layer redaction (removes matching show
+  operators and covers the spots with black), text diffing between two PDFs, flatten,
+  grayscale, crop, page-size reflow, N-up, AcroForm inspect/fill, scan→PDF, OCR on rendered
+  pages, repair, Markdown/text/HTML→PDF, PDF→Markdown and a small chainable workflow.
+- Add image caption, border, rounded corners, effects, transparency, meme, combine, collage,
+  split-to-ZIP, OCR, Base64 data URI, palette extraction and honest 2× upscaling.
+- Add XML↔JSON with XML validation, CSV↔Excel through `exceljs`, CSV splitting, epoch
+  conversion and a Lorem generator, all in the existing local workers.
+- Self-host the Tesseract.js engine, worker and `eng`/`ben` traineddata under `public/ocr/`
+  so the CSP stays `default-src 'self'`. OCR is bounded to 100 pages per run.
+- Add parser/diff unit tests and a Phase 7 browser suite (crop boxes, Letter reflow, N-up
+  sheets, form values, signature stamping, redaction, workflows, ZIP tiles, data URIs,
+  palettes, XML/CSV, OCR on Chromium). Bump the package to 0.8.0.
+
 ## [0.7.0] — Phase 6: AI tools and the server-only `/api/ai` route
 
 - Mark the **23 Tier 3 AI tools** ready: 21 writing tools plus **PDF summarise** and

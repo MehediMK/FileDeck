@@ -13,11 +13,7 @@ import {
 import { openPdfBytes, type OpenPdf } from '@/lib/pdf-render';
 import { inspectPdfForm, runPdfJob } from '@/lib/pdf-job';
 import { exportPdfInWorker } from '@/tools/pdf/editor-client';
-import type {
-  EditorDocumentState,
-  EditorImageItem,
-  EditorShapeItem,
-} from '@/tools/pdf/editor';
+import type { EditorDocumentState, EditorImageItem, EditorShapeItem } from '@/tools/pdf/editor';
 import type { FormFieldInfo } from '@/tools/pdf/tier2';
 import { Field, Toggle, inputClass, selectClass } from './pdf-fields';
 import { FileDrop } from '../file-drop';
@@ -56,7 +52,9 @@ function canvasHasInk(canvas: HTMLCanvasElement): boolean {
   return false;
 }
 
-async function canvasPngBytes(canvas: HTMLCanvasElement): Promise<{ bytes: ArrayBuffer; aspect: number }> {
+async function canvasPngBytes(
+  canvas: HTMLCanvasElement,
+): Promise<{ bytes: ArrayBuffer; aspect: number }> {
   const blob = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((value) => (value ? resolve(value) : reject(new Error('canvas'))), 'image/png');
   });
@@ -220,7 +218,15 @@ export function SignPdfTool() {
       const name = `${safeBaseName(file.name)}-signed.pdf`;
       setResult({
         name,
-        blob: new Blob([exported.bytes.buffer.slice((exported.bytes as Uint8Array<ArrayBuffer>).byteOffset, (exported.bytes as Uint8Array<ArrayBuffer>).byteOffset + exported.bytes.byteLength) as ArrayBuffer], { type: 'application/pdf' }),
+        blob: new Blob(
+          [
+            exported.bytes.buffer.slice(
+              (exported.bytes as Uint8Array<ArrayBuffer>).byteOffset,
+              (exported.bytes as Uint8Array<ArrayBuffer>).byteOffset + exported.bytes.byteLength,
+            ) as ArrayBuffer,
+          ],
+          { type: 'application/pdf' },
+        ),
       });
       setProgress(1);
       setStage('done');
@@ -233,7 +239,11 @@ export function SignPdfTool() {
   if (stage === 'working') {
     const percent = Math.round(progress * 100);
     return (
-      <div role="status" className="rounded-card border border-border bg-card p-6 text-center sm:p-10" data-testid="pdf-working">
+      <div
+        role="status"
+        className="rounded-card border border-border bg-card p-6 text-center sm:p-10"
+        data-testid="pdf-working"
+      >
         <span className="mx-auto block size-8 animate-spin rounded-full border-2 border-border border-t-primary" />
         <h2 className="mt-4 text-lg font-semibold text-foreground">{commonT('workingTitle')}</h2>
         <div
@@ -244,7 +254,10 @@ export function SignPdfTool() {
           aria-valuenow={percent}
           className="mx-auto mt-6 h-2 w-full max-w-md overflow-hidden rounded-full bg-surface-strong"
         >
-          <div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${percent}%` }} />
+          <div
+            className="h-full rounded-full bg-primary transition-[width] duration-300"
+            style={{ width: `${percent}%` }}
+          />
         </div>
         <p className="mt-2 text-xs text-muted-foreground">{percent}%</p>
       </div>
@@ -253,9 +266,15 @@ export function SignPdfTool() {
 
   if (stage === 'error') {
     return (
-      <div role="alert" className="rounded-card border border-border bg-card p-6 sm:p-8" data-testid="pdf-error">
+      <div
+        role="alert"
+        className="rounded-card border border-border bg-card p-6 sm:p-8"
+        data-testid="pdf-error"
+      >
         <h2 className="text-lg font-semibold text-foreground">{commonT('errorTitle')}</h2>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{errorsT(errorCode)}</p>
+        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+          {errorsT(errorCode)}
+        </p>
         <button type="button" onClick={reset} className={buttonClass('secondary', 'mt-5')}>
           {commonT('retry')}
         </button>
@@ -265,11 +284,20 @@ export function SignPdfTool() {
 
   if (stage === 'done' && result) {
     return (
-      <div role="status" data-testid="pdf-done" className="rounded-card border border-border bg-card p-5 sm:p-6">
+      <div
+        role="status"
+        data-testid="pdf-done"
+        className="rounded-card border border-border bg-card p-5 sm:p-6"
+      >
         <h2 className="text-lg font-semibold text-foreground">{commonT('doneTitle')}</h2>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t('doneNote')}</p>
         <div className="mt-5 flex flex-wrap gap-2">
-          <button type="button" onClick={() => downloadBlob(result.blob, result.name)} className={buttonClass('primary')} data-testid="pdf-download">
+          <button
+            type="button"
+            onClick={() => downloadBlob(result.blob, result.name)}
+            className={buttonClass('primary')}
+            data-testid="pdf-download"
+          >
             {commonT('download')}
           </button>
           <button type="button" onClick={reset} className={buttonClass('secondary')}>
@@ -286,7 +314,11 @@ export function SignPdfTool() {
       <div className="grid gap-6" data-testid="sign-placing">
         <div className="flex h-14 items-center justify-between rounded-card border border-border bg-card px-5">
           <p className="truncate text-sm text-muted-foreground">{file.name}</p>
-          <button type="button" onClick={reset} className="ml-3 shrink-0 text-sm font-medium text-primary hover:underline">
+          <button
+            type="button"
+            onClick={reset}
+            className="ml-3 shrink-0 text-sm font-medium text-primary hover:underline"
+          >
             {commonT('startOver')}
           </button>
         </div>
@@ -320,14 +352,23 @@ export function SignPdfTool() {
               >
                 {t('clearPad')}
               </button>
-              <button type="button" onClick={() => void saveSignature()} className={buttonClass('primary')} data-testid="sign-save">
+              <button
+                type="button"
+                onClick={() => void saveSignature()}
+                className={buttonClass('primary')}
+                data-testid="sign-save"
+              >
                 {t('saveSignature')}
               </button>
             </div>
             {signature && (
               <div className="mt-4 flex items-center gap-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={signature.dataUrl} alt={t('signatureAlt')} className="h-12 rounded-control border border-border bg-white" />
+                <img
+                  src={signature.dataUrl}
+                  alt={t('signatureAlt')}
+                  className="h-12 rounded-control border border-border bg-white"
+                />
                 <button
                   type="button"
                   onClick={() => setSignature(null)}
@@ -340,14 +381,20 @@ export function SignPdfTool() {
           </div>
 
           <div className="grid gap-5">
-            <Field id="sign-page" label={t('pageLabel')} hint={t('pageHint', { max: Math.max(1, pageCount) })}>
+            <Field
+              id="sign-page"
+              label={t('pageLabel')}
+              hint={t('pageHint', { max: Math.max(1, pageCount) })}
+            >
               <input
                 id="sign-page"
                 type="number"
                 min={1}
                 max={Math.max(1, pageCount)}
                 value={options.page}
-                onChange={(event) => setOptions((current) => ({ ...current, page: event.target.value }))}
+                onChange={(event) =>
+                  setOptions((current) => ({ ...current, page: event.target.value }))
+                }
                 className={inputClass}
               />
             </Field>
@@ -358,7 +405,9 @@ export function SignPdfTool() {
                 min={5}
                 max={95}
                 value={options.xCenter}
-                onChange={(event) => setOptions((current) => ({ ...current, xCenter: Number(event.target.value) }))}
+                onChange={(event) =>
+                  setOptions((current) => ({ ...current, xCenter: Number(event.target.value) }))
+                }
                 className="mt-3 w-full accent-primary"
               />
             </Field>
@@ -369,7 +418,9 @@ export function SignPdfTool() {
                 min={0}
                 max={95}
                 value={options.yTop}
-                onChange={(event) => setOptions((current) => ({ ...current, yTop: Number(event.target.value) }))}
+                onChange={(event) =>
+                  setOptions((current) => ({ ...current, yTop: Number(event.target.value) }))
+                }
                 className="mt-3 w-full accent-primary"
               />
             </Field>
@@ -380,12 +431,16 @@ export function SignPdfTool() {
                 min={3}
                 max={60}
                 value={options.heightPct}
-                onChange={(event) => setOptions((current) => ({ ...current, heightPct: Number(event.target.value) }))}
+                onChange={(event) =>
+                  setOptions((current) => ({ ...current, heightPct: Number(event.target.value) }))
+                }
                 className="mt-3 w-full accent-primary"
               />
             </Field>
             <p className="text-xs text-muted-foreground">
-              {pageInfo ? t('placementNote', { width: pageInfo.width, height: pageInfo.height }) : ''}
+              {pageInfo
+                ? t('placementNote', { width: pageInfo.width, height: pageInfo.height })
+                : ''}
             </p>
           </div>
         </div>
@@ -396,7 +451,13 @@ export function SignPdfTool() {
           </p>
         )}
 
-        <button type="button" onClick={() => void run()} disabled={!signature} className={buttonClass('primary')} data-testid="sign-run">
+        <button
+          type="button"
+          onClick={() => void run()}
+          disabled={!signature}
+          className={buttonClass('primary')}
+          data-testid="sign-run"
+        >
           {t('run')}
         </button>
         <p className="text-xs text-muted-foreground">{t('note')}</p>
@@ -567,7 +628,9 @@ export function RedactPdfTool() {
 
   function toggleHit(page: number, index: number) {
     setHits((current) =>
-      current.map((hit) => (hit.page === page && hit.index === index ? { ...hit, selected: !hit.selected } : hit)),
+      current.map((hit) =>
+        hit.page === page && hit.index === index ? { ...hit, selected: !hit.selected } : hit,
+      ),
     );
   }
 
@@ -624,7 +687,11 @@ export function RedactPdfTool() {
   if (stage === 'working') {
     const percent = Math.round(progress * 100);
     return (
-      <div role="status" className="rounded-card border border-border bg-card p-6 text-center sm:p-10" data-testid="pdf-working">
+      <div
+        role="status"
+        className="rounded-card border border-border bg-card p-6 text-center sm:p-10"
+        data-testid="pdf-working"
+      >
         <span className="mx-auto block size-8 animate-spin rounded-full border-2 border-border border-t-primary" />
         <h2 className="mt-4 text-lg font-semibold text-foreground">{commonT('workingTitle')}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{t('workingHint')}</p>
@@ -636,7 +703,10 @@ export function RedactPdfTool() {
           aria-valuenow={percent}
           className="mx-auto mt-6 h-2 w-full max-w-md overflow-hidden rounded-full bg-surface-strong"
         >
-          <div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${percent}%` }} />
+          <div
+            className="h-full rounded-full bg-primary transition-[width] duration-300"
+            style={{ width: `${percent}%` }}
+          />
         </div>
         <p className="mt-2 text-xs text-muted-foreground">{percent}%</p>
       </div>
@@ -645,9 +715,15 @@ export function RedactPdfTool() {
 
   if (stage === 'error') {
     return (
-      <div role="alert" className="rounded-card border border-border bg-card p-6 sm:p-8" data-testid="pdf-error">
+      <div
+        role="alert"
+        className="rounded-card border border-border bg-card p-6 sm:p-8"
+        data-testid="pdf-error"
+      >
         <h2 className="text-lg font-semibold text-foreground">{commonT('errorTitle')}</h2>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{errorsT(errorCode)}</p>
+        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+          {errorsT(errorCode)}
+        </p>
         <button type="button" onClick={reset} className={buttonClass('secondary', 'mt-5')}>
           {commonT('retry')}
         </button>
@@ -657,14 +733,23 @@ export function RedactPdfTool() {
 
   if (stage === 'done' && result) {
     return (
-      <div role="status" data-testid="pdf-done" className="rounded-card border border-border bg-card p-5 sm:p-6">
+      <div
+        role="status"
+        data-testid="pdf-done"
+        className="rounded-card border border-border bg-card p-5 sm:p-6"
+      >
         <h2 className="text-lg font-semibold text-foreground">{commonT('doneTitle')}</h2>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
           {result.removed > 0 ? t('doneNote', { count: result.removed }) : t('doneNoteZero')}
         </p>
         <p className="mt-2 text-sm text-danger">{t('verifyWarning')}</p>
         <div className="mt-5 flex flex-wrap gap-2">
-          <button type="button" onClick={() => downloadBlob(result.blob, result.name)} className={buttonClass('primary')} data-testid="pdf-download">
+          <button
+            type="button"
+            onClick={() => downloadBlob(result.blob, result.name)}
+            className={buttonClass('primary')}
+            data-testid="pdf-download"
+          >
             {commonT('download')}
           </button>
           <button type="button" onClick={reset} className={buttonClass('secondary')}>
@@ -701,7 +786,11 @@ export function RedactPdfTool() {
         <>
           <p className="flex items-center justify-between gap-3 rounded-card border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
             <span className="truncate">{file.name}</span>
-            <button type="button" onClick={reset} className="shrink-0 text-sm font-medium text-primary hover:underline">
+            <button
+              type="button"
+              onClick={reset}
+              className="shrink-0 text-sm font-medium text-primary hover:underline"
+            >
               {commonT('startOver')}
             </button>
           </p>
@@ -728,7 +817,10 @@ export function RedactPdfTool() {
           </button>
           {scanning && (
             <div className="mx-auto h-1.5 w-full max-w-md overflow-hidden rounded-full bg-surface-strong">
-              <div className="h-full bg-primary transition-[width]" style={{ width: `${Math.round(analysisProgress * 100)}%` }} />
+              <div
+                className="h-full bg-primary transition-[width]"
+                style={{ width: `${Math.round(analysisProgress * 100)}%` }}
+              />
             </div>
           )}
 
@@ -740,7 +832,9 @@ export function RedactPdfTool() {
                 </p>
                 <button
                   type="button"
-                  onClick={() => setHits((current) => current.map((hit) => ({ ...hit, selected: true })))}
+                  onClick={() =>
+                    setHits((current) => current.map((hit) => ({ ...hit, selected: true })))
+                  }
                   className="text-xs font-medium text-primary hover:underline"
                 >
                   {t('selectAll')}
@@ -748,7 +842,10 @@ export function RedactPdfTool() {
               </div>
               <ul className="mt-3 max-h-72 overflow-auto pr-1">
                 {hits.map((hit) => (
-                  <li key={`${hit.page}-${hit.index}`} className="flex items-center gap-3 rounded-control px-3 py-2 text-sm hover:bg-surface">
+                  <li
+                    key={`${hit.page}-${hit.index}`}
+                    className="flex items-center gap-3 rounded-control px-3 py-2 text-sm hover:bg-surface"
+                  >
                     <input
                       type="checkbox"
                       checked={hit.selected}
@@ -871,7 +968,11 @@ export function FillFormsTool() {
   if (stage === 'working') {
     const percent = Math.round(progress * 100);
     return (
-      <div role="status" className="rounded-card border border-border bg-card p-6 text-center sm:p-10" data-testid="pdf-working">
+      <div
+        role="status"
+        className="rounded-card border border-border bg-card p-6 text-center sm:p-10"
+        data-testid="pdf-working"
+      >
         <span className="mx-auto block size-8 animate-spin rounded-full border-2 border-border border-t-primary" />
         <h2 className="mt-4 text-lg font-semibold text-foreground">{commonT('workingTitle')}</h2>
         <div
@@ -882,7 +983,10 @@ export function FillFormsTool() {
           aria-valuenow={percent}
           className="mx-auto mt-6 h-2 w-full max-w-md overflow-hidden rounded-full bg-surface-strong"
         >
-          <div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${percent}%` }} />
+          <div
+            className="h-full rounded-full bg-primary transition-[width] duration-300"
+            style={{ width: `${percent}%` }}
+          />
         </div>
         <p className="mt-2 text-xs text-muted-foreground">{percent}%</p>
       </div>
@@ -891,9 +995,15 @@ export function FillFormsTool() {
 
   if (stage === 'error') {
     return (
-      <div role="alert" className="rounded-card border border-border bg-card p-6 sm:p-8" data-testid="pdf-error">
+      <div
+        role="alert"
+        className="rounded-card border border-border bg-card p-6 sm:p-8"
+        data-testid="pdf-error"
+      >
         <h2 className="text-lg font-semibold text-foreground">{commonT('errorTitle')}</h2>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{errorsT(errorCode)}</p>
+        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+          {errorsT(errorCode)}
+        </p>
         <button type="button" onClick={reset} className={buttonClass('secondary', 'mt-5')}>
           {commonT('retry')}
         </button>
@@ -903,11 +1013,22 @@ export function FillFormsTool() {
 
   if (stage === 'done' && result) {
     return (
-      <div role="status" data-testid="pdf-done" className="rounded-card border border-border bg-card p-5 sm:p-6">
+      <div
+        role="status"
+        data-testid="pdf-done"
+        className="rounded-card border border-border bg-card p-5 sm:p-6"
+      >
         <h2 className="text-lg font-semibold text-foreground">{commonT('doneTitle')}</h2>
-        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t('doneNote', { count: result.filled })}</p>
+        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+          {t('doneNote', { count: result.filled })}
+        </p>
         <div className="mt-5 flex flex-wrap gap-2">
-          <button type="button" onClick={() => downloadBlob(result.blob, result.name)} className={buttonClass('primary')} data-testid="pdf-download">
+          <button
+            type="button"
+            onClick={() => downloadBlob(result.blob, result.name)}
+            className={buttonClass('primary')}
+            data-testid="pdf-download"
+          >
             {commonT('download')}
           </button>
           <button type="button" onClick={reset} className={buttonClass('secondary')}>
@@ -946,18 +1067,27 @@ export function FillFormsTool() {
         <>
           <p className="flex items-center justify-between gap-3 rounded-card border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
             <span className="truncate">{file.name}</span>
-            <button type="button" onClick={reset} className="shrink-0 text-sm font-medium text-primary hover:underline">
+            <button
+              type="button"
+              onClick={reset}
+              className="shrink-0 text-sm font-medium text-primary hover:underline"
+            >
               {commonT('startOver')}
             </button>
           </p>
 
           {noFields ? (
-            <p role="status" className="rounded-card border border-border bg-card p-4 text-sm text-muted-foreground">
+            <p
+              role="status"
+              className="rounded-card border border-border bg-card p-4 text-sm text-muted-foreground"
+            >
               {t('noFields')}
             </p>
           ) : (
             <>
-              <p className="text-sm text-muted-foreground">{t('fieldsHint', { count: fields.length })}</p>
+              <p className="text-sm text-muted-foreground">
+                {t('fieldsHint', { count: fields.length })}
+              </p>
               <div className="grid gap-4 rounded-card border border-border bg-card p-4">
                 {fields.map((field, position) => {
                   const id = `form-field-${position}`;
@@ -973,7 +1103,10 @@ export function FillFormsTool() {
                       />
                     );
                   }
-                  if ((field.type === 'dropdown' || field.type === 'radio') && field.options.length > 0) {
+                  if (
+                    (field.type === 'dropdown' || field.type === 'radio') &&
+                    field.options.length > 0
+                  ) {
                     return (
                       <Field key={id} id={id} label={label} hint={t(`${field.type}Field`)}>
                         <select
@@ -1025,8 +1158,18 @@ export function FillFormsTool() {
                   );
                 })}
               </div>
-              <Toggle checked={flatten} onChange={setFlatten} label={t('flattenLabel')} hint={t('flattenHint')} />
-              <button type="button" onClick={() => void run()} className={buttonClass('primary')} data-testid="fill-forms-run">
+              <Toggle
+                checked={flatten}
+                onChange={setFlatten}
+                label={t('flattenLabel')}
+                hint={t('flattenHint')}
+              />
+              <button
+                type="button"
+                onClick={() => void run()}
+                className={buttonClass('primary')}
+                data-testid="fill-forms-run"
+              >
                 {t('run')}
               </button>
             </>

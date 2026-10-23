@@ -209,7 +209,11 @@ function DocToPdfBase({ source, accept }: { source: DocSource; accept: string })
 
   if (stage === 'error') {
     return (
-      <div role="alert" className="rounded-card border border-border bg-card p-6 sm:p-8" data-testid="pdf-error">
+      <div
+        role="alert"
+        className="rounded-card border border-border bg-card p-6 sm:p-8"
+        data-testid="pdf-error"
+      >
         <h2 className="text-lg font-semibold text-foreground">{commonT('errorTitle')}</h2>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
           {errorsT(errorCode)}
@@ -230,7 +234,11 @@ function DocToPdfBase({ source, accept }: { source: DocSource; accept: string })
 
   if (stage === 'done' && result) {
     return (
-      <div role="status" data-testid="pdf-done" className="rounded-card border border-border bg-card p-5 sm:p-6">
+      <div
+        role="status"
+        data-testid="pdf-done"
+        className="rounded-card border border-border bg-card p-5 sm:p-6"
+      >
         <h2 className="text-lg font-semibold text-foreground">{commonT('doneTitle')}</h2>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t('doneNote')}</p>
         <div className="mt-5 flex flex-wrap gap-2">
@@ -242,7 +250,11 @@ function DocToPdfBase({ source, accept }: { source: DocSource; accept: string })
           >
             {commonT('download')}
           </button>
-          <button type="button" onClick={() => setStage('input')} className={buttonClass('secondary')}>
+          <button
+            type="button"
+            onClick={() => setStage('input')}
+            className={buttonClass('secondary')}
+          >
             {commonT('edit')}
           </button>
           <button type="button" onClick={reset} className={buttonClass('secondary')}>
@@ -314,7 +326,9 @@ function DocToPdfBase({ source, accept }: { source: DocSource; accept: string })
             <select
               id="doc-page-size"
               value={options.pageSize}
-              onChange={(event) => updateOptions({ pageSize: event.target.value as 'a4' | 'letter' })}
+              onChange={(event) =>
+                updateOptions({ pageSize: event.target.value as 'a4' | 'letter' })
+              }
               className={selectClass}
             >
               <option value="a4">{t('sheet.a4')}</option>
@@ -527,10 +541,20 @@ export function ScanToPdfTool() {
 
   if (stage === 'error') {
     return (
-      <div role="alert" className="rounded-card border border-border bg-card p-6 sm:p-8" data-testid="pdf-error">
+      <div
+        role="alert"
+        className="rounded-card border border-border bg-card p-6 sm:p-8"
+        data-testid="pdf-error"
+      >
         <h2 className="text-lg font-semibold text-foreground">{commonT('errorTitle')}</h2>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{errorsT(errorCode)}</p>
-        <button type="button" onClick={() => setStage('input')} className={buttonClass('secondary', 'mt-5')}>
+        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+          {errorsT(errorCode)}
+        </p>
+        <button
+          type="button"
+          onClick={() => setStage('input')}
+          className={buttonClass('secondary', 'mt-5')}
+        >
           {commonT('retry')}
         </button>
       </div>
@@ -539,7 +563,11 @@ export function ScanToPdfTool() {
 
   if (stage === 'done' && result) {
     return (
-      <div role="status" data-testid="pdf-done" className="rounded-card border border-border bg-card p-5 sm:p-6">
+      <div
+        role="status"
+        data-testid="pdf-done"
+        className="rounded-card border border-border bg-card p-5 sm:p-6"
+      >
         <h2 className="text-lg font-semibold text-foreground">{commonT('doneTitle')}</h2>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t('doneNote')}</p>
         <div className="mt-5 flex flex-wrap gap-2">
@@ -576,7 +604,11 @@ export function ScanToPdfTool() {
       <div className="rounded-card border border-dashed border-border bg-card p-5 text-center">
         <h2 className="text-base font-semibold text-foreground">{t('dropTitle')}</h2>
         <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">{t('dropHint')}</p>
-        <button type="button" onClick={() => pickerRef.current?.click()} className={buttonClass('secondary', 'mt-4')}>
+        <button
+          type="button"
+          onClick={() => pickerRef.current?.click()}
+          className={buttonClass('secondary', 'mt-4')}
+        >
           {t('chooseFile')}
         </button>
         {files.length > 0 && (
@@ -591,7 +623,9 @@ export function ScanToPdfTool() {
                 </span>
                 <button
                   type="button"
-                  onClick={() => setFiles((current) => current.filter((_item, position) => position !== index))}
+                  onClick={() =>
+                    setFiles((current) => current.filter((_item, position) => position !== index))
+                  }
                   className="text-xs font-medium text-danger hover:underline"
                 >
                   {t('remove')}
@@ -604,11 +638,11 @@ export function ScanToPdfTool() {
 
       <div className="grid gap-5 sm:grid-cols-3">
         <Field id="scan-enhance" label={t('enhanceLabel')} hint={t('enhanceHint')}>
-            <Toggle
-              checked={enhance}
-              onChange={setEnhance}
-              label={enhance ? t('enhanceOn') : t('enhanceOff')}
-            />
+          <Toggle
+            checked={enhance}
+            onChange={setEnhance}
+            label={enhance ? t('enhanceOn') : t('enhanceOff')}
+          />
         </Field>
         <Field id="scan-page-size" label={t('sheetLabel')}>
           <select
@@ -663,7 +697,11 @@ export function WorkflowTool() {
 
   const [stage, setStage] = useState<Stage>('input');
   const [input, setInput] = useState<{ file: File; pageCount: number } | null>(null);
-  const [steps, setSteps] = useState<{ grayscale: boolean; pageNumbers: boolean; lightCompress: boolean }>({
+  const [steps, setSteps] = useState<{
+    grayscale: boolean;
+    pageNumbers: boolean;
+    lightCompress: boolean;
+  }>({
     grayscale: false,
     pageNumbers: true,
     lightCompress: false,
@@ -719,7 +757,9 @@ export function WorkflowTool() {
     }
   }
 
-  function updateStep(patch: Partial<{ grayscale: boolean; pageNumbers: boolean; lightCompress: boolean }>) {
+  function updateStep(
+    patch: Partial<{ grayscale: boolean; pageNumbers: boolean; lightCompress: boolean }>,
+  ) {
     setSteps((current) => ({ ...current, ...patch }));
     setOptionError(null);
   }
@@ -766,7 +806,7 @@ export function WorkflowTool() {
         const outputs = await runPdfJob(
           {
             kind: 'page-numbers',
-            pages: '',
+            pages: `1-${pageCount}`,
             position: 'bottom-right',
             start: 1,
             format: 'number-of-total',
@@ -813,7 +853,11 @@ export function WorkflowTool() {
   if (stage === 'working') {
     const percent = Math.round(progress * 100);
     return (
-      <div role="status" className="rounded-card border border-border bg-card p-6 text-center sm:p-10" data-testid="pdf-working">
+      <div
+        role="status"
+        className="rounded-card border border-border bg-card p-6 text-center sm:p-10"
+        data-testid="pdf-working"
+      >
         <span className="mx-auto block size-8 animate-spin rounded-full border-2 border-border border-t-primary" />
         <h2 className="mt-4 text-lg font-semibold text-foreground">{commonT('workingTitle')}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{stepLabel}</p>
@@ -825,7 +869,10 @@ export function WorkflowTool() {
           aria-valuenow={percent}
           className="mx-auto mt-6 h-2 w-full max-w-md overflow-hidden rounded-full bg-surface-strong"
         >
-          <div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${percent}%` }} />
+          <div
+            className="h-full rounded-full bg-primary transition-[width] duration-300"
+            style={{ width: `${percent}%` }}
+          />
         </div>
         <p className="mt-2 text-xs text-muted-foreground">{percent}%</p>
         <button
@@ -845,9 +892,15 @@ export function WorkflowTool() {
 
   if (stage === 'error') {
     return (
-      <div role="alert" className="rounded-card border border-border bg-card p-6 sm:p-8" data-testid="pdf-error">
+      <div
+        role="alert"
+        className="rounded-card border border-border bg-card p-6 sm:p-8"
+        data-testid="pdf-error"
+      >
         <h2 className="text-lg font-semibold text-foreground">{commonT('errorTitle')}</h2>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{errorsT(errorCode)}</p>
+        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+          {errorsT(errorCode)}
+        </p>
         <button
           type="button"
           onClick={() => {
@@ -864,7 +917,11 @@ export function WorkflowTool() {
 
   if (stage === 'done' && result) {
     return (
-      <div role="status" data-testid="pdf-done" className="rounded-card border border-border bg-card p-5 sm:p-6">
+      <div
+        role="status"
+        data-testid="pdf-done"
+        className="rounded-card border border-border bg-card p-5 sm:p-6"
+      >
         <h2 className="text-lg font-semibold text-foreground">{commonT('doneTitle')}</h2>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t('doneNote')}</p>
         <div className="mt-5 flex flex-wrap gap-2">
@@ -900,7 +957,12 @@ export function WorkflowTool() {
       {!input ? (
         <div className="rounded-card border border-dashed border-border bg-card p-6 text-center">
           <p className="text-sm text-muted-foreground">{t('dropHint')}</p>
-          <button type="button" onClick={() => pickerRef.current?.click()} disabled={isReading} className={buttonClass('secondary', 'mt-4')}>
+          <button
+            type="button"
+            onClick={() => pickerRef.current?.click()}
+            disabled={isReading}
+            className={buttonClass('secondary', 'mt-4')}
+          >
             {t('chooseFile')}
           </button>
         </div>
@@ -909,7 +971,11 @@ export function WorkflowTool() {
           <span className="truncate">
             {input.file.name} · {input.pageCount}p
           </span>
-          <button type="button" onClick={reset} className="shrink-0 text-sm font-medium text-primary hover:underline">
+          <button
+            type="button"
+            onClick={reset}
+            className="shrink-0 text-sm font-medium text-primary hover:underline"
+          >
             {commonT('startOver')}
           </button>
         </p>
@@ -940,7 +1006,13 @@ export function WorkflowTool() {
         </p>
       )}
 
-      <button type="button" onClick={() => void run()} disabled={!input} className={buttonClass('primary')} data-testid="workflow-run">
+      <button
+        type="button"
+        onClick={() => void run()}
+        disabled={!input}
+        className={buttonClass('primary')}
+        data-testid="workflow-run"
+      >
         {t('run')}
       </button>
       <p className="text-xs text-muted-foreground">{t('note')}</p>

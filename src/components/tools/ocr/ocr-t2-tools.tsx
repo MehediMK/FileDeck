@@ -20,7 +20,11 @@ const MAX_OCR_IMAGE_BYTES = 15 * 1024 * 1024;
 function OcrWorking({ percent, page, total }: { percent: number; page: number; total: number }) {
   const t = useTranslations('FileTools.workbench');
   return (
-    <div role="status" className="rounded-card border border-border bg-card p-6 text-center sm:p-10" data-testid="ocr-working">
+    <div
+      role="status"
+      className="rounded-card border border-border bg-card p-6 text-center sm:p-10"
+      data-testid="ocr-working"
+    >
       <span className="mx-auto block size-8 animate-spin rounded-full border-2 border-border border-t-primary" />
       <h2 className="mt-4 text-lg font-semibold text-foreground">{t('workingTitle')}</h2>
       <p className="mt-1 text-sm text-muted-foreground">
@@ -34,7 +38,10 @@ function OcrWorking({ percent, page, total }: { percent: number; page: number; t
         aria-valuenow={percent}
         className="mx-auto mt-6 h-2 w-full max-w-md overflow-hidden rounded-full bg-surface-strong"
       >
-        <div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${percent}%` }} />
+        <div
+          className="h-full rounded-full bg-primary transition-[width] duration-300"
+          style={{ width: `${percent}%` }}
+        />
       </div>
       <p className="mt-2 text-xs text-muted-foreground">{percent}%</p>
     </div>
@@ -67,17 +74,31 @@ function OcrDone({
   }
 
   return (
-    <div role="status" data-testid="ocr-done" className="rounded-card border border-border bg-card p-5 sm:p-6">
+    <div
+      role="status"
+      data-testid="ocr-done"
+      className="rounded-card border border-border bg-card p-5 sm:p-6"
+    >
       <h2 className="text-lg font-semibold text-foreground">{commonT('doneTitle')}</h2>
       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t('doneNote')}</p>
       <pre className="mt-4 max-h-80 overflow-auto rounded-control border border-border bg-background p-3 text-xs leading-relaxed break-words whitespace-pre-wrap text-foreground">
         {text.length > 20000 ? `${text.slice(0, 20000)}\n…` : text}
       </pre>
       <div className="mt-5 flex flex-wrap gap-2">
-        <button type="button" onClick={() => void copy()} className={buttonClass('secondary')} data-testid="ocr-copy">
+        <button
+          type="button"
+          onClick={() => void copy()}
+          className={buttonClass('secondary')}
+          data-testid="ocr-copy"
+        >
           {copied ? commonT('copied') : commonT('copy')}
         </button>
-        <button type="button" onClick={() => downloadBlob(blob, outputName)} className={buttonClass('primary')} data-testid="ocr-download">
+        <button
+          type="button"
+          onClick={() => downloadBlob(blob, outputName)}
+          className={buttonClass('primary')}
+          data-testid="ocr-download"
+        >
           {commonT('download')}
         </button>
         <button type="button" onClick={onReset} className={buttonClass('secondary')}>
@@ -92,7 +113,11 @@ function OcrError({ code, onReset }: { code: ToolErrorCode; onReset: () => void 
   const commonT = useTranslations('FileTools.workbench');
   const errorsT = useTranslations('FileTools.errors');
   return (
-    <div role="alert" className="rounded-card border border-border bg-card p-6 sm:p-8" data-testid="ocr-error">
+    <div
+      role="alert"
+      className="rounded-card border border-border bg-card p-6 sm:p-8"
+      data-testid="ocr-error"
+    >
       <h2 className="text-lg font-semibold text-foreground">{commonT('errorTitle')}</h2>
       <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{errorsT(code)}</p>
       <button type="button" onClick={onReset} className={buttonClass('secondary', 'mt-5')}>
@@ -199,7 +224,10 @@ export function PdfOcrTool() {
             0.85,
           );
         });
-        images.push({ name: `page-${pageNumber}.jpg`, file: new File([blob], `page-${pageNumber}.jpg`, { type: 'image/jpeg' }) });
+        images.push({
+          name: `page-${pageNumber}.jpg`,
+          file: new File([blob], `page-${pageNumber}.jpg`, { type: 'image/jpeg' }),
+        });
         setProgress(0.02 + ((index + 1) / selected.length) * 0.2);
       }
 
@@ -227,24 +255,14 @@ export function PdfOcrTool() {
 
   if (stage === 'working') {
     return (
-      <OcrWorking
-        percent={Math.round(progress * 100)}
-        page={page}
-        total={Math.max(1, pageCount)}
-      />
+      <OcrWorking percent={Math.round(progress * 100)} page={page} total={Math.max(1, pageCount)} />
     );
   }
   if (stage === 'error') {
     return <OcrError code={errorCode} onReset={reset} />;
   }
   if (stage === 'done' && results) {
-    return (
-      <OcrDone
-        pages={results}
-        outputName={outputName}
-        onReset={reset}
-      />
-    );
+    return <OcrDone pages={results} outputName={outputName} onReset={reset} />;
   }
 
   return (
@@ -273,7 +291,11 @@ export function PdfOcrTool() {
         <>
           <p className="flex items-center justify-between gap-3 rounded-card border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
             <span className="truncate">{file.name}</span>
-            <button type="button" onClick={reset} className="shrink-0 text-sm font-medium text-primary hover:underline">
+            <button
+              type="button"
+              onClick={reset}
+              className="shrink-0 text-sm font-medium text-primary hover:underline"
+            >
               start over
             </button>
           </p>
@@ -316,7 +338,12 @@ export function PdfOcrTool() {
               {optionError}
             </p>
           )}
-          <button type="button" onClick={() => void run()} className={buttonClass('primary')} data-testid="ocr-run">
+          <button
+            type="button"
+            onClick={() => void run()}
+            className={buttonClass('primary')}
+            data-testid="ocr-run"
+          >
             {t('run')}
           </button>
           <p className="text-xs text-muted-foreground">{t('note')}</p>
@@ -434,7 +461,9 @@ export function ImageOcrTool() {
           {t('chooseFile')}
         </button>
         {files.length > 0 && (
-          <p className="mt-3 text-sm text-muted-foreground">{t('picked', { count: files.length })}</p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            {t('picked', { count: files.length })}
+          </p>
         )}
       </div>
       <Field id="image-ocr-lang" label={ocrT('languageLabel')} hint={ocrT('languageHint')}>
@@ -449,7 +478,13 @@ export function ImageOcrTool() {
           <option value="eng+ben">{ocrT('lang.both')}</option>
         </select>
       </Field>
-      <button type="button" onClick={() => void run()} disabled={files.length === 0} className={buttonClass('primary')} data-testid="ocr-run">
+      <button
+        type="button"
+        onClick={() => void run()}
+        disabled={files.length === 0}
+        className={buttonClass('primary')}
+        data-testid="ocr-run"
+      >
         {t('run')}
       </button>
       <p className="text-xs text-muted-foreground">{t('note')}</p>

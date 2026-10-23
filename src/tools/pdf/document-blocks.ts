@@ -117,8 +117,7 @@ export function textToBlocks(input: string): DocBlock[] {
     .map((paragraph) => ({ type: 'paragraph', text: paragraph }) satisfies DocBlock);
 }
 
-const HTML_BLOCK_TAGS =
-  /^(h[1-6]|p|li|blockquote|pre|div|section|article|br)$/i;
+const HTML_BLOCK_TAGS = /^(h[1-6]|p|li|blockquote|pre|div|section|article|br)$/i;
 
 /** Converts a small, structural HTML subset into the shared block model. */
 export function htmlToBlocks(input: string): DocBlock[] {
@@ -150,7 +149,11 @@ export function htmlToBlocks(input: string): DocBlock[] {
   let match: RegExpExecArray | null;
   while ((match = tokenPattern.exec(text)) !== null) {
     if (skipping) {
-      if (match[1] !== undefined && match[0].startsWith('</') && match[1].toLowerCase() === skipping) {
+      if (
+        match[1] !== undefined &&
+        match[0].startsWith('</') &&
+        match[1].toLowerCase() === skipping
+      ) {
         skipping = null;
       }
       continue;
@@ -160,9 +163,8 @@ export function htmlToBlocks(input: string): DocBlock[] {
       continue;
     }
     const tag = (match[1] ?? '').toLowerCase();
-    const closing = text[tokenPattern.lastIndex - match[0].length] === '<'
-      ? match[0].startsWith('</')
-      : false;
+    const closing =
+      text[tokenPattern.lastIndex - match[0].length] === '<' ? match[0].startsWith('</') : false;
     void closing;
     if (/^(script|style)$/i.test(tag) && !match[0].startsWith('</')) {
       skipping = tag;

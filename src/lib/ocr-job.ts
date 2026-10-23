@@ -1,9 +1,5 @@
 import { ToolError } from '@/tools/tool-error';
-import type {
-  OcrLanguage,
-  OcrWorkerRequest,
-  OcrWorkerResponse,
-} from '@/tools/ocr/protocol';
+import type { OcrLanguage, OcrWorkerRequest, OcrWorkerResponse } from '@/tools/ocr/protocol';
 
 const WORKER_URL = new URL('../workers/ocr.worker.ts', import.meta.url);
 
@@ -83,7 +79,10 @@ export function runOcrJob(
             mime: image.file.type || 'image/jpeg',
           })),
         };
-        worker.postMessage(request, buffers.filter((buffer) => buffer.byteLength > 0));
+        worker.postMessage(
+          request,
+          buffers.filter((buffer) => buffer.byteLength > 0),
+        );
       },
       () => fail(new ToolError('invalidImage')),
     );

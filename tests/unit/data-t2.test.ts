@@ -1,11 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ToolError } from '@/tools/tool-error';
 import { jsonToXml, xmlToJson, DEFAULT_XML_OPTIONS } from '@/tools/data/xml';
-import {
-  describeEpoch,
-  parseDateInput,
-  parseEpochInput,
-} from '@/tools/data/epoch';
+import { describeEpoch, parseDateInput, parseEpochInput } from '@/tools/data/epoch';
 import { generateLorem } from '@/tools/data/lorem';
 import { splitCsv } from '@/tools/data/csv-split';
 
@@ -31,10 +27,10 @@ describe('xml conversion', () => {
   });
 
   it('maps @_ keys back to attributes and escapes text', () => {
-    const xml = jsonToXml(
-      JSON.stringify({ note: { '@_id': 'a', text: 'Rahim & <friends>' } }),
-      { ...DEFAULT_XML_OPTIONS, indent: 0 },
-    );
+    const xml = jsonToXml(JSON.stringify({ note: { '@_id': 'a', text: 'Rahim & <friends>' } }), {
+      ...DEFAULT_XML_OPTIONS,
+      indent: 0,
+    });
     expect(xml).toContain('<note id="a">');
     expect(xml).toContain('Rahim &amp; &lt;friends&gt;');
   });
@@ -93,7 +89,11 @@ describe('lorem generator', () => {
   it('is deterministic and clamps invalid counts', () => {
     const options = { paragraphs: 2, sentencesPerParagraph: 4, startWithLorem: true };
     expect(generateLorem(options)).toBe(generateLorem(options));
-    const clamped = generateLorem({ paragraphs: 99, sentencesPerParagraph: 1, startWithLorem: false });
+    const clamped = generateLorem({
+      paragraphs: 99,
+      sentencesPerParagraph: 1,
+      startWithLorem: false,
+    });
     expect(clamped.split('\n\n')).toHaveLength(20);
     expect(clamped.startsWith('Lorem ipsum')).toBe(false);
   });

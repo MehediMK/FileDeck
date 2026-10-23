@@ -1,10 +1,6 @@
 import { createWorker, type Worker } from 'tesseract.js';
 import { ToolError, toToolError } from '../tools/tool-error';
-import type {
-  OcrLanguage,
-  OcrWorkerRequest,
-  OcrWorkerResponse,
-} from '../tools/ocr/protocol';
+import type { OcrLanguage, OcrWorkerRequest, OcrWorkerResponse } from '../tools/ocr/protocol';
 
 type WorkerScope = {
   onmessage: ((event: MessageEvent<OcrWorkerRequest>) => void) | null;
@@ -48,9 +44,13 @@ scope.onmessage = async (event) => {
     }
 
     for (const [index, image] of request.images.entries()) {
-      const result = await ocr.recognize(new Blob([image.bytes], { type: image.mime }), {}, {
-        // Per-page progress from tesseract's own status reported back up.
-      });
+      const result = await ocr.recognize(
+        new Blob([image.bytes], { type: image.mime }),
+        {},
+        {
+          // Per-page progress from tesseract's own status reported back up.
+        },
+      );
       const text = (result.data.text ?? '').trim();
       scope.postMessage({
         type: 'text',

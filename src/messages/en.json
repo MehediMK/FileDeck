@@ -61,7 +61,8 @@
       "features": "Features",
       "faq": "FAQ",
       "about": "About"
-    }
+    },
+    "status": "Phase 7: 94 ready tools — 71 local and 23 AI-assisted, running in your browser."
   },
   "Footer": {
     "tagline": "Quiet tools for loud deadlines.",
@@ -203,7 +204,7 @@
     "subtitle": "Everyday PDF, image and data jobs, done in your browser instead of someone else's server.",
     "primaryCta": "Browse the tools",
     "secondaryCta": "How it works",
-    "status": "Phase 6: 57 tools ready across PDF, images, files, data and AI-assisted writing.",
+    "status": "Phase 7: 94 tools ready across PDF, images, files, data and AI-assisted writing.",
     "card": {
       "title": "This device is the whole pipeline",
       "subtitle": "There is no upload step to disable. It does not exist.",
@@ -342,7 +343,7 @@
       "cta": "Support the project",
       "note": "Optional. Every tool stays free for everyone."
     },
-    "statusBody": "Phase 6 is complete: 34 local tools plus the 23 AI writing and PDF tools, including PDF summarising and translation. The AI tools ask for consent before any text leaves the device."
+    "statusBody": "Phase 7 is complete: 71 local tools plus the 23 AI writing and PDF tools. Sign, redact, forms, OCR and document conversion all run on your device; AI tools ask for consent before any text leaves it."
   },
   "Features": {
     "eyebrow": "Features",
@@ -514,7 +515,7 @@
     "buildTitle": "How it is being built",
     "buildBody": "In phases, with tests. PDF work uses pdf-lib and pdf.js; Bengali shaping uses OpenType layout with Noto Sans Bengali; OCR will use Tesseract. All are MIT or OFL licensed. MuPDF is AGPL and is deliberately not used. Every phase ends with lint, type checks, unit tests and a production build.",
     "statusTitle": "Where it is now",
-    "statusBody": "Phase 6 is complete: 34 local tools plus the 23 AI writing and PDF tools, including PDF summarising and translation. The AI tools ask for consent before any text leaves the device.",
+    "statusBody": "Phase 7 is complete: 71 local tools plus the 23 AI writing and PDF tools. Sign, redact, forms, OCR and document conversion all run on your device; AI tools ask for consent before any text leaves it.",
     "cta": "Browse the tools"
   },
   "Contact": {
@@ -1099,12 +1100,16 @@
       "chooseFile": "Choose PDF",
       "optionsTitle": "Target sheet",
       "sheetLabel": "Sheet size",
-      "sheet.a4": "A4",
-      "sheet.letter": "US Letter",
-      "sheet.legal": "US Legal",
+      "sheet": {
+        "a4": "A4",
+        "letter": "US Letter",
+        "legal": "US Legal"
+      },
       "orientationLabel": "Orientation",
-      "orientation.portrait": "Portrait",
-      "orientation.landscape": "Landscape",
+      "orientation": {
+        "portrait": "Portrait",
+        "landscape": "Landscape"
+      },
       "marginLabel": "Margin (pt)",
       "marginHint": "0 keeps the drawing edge to edge.",
       "run": "Change page size",
@@ -1116,10 +1121,12 @@
       "dropActive": "Release to crop this PDF",
       "chooseFile": "Choose PDF",
       "optionsTitle": "Margins and pages",
-      "margins.top": "Top margin",
-      "margins.bottom": "Bottom margin",
-      "margins.left": "Left margin",
-      "margins.right": "Right margin",
+      "margins": {
+        "top": "Top margin",
+        "bottom": "Bottom margin",
+        "left": "Left margin",
+        "right": "Right margin"
+      },
       "invalidMargin": "Margins must be 0 pt or more and leave a visible page.",
       "pagesLabel": "Pages to crop",
       "pagesHint": "Everything else keeps its current margins.",
@@ -1134,9 +1141,11 @@
       "optionsTitle": "Sheet layout",
       "perLabel": "Pages per sheet",
       "perHint": "The current file has {count} pages.",
-      "per.two": "2 per sheet (side by side)",
-      "per.four": "4 per sheet (2 × 2)",
-      "per.six": "6 per sheet (2 × 3)",
+      "per": {
+        "two": "2 per sheet (side by side)",
+        "four": "4 per sheet (2 × 2)",
+        "six": "6 per sheet (2 × 3)"
+      },
       "marginLabel": "Sheet margin (pt)",
       "gapLabel": "Gap between pages (pt)",
       "invalidLayout": "Choose 2, 4 or 6 pages per sheet.",
@@ -1173,8 +1182,10 @@
       "enhanceOn": "On (grayscale, stronger contrast)",
       "enhanceOff": "Off (keep original colours)",
       "sheetLabel": "Page size",
-      "sheet.a4": "A4 sheet",
-      "sheet.fit": "Fit to photo",
+      "sheet": {
+        "a4": "A4 sheet",
+        "fit": "Fit to photo"
+      },
       "marginLabel": "Margin (pt)",
       "run": "Build scanned PDF",
       "doneNote": "Photos are bundled into pages; nothing was uploaded anywhere.",
@@ -1187,9 +1198,11 @@
       "chooseFile": "Choose PDF",
       "languageLabel": "Language",
       "languageHint": "Mixed files work best with the combined setting.",
-      "lang.eng": "English",
-      "lang.ben": "Bengali",
-      "lang.both": "English + Bengali",
+      "lang": {
+        "eng": "English",
+        "ben": "Bengali",
+        "both": "English + Bengali"
+      },
       "dpiLabel": "Render size",
       "dpiHint": "120 DPI is usually enough for clean scans.",
       "pagesLabel": "Pages to read",
@@ -1206,8 +1219,10 @@
       "placeholder": "# Title\n\nParagraph with **bold** words.\n\n- First point\n- Second point\n\n```code block```",
       "optionsTitle": "Page setup",
       "sheetLabel": "Sheet size",
-      "sheet.a4": "A4",
-      "sheet.letter": "US Letter",
+      "sheet": {
+        "a4": "A4",
+        "letter": "US Letter"
+      },
       "marginLabel": "Margin (pt)",
       "marginHint": "56 pt is a comfortable default.",
       "fontSizeLabel": "Base font size (pt)",
@@ -1224,8 +1239,10 @@
       "placeholder": "First paragraph…\n\nSecond paragraph…",
       "optionsTitle": "Page setup",
       "sheetLabel": "Sheet size",
-      "sheet.a4": "A4",
-      "sheet.letter": "US Letter",
+      "sheet": {
+        "a4": "A4",
+        "letter": "US Letter"
+      },
       "marginLabel": "Margin (pt)",
       "marginHint": "56 pt is a comfortable default.",
       "fontSizeLabel": "Base font size (pt)",
@@ -1242,8 +1259,10 @@
       "placeholder": "<h1>Invoice</h1>\n<p>Amount due: <strong>500</strong></p>",
       "optionsTitle": "Page setup",
       "sheetLabel": "Sheet size",
-      "sheet.a4": "A4",
-      "sheet.letter": "US Letter",
+      "sheet": {
+        "a4": "A4",
+        "letter": "US Letter"
+      },
       "marginLabel": "Margin (pt)",
       "marginHint": "56 pt is a comfortable default.",
       "fontSizeLabel": "Base font size (pt)",
@@ -1278,12 +1297,16 @@
       "dropHint": "Run selected steps in one pass, fully offline.",
       "chooseFile": "Choose PDF",
       "stepsTitle": "Steps (top to bottom)",
-      "stepOption.grayscale": "Grayscale (feels like a photocopy)",
-      "stepOption.pageNumbers": "Add page numbers",
-      "stepOption.lightCompress": "Light compression (re-save with packed objects)",
-      "step.grayscale": "Step 1: graying pages…",
-      "step.pageNumbers": "Step 2: adding page numbers…",
-      "step.lightCompress": "Step 3: re-saving compressed…",
+      "stepOption": {
+        "grayscale": "Grayscale (feels like a photocopy)",
+        "pageNumbers": "Add page numbers",
+        "lightCompress": "Light compression (re-save with packed objects)"
+      },
+      "step": {
+        "grayscale": "Step 1: graying pages…",
+        "pageNumbers": "Step 2: adding page numbers…",
+        "lightCompress": "Step 3: re-saving compressed…"
+      },
       "chooseStep": "Select at least one step.",
       "run": "Run workflow",
       "doneNote": "All selected steps ran in order. Results depend on your source file.",

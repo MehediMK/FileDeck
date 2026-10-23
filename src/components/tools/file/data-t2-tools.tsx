@@ -329,11 +329,7 @@ export function ExcelToCsvTool() {
           />
         </div>
         <div className="flex flex-wrap gap-3">
-          <button
-            type="button"
-            className={buttonClass('primary')}
-            onClick={() => void convert()}
-          >
+          <button type="button" className={buttonClass('primary')} onClick={() => void convert()}>
             {t('runLabel')}
           </button>
           <button type="button" className={buttonClass('secondary')} onClick={startOver}>
@@ -377,7 +373,9 @@ export function ExcelToCsvTool() {
         <button
           type="button"
           className={buttonClass('primary')}
-          onClick={() => downloadBlob(new Blob([preview], { type: 'text/csv;charset=utf-8' }), 'data.csv')}
+          onClick={() =>
+            downloadBlob(new Blob([preview], { type: 'text/csv;charset=utf-8' }), 'data.csv')
+          }
         >
           {t('download')}
         </button>
@@ -562,7 +560,9 @@ export function EpochTool() {
       {result && (
         <div className="grid gap-4 rounded-control border-border bg-background p-4">
           <EpochResultView result={result} />
-          {weekday && <p className="text-xs text-muted-foreground">{t('weekday', { day: weekday })}</p>}
+          {weekday && (
+            <p className="text-xs text-muted-foreground">{t('weekday', { day: weekday })}</p>
+          )}
         </div>
       )}
     </section>

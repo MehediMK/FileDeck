@@ -33,7 +33,11 @@ function isDateTime(value: unknown): value is { result: number | string } {
 type ExcelRow = ExcelCell[];
 
 /** Converts CSV text into an XLSX workbook saved as bytes. */
-export async function csvToExcel(text: string, delimiter: ',' | '\t' | ';' | '|', name: string): Promise<Uint8Array> {
+export async function csvToExcel(
+  text: string,
+  delimiter: ',' | '\t' | ';' | '|',
+  name: string,
+): Promise<Uint8Array> {
   const grid = parseCsv(text, delimiter);
   if (grid.length === 0) throw new ToolError('emptyOutput');
   if (grid.length > EXCEL_MAX_ROWS) throw new ToolError('tooManyOutputs');
@@ -83,7 +87,8 @@ export async function excelToCsv(
     row.eachCell({ includeEmpty: false }, (cell, colNumber) => {
       const raw = cell.value;
       if (isDateTime(raw) && raw.result !== undefined && raw.result !== null) {
-        const text = typeof raw.result === 'number' ? new Date(raw.result).toISOString() : String(raw.result);
+        const text =
+          typeof raw.result === 'number' ? new Date(raw.result).toISOString() : String(raw.result);
         for (let index = values.length + 1; index < colNumber; index += 1) values.push('');
         values.push(text);
         return;

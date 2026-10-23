@@ -53,7 +53,8 @@ export function jsonToXml(text: string, options: XmlOptions = DEFAULT_XML_OPTION
 
   // fast-xml-parser only builds documents that have a single top-level tag;
   // wrap arrays and bare values in a root element so the output stays valid.
-  const topLevel = parsed !== null && typeof parsed === 'object' ? Object.keys(parsed as object) : [];
+  const topLevel =
+    parsed !== null && typeof parsed === 'object' ? Object.keys(parsed as object) : [];
   const needsRoot = topLevel.length > 1;
   const payload = needsRoot ? { root: parsed as object } : (parsed as object);
 

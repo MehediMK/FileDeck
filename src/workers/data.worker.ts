@@ -160,7 +160,9 @@ async function runOperation(
     case 'csv-split': {
       const parsed = splitCsv(operation.text, operation.options, operation.baseName);
       progress(0.5);
-      return parsed.chunks.map((chunk) => textOutput(chunk.name, chunk.text, 'text/csv;charset=utf-8'));
+      return parsed.chunks.map((chunk) =>
+        textOutput(chunk.name, chunk.text, 'text/csv;charset=utf-8'),
+      );
     }
     default:
       throw new ToolError('unsupported');

@@ -6,12 +6,7 @@ import {
   markdownToBlocks,
   textToBlocks,
 } from '@/tools/pdf/document-blocks';
-import {
-  diffLines,
-  formatDiffReport,
-  splitLines,
-  summarizeDiff,
-} from '@/tools/pdf/text-diff';
+import { diffLines, formatDiffReport, splitLines, summarizeDiff } from '@/tools/pdf/text-diff';
 
 describe('markdown → blocks', () => {
   it('maps headings, bullets, numbered items, quotes and code', () => {
@@ -39,9 +34,7 @@ describe('markdown → blocks', () => {
   });
 
   it('keeps deeper-than-h3 markers as plain paragraphs', () => {
-    expect(markdownToBlocks('#### h4')).toEqual([
-      { type: 'paragraph', text: '#### h4' },
-    ]);
+    expect(markdownToBlocks('#### h4')).toEqual([{ type: 'paragraph', text: '#### h4' }]);
   });
 
   it('throws empty for blank input and tooLarge for oversized input', () => {

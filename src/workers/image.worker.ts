@@ -229,7 +229,12 @@ async function runBatch(
   }
 
   for (const entry of bitmaps) entry.bitmap.close();
-  return { bytes: output.bytes, mime: imageMime(operation.format), width: output.width, height: output.height };
+  return {
+    bytes: output.bytes,
+    mime: imageMime(operation.format),
+    width: output.width,
+    height: output.height,
+  };
 }
 
 function runPalette(
@@ -369,7 +374,8 @@ async function runOperation(
 
   if (operation.kind === 'edit-round') {
     const { canvas, context } = makeCanvas(source.width, source.height);
-    const radius = Math.min(source.width, source.height) * (Math.min(50, Math.max(0, operation.radius)) / 100);
+    const radius =
+      Math.min(source.width, source.height) * (Math.min(50, Math.max(0, operation.radius)) / 100);
     const path = new Path2D();
     roundedRectPath(path, source.width, source.height, radius);
     context.clip(path);
@@ -428,20 +434,13 @@ async function runOperation(
   }
 
   if (operation.kind === 'edit-upscale') {
-    const size = validateDimensions(source.width * operation.scale, source.height * operation.scale);
+    const size = validateDimensions(
+      source.width * operation.scale,
+      source.height * operation.scale,
+    );
     const { canvas, context } = makeCanvas(size.width, size.height);
     fillForJpeg(context, operation.format);
-    context.drawImage(
-      bitmap,
-      0,
-      0,
-      source.width,
-      source.height,
-      0,
-      0,
-      size.width,
-      size.height,
-    );
+    context.drawImage(bitmap, 0, 0, source.width, source.height, 0, 0, size.width, size.height);
     const bytes = await encode(canvas, operation.format, operation.quality);
     return { bytes, mime: imageMime(operation.format), ...size };
   }
@@ -450,8 +449,10 @@ async function runOperation(
     const rows = Math.max(1, Math.floor(operation.rows));
     const columns = Math.max(1, Math.floor(operation.columns));
     if (rows * columns < 2) throw new ToolError('invalidRange');
-    if ((source.height % rows !== 0 || source.width % columns !== 0) &&
-        (rows > source.height || columns > source.width)) {
+    if (
+      (source.height % rows !== 0 || source.width % columns !== 0) &&
+      (rows > source.height || columns > source.width)
+    ) {
       throw new ToolError('invalidRange');
     }
     const tileWidth = Math.max(1, Math.floor(source.width / columns));
@@ -490,7 +491,6 @@ async function runOperation(
   }
 
   const rotated =
-
     operation.angle === 90 || operation.angle === 270
       ? { width: source.height, height: source.width }
       : source;

@@ -13,10 +13,7 @@ import {
 } from '@cantoo/pdf-lib';
 import { safeBaseName } from '@/lib/download';
 import { ToolError, toToolError } from '@/tools/tool-error';
-import {
-  DOC_MAX_PAGES,
-  type DocBlock,
-} from './document-blocks';
+import { DOC_MAX_PAGES, type DocBlock } from './document-blocks';
 import { allPages, parsePageSelection } from './page-ranges';
 import { containsBengali, hasUnsupportedPdfText } from './text-support';
 import { embedBengaliFont, shapeBengaliText } from './bengali';
@@ -103,7 +100,11 @@ const NUP_PAGE_COUNTS: Record<number, { columns: number; rows: number; landscape
 
 const NUP_SHEET = { portrait: { width: 595.28, height: 841.89 } };
 
-export async function nUp(first: PdfInput, request: NUpRequest, progress: Progress): Promise<PdfOutput[]> {
+export async function nUp(
+  first: PdfInput,
+  request: NUpRequest,
+  progress: Progress,
+): Promise<PdfOutput[]> {
   const source = await loadPdf(first.bytes);
   const pageCount = source.getPageCount();
   if (pageCount === 0) throw new ToolError('invalidPdf');
@@ -133,7 +134,8 @@ export async function nUp(first: PdfInput, request: NUpRequest, progress: Progre
       const drawWidth = embeddedPage.width * fit;
       const drawHeight = embeddedPage.height * fit;
       const x = margin + column * (cellWidth + gap) + (cellWidth - drawWidth) / 2;
-      const y = height - margin - (row + 1) * cellHeight - row * gap + (cellHeight - drawHeight) / 2;
+      const y =
+        height - margin - (row + 1) * cellHeight - row * gap + (cellHeight - drawHeight) / 2;
       sheet.drawPage(embeddedPage, { x, y, width: drawWidth, height: drawHeight });
     }
     progress(Math.min(0.95, (start + perSheet) / pageCount));
@@ -176,7 +178,7 @@ export async function readFormFields(bytes: Uint8Array): Promise<FormFieldInfo[]
       value = field.isChecked() ? 'true' : 'false';
     } else if (field instanceof PDFDropdown) {
       type = 'dropdown';
-      value = (field.getSelected()[0] ?? '');
+      value = field.getSelected()[0] ?? '';
       options = field.getOptions();
     } else if (field instanceof PDFRadioGroup) {
       type = 'radio';
@@ -194,10 +196,7 @@ export type FormsFillRequest = {
   flatten: boolean;
 };
 
-export async function fillForm(
-  first: PdfInput,
-  request: FormsFillRequest,
-): Promise<PdfOutput[]> {
+export async function fillForm(first: PdfInput, request: FormsFillRequest): Promise<PdfOutput[]> {
   let doc: PDFDocument;
   try {
     doc = await PDFDocument.load(first.bytes, { updateMetadata: false, ignoreEncryption: true });
@@ -353,12 +352,7 @@ export async function renderDocBlocks(
     }
   };
 
-  const wrap = (
-    text: string,
-    font: PDFFont,
-    size: number,
-    width: number,
-  ): string[] => {
+  const wrap = (text: string, font: PDFFont, size: number, width: number): string[] => {
     const approxCharWidth = size * (containsBengali(text) ? 0.55 : 0.5);
     const charactersPerLine = Math.max(4, Math.floor(width / approxCharWidth));
     const lines: string[] = [];
@@ -445,7 +439,14 @@ export async function renderDocBlocks(
         const indent = baseSize * 1.8;
         if (y - baseSize * leading < margin) newPage();
         const markerY = y - baseSize * leading;
-        drawSingle(`${numberCounter}.`, helvetica, baseSize, margin, markerY + baseSize * 0.25, rgb(0, 0, 0));
+        drawSingle(
+          `${numberCounter}.`,
+          helvetica,
+          baseSize,
+          margin,
+          markerY + baseSize * 0.25,
+          rgb(0, 0, 0),
+        );
         drawLines(wrap(block.text, helvetica, baseSize, maxWidth - indent), {
           font: helvetica,
           size: baseSize,

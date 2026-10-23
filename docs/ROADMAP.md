@@ -7,7 +7,7 @@ next **continue**.
 Source of truth for scope: `filedeck-style-build-prompt.md`. This file tracks progress and
 the concrete exit criteria for each phase.
 
-Last updated: Phase 6 complete (October 2026).
+Last updated: Phase 7 complete (October 2026).
 
 ## Status at a glance
 
@@ -20,7 +20,7 @@ Last updated: Phase 6 complete (October 2026).
 | 4     | Tier 1 file/data + Bijoy, then the PDF editor              | Complete    |
 | 5     | Bengali pass: fonts, shaping, fixtures, full translation   | Complete    |
 | 6     | AI route + Tier 3 tools                                    | Complete    |
-| 7     | Tier 2 tools                                               | Not started |
+| 7     | Tier 2 tools                                               | Complete    |
 | 8     | PWA, SEO, performance, accessibility, privacy test, deploy | Not started |
 
 ## Phase details
@@ -175,14 +175,26 @@ external extraction, the suite passes, and every UI key exists in both locales.
 Exit met: the AI route is one of only two user-content routes, alongside the disclosed
 contact form; limits and failure modes are tested; the UI labels AI output clearly.
 
-### Phase 7 — Tier 2 tools
+### Phase 7 — Tier 2 tools (complete)
 
-Advanced PDF (sign, redact, compare, flatten, grayscale, crop, page size, N-up, forms,
-scan→PDF, OCR, repair, Markdown/text/HTML→PDF, PDF→Markdown, workflows), image tools (text,
-border, rounding, effects, transparency, meme, combine, collage, split, OCR, Base64, colour
-extraction, upscale) and data tools (XML↔JSON, CSV↔Excel, CSV split, epoch, Lorem).
+- Added all **37 remaining tools**, so every registry entry (94) is now ready: 36 PDF,
+  18 image, 19 file/data and 21 writing.
+- PDF: sign, redact, compare, flatten, grayscale, crop, page size, N-up, fill forms,
+  scan→PDF, OCR, repair, Markdown/text/HTML→PDF, PDF→Markdown and workflows. Signing and
+  redaction reuse the editor's content-stream removal and worker export. Page-size,
+  flatten and grayscale re-render pages, and the UI says so. N-up embeds source pages.
+- Image: caption, border, rounded corners, effects, transparency, meme, combine, collage,
+  split (ZIP), OCR, Base64, palette extraction and upscale. Batch/palette work shares the
+  image worker; split emits a ZIP.
+- Data: XML↔JSON (validated XML), CSV↔Excel, CSV split, epoch converter and Lorem.
+- Self-hosted Tesseract.js core, worker and `eng`/`ben` traineddata under `public/ocr/`;
+  OCR renders PDF pages locally and never uploads them. 100 pages per run.
+- Added 16 parser/diff unit tests and 25 browser cases per profile (46 passed and 2
+  skipped across Chromium and mobile Chromium; OCR runs once), covering crop boxes, Letter reflow, N-up sheet counts, form values, signature
+  stamping, redaction, workflows, ZIP tiles, data URIs, palettes, XML, CSV and OCR.
 
-Exit: every tool has the same tests, limits and privacy behaviour as Tier 1.
+Exit met: every tool has the same tests, limits and privacy behaviour as Tier 1, and the
+registry reports 94 ready, 0 planned.
 
 ### Phase 8 — PWA, polish and deploy
 
@@ -197,7 +209,7 @@ Exit: production deploy, Lighthouse/a11y checks, and no unexpected third-party o
 Tier 1 (Phases 3–4, with word count completed in Phase 2): 34 tools — 17 PDF, 5 image,
 11 file/data, 1 Bengali.
 
-Tier 2 (Phase 7): 37 tools — 17 PDF, 13 image, 7 file/data.
+Tier 2 (Phase 7, complete): 37 tools — 17 PDF, 13 image, 7 file/data.
 
 Tier 3 (Phase 6, AI server): 23 tools — 21 writing, PDF summarise and translate. All
 23 are ready behind consent.

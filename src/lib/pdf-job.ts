@@ -13,7 +13,8 @@ function abortError(): DOMException {
 }
 
 /** Inspects a PDF in a worker so encryption and page count never block the UI. */
-export function inspectPdfFile(file: File): Promise<PdfInfo> {  return new Promise((resolve, reject) => {
+export function inspectPdfFile(file: File): Promise<PdfInfo> {
+  return new Promise((resolve, reject) => {
     const worker = createWorker();
 
     const finish = () => {

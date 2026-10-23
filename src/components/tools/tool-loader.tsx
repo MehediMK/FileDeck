@@ -275,10 +275,10 @@ const ImageOcrTool = dynamic(() => loadOcrT2().then((module) => module.ImageOcrT
   ssr: false,
   loading,
 });
-const ImageBase64Tool = dynamic(
-  () => loadImageT2Utils().then((module) => module.ImageBase64Tool),
-  { ssr: false, loading },
-);
+const ImageBase64Tool = dynamic(() => loadImageT2Utils().then((module) => module.ImageBase64Tool), {
+  ssr: false,
+  loading,
+});
 const ColorExtractorTool = dynamic(
   () => loadImageT2Utils().then((module) => module.ColorExtractorTool),
   { ssr: false, loading },
@@ -288,22 +288,22 @@ const UpscaleImageTool = dynamic(() => loadImageT2().then((module) => module.Ups
   loading,
 });
 
-const JsonToXmlTool = dynamic(
-  () => loadDataT2().then((module) => module.XmlTool),
-  { ssr: false, loading },
-);
-const CsvToExcelTool = dynamic(
-  () => loadDataT2().then((module) => module.CsvToExcelTool),
-  { ssr: false, loading },
-);
-const ExcelToCsvTool = dynamic(
-  () => loadDataT2().then((module) => module.ExcelToCsvTool),
-  { ssr: false, loading },
-);
-const CsvSplitTool = dynamic(
-  () => loadDataT2().then((module) => module.CsvSplitTool),
-  { ssr: false, loading },
-);
+const JsonToXmlTool = dynamic(() => loadDataT2().then((module) => module.XmlTool), {
+  ssr: false,
+  loading,
+});
+const CsvToExcelTool = dynamic(() => loadDataT2().then((module) => module.CsvToExcelTool), {
+  ssr: false,
+  loading,
+});
+const ExcelToCsvTool = dynamic(() => loadDataT2().then((module) => module.ExcelToCsvTool), {
+  ssr: false,
+  loading,
+});
+const CsvSplitTool = dynamic(() => loadDataT2().then((module) => module.CsvSplitTool), {
+  ssr: false,
+  loading,
+});
 const EpochTool = dynamic(() => loadDataT2().then((module) => module.EpochTool), {
   ssr: false,
   loading,

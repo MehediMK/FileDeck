@@ -112,12 +112,16 @@ export function PageSizePdfTool() {
     <JobTool<PageSizeOptions>
       accept={PDF_ACCEPT}
       maxBytes={PDF_MAX_BYTES}
-      initialOptions={{ sheetSize: 'a4', orientation: 'portrait', margin: 24, dpi: 150, quality: 0.75 }}
+      initialOptions={{
+        sheetSize: 'a4',
+        orientation: 'portrait',
+        margin: 24,
+        dpi: 150,
+        quality: 0.75,
+      }}
       inspect={inspectPdfFile}
       validate={(_files, options) =>
-        options.margin >= 0 && options.margin <= 120
-          ? null
-          : common('validation.invalidSettings')
+        options.margin >= 0 && options.margin <= 120 ? null : common('validation.invalidSettings')
       }
       execute={async (files, options, context) => {
         const first = files[0];
@@ -137,7 +141,9 @@ export function PageSizePdfTool() {
           context.onProgress,
           context.signal,
         );
-        return [{ name: `${safeBaseName(first.file.name)}-${options.sheetSize}.pdf`, blob: result.blob }];
+        return [
+          { name: `${safeBaseName(first.file.name)}-${options.sheetSize}.pdf`, blob: result.blob },
+        ];
       }}
       renderOptions={({ options, updateOptions }) => (
         <div className="grid gap-5 sm:grid-cols-3">
@@ -256,7 +262,9 @@ export function CropPdfTool() {
                 min={0}
                 max={400}
                 value={options[key]}
-                onChange={(event) => updateOptions({ [key]: Number(event.target.value) } as Partial<CropOptions>)}
+                onChange={(event) =>
+                  updateOptions({ [key]: Number(event.target.value) } as Partial<CropOptions>)
+                }
                 className={`${inputClass} mt-2`}
               />
             </Field>
@@ -288,9 +296,7 @@ export function NUpPdfTool() {
       maxBytes={PDF_MAX_BYTES}
       initialOptions={{ per: 2, margin: 16, gap: 12 }}
       inspect={inspectPdfFile}
-      validate={(_files, options) =>
-        [2, 4, 6].includes(options.per) ? null : t('invalidLayout')
-      }
+      validate={(_files, options) => ([2, 4, 6].includes(options.per) ? null : t('invalidLayout'))}
       execute={async (files, options, context) => {
         const first = files[0];
         if (!first) return [];
@@ -361,12 +367,7 @@ export function RepairPdfTool() {
       execute={async (files, _options, context) => {
         const first = files[0];
         if (!first) return [];
-        return runPdfJob(
-          { kind: 'repair' },
-          jobFiles(files),
-          context.onProgress,
-          context.signal,
-        );
+        return runPdfJob({ kind: 'repair' }, jobFiles(files), context.onProgress, context.signal);
       }}
       renderOptions={({ files }) => {
         void files;
@@ -466,12 +467,10 @@ export function ComparePdfTool() {
         if (!a || !b) return [];
         const pagesA = Array.from({ length: a.info.pageCount ?? 0 }, (_value, index) => index + 1);
         const pagesB = Array.from({ length: b.info.pageCount ?? 0 }, (_value, index) => index + 1);
-        const textA = (
-          await extractPdfText(a.file, pagesA, context.onProgress, context.signal)
-        ).text;
-        const textB = (
-          await extractPdfText(b.file, pagesB, context.onProgress, context.signal)
-        ).text;
+        const textA = (await extractPdfText(a.file, pagesA, context.onProgress, context.signal))
+          .text;
+        const textB = (await extractPdfText(b.file, pagesB, context.onProgress, context.signal))
+          .text;
         if (!textA.trim() && !textB.trim()) throw new ToolError('unsupported');
         const diff = diffLines(textA.split('\n'), textB.split('\n'));
         const report = formatDiffReport(a.file.name, b.file.name, diff);

@@ -54,9 +54,7 @@ function SliderField({
         aria-valuetext={format ? format(value) : undefined}
         className="mt-3 w-full accent-primary"
       />
-      {format && (
-        <p className="mt-1 text-xs text-muted-foreground">{format(value)}</p>
-      )}
+      {format && <p className="mt-1 text-xs text-muted-foreground">{format(value)}</p>}
     </Field>
   );
 }
@@ -93,7 +91,12 @@ export function TextImageTool() {
   const common = useTranslations('ImageTools');
 
   return (
-    <JobTool<{ text: string; fontSize: number; color: string; position: 'top' | 'center' | 'bottom' }>
+    <JobTool<{
+      text: string;
+      fontSize: number;
+      color: string;
+      position: 'top' | 'center' | 'bottom';
+    }>
       accept={IMAGE_ACCEPT}
       maxBytes={IMAGE_MAX_BYTES}
       initialOptions={{ text: '', fontSize: 48, color: '#ffffff', position: 'bottom' }}
@@ -141,7 +144,9 @@ export function TextImageTool() {
                 />
               </Field>
               <fieldset>
-                <legend className="text-sm font-medium text-foreground">{t('positionLabel')}</legend>
+                <legend className="text-sm font-medium text-foreground">
+                  {t('positionLabel')}
+                </legend>
                 <div className="mt-2 grid gap-2 sm:grid-cols-3">
                   {(['top', 'center', 'bottom'] as const).map((position) => (
                     <label
@@ -418,9 +423,7 @@ export function TransparencyImageTool() {
       optionsTitle={t('optionsTitle')}
       runLabel={t('runLabel')}
       validate={(_files, options) =>
-        options.mode === 'chroma' && options.tolerance < 1
-          ? t('toleranceRequired')
-          : null
+        options.mode === 'chroma' && options.tolerance < 1 ? t('toleranceRequired') : null
       }
       execute={async (files, options, context) => {
         const first = files[0];
@@ -612,7 +615,9 @@ export function UpscaleImageTool() {
           context.onProgress,
           context.signal,
         );
-        return [{ name: outputName(first.file, `-${options.scale}x`, options.format), blob: result.blob }];
+        return [
+          { name: outputName(first.file, `-${options.scale}x`, options.format), blob: result.blob },
+        ];
       }}
       renderOptions={({ options, updateOptions }) => (
         <div className="grid gap-5 sm:grid-cols-3">
@@ -705,7 +710,12 @@ export function CombineImagesTool() {
           context.onProgress,
           context.signal,
         );
-        return [{ name: `${pickBase(files)}-combined.${imageExtension(options.format)}`, blob: result.blob }];
+        return [
+          {
+            name: `${pickBase(files)}-combined.${imageExtension(options.format)}`,
+            blob: result.blob,
+          },
+        ];
       }}
       renderOptions={({ options, updateOptions }) => (
         <div className="grid gap-5 sm:grid-cols-3">
@@ -771,7 +781,12 @@ export function CollageTool() {
           context.onProgress,
           context.signal,
         );
-        return [{ name: `${pickBase(files)}-collage.${imageExtension(options.format)}`, blob: result.blob }];
+        return [
+          {
+            name: `${pickBase(files)}-collage.${imageExtension(options.format)}`,
+            blob: result.blob,
+          },
+        ];
       }}
       renderOptions={({ options, updateOptions }) => (
         <div className="grid gap-5 sm:grid-cols-3">
@@ -863,7 +878,9 @@ export function SplitImageTool() {
             <Field
               id="split-rows"
               label={t('rowsLabel')}
-              hint={source ? t('gridHint', { width: source.width, height: source.height }) : undefined}
+              hint={
+                source ? t('gridHint', { width: source.width, height: source.height }) : undefined
+              }
             >
               <input
                 id="split-rows"

@@ -255,3 +255,30 @@ ship them.
   tab open until the download starts.
 - Private browsing can block `localStorage`; theme and acknowledgement choices then apply
   only to the current page.
+
+## Phase 7 — Tier 2 tools
+
+- **Flatten, grayscale and page-size** re-render every page to an image. Text, links and
+  form fields stop being selectable; the UI states this before the job runs.
+- **Redaction** searches the PDF text layer and removes matching show operators, then draws
+  a black box over the same area. Scanned pages and text baked into images are not covered;
+  the result screen tells users to verify every page before sharing.
+- **Sign PDF** stamps a hand-drawn PNG. It is not a cryptographic signature or a certified
+  seal, and the UI says so.
+- **Fill forms** handles the AcroForm field types pdf-lib exposes (text, checkbox, dropdown,
+  radio). XFA forms are unsupported. Flattening is attempted but some files cannot be
+  flattened in place.
+- **OCR** runs Tesseract locally with the bundled `eng` and `ben` models. Accuracy drops on
+  skew, blur or handwriting; OCR reads rendered pages, so it is limited to 100 pages per run.
+- **Upscale** doubles the canvas with smooth interpolation. It improves perceived softness
+  but does not invent detail.
+- **HTML→PDF** converts a structural subset (`h1`–`h6`, `p`, `li`, `blockquote`, `pre`,
+  `br`). CSS, tables, images and scripts are ignored or dropped.
+- **Markdown→PDF** supports headings, lists, quotes, fenced code and paragraphs; tables and
+  inline images are skipped. Bengali text uses the bundled shaped font.
+- **XML→JSON** validates XML first and rejects malformed input; entity handling follows
+  fast-xml-parser defaults rather than DTD rules.
+- **CSV↔Excel** runs `exceljs` in the data worker; very large workbooks are still bounded by
+  browser memory and the 50 MB input limit.
+- **Workflows** chain grayscale, page numbers and a light re-save. Heavy raster compression
+  is deliberately not bundled.

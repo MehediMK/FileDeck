@@ -17,7 +17,11 @@ export function splitCsv(
   text: string,
   options: CsvSplitOptions,
   baseName = 'csv',
-): { rowsTotal: number; header: string | null; chunks: { name: string; text: string; rows: number }[] } {
+): {
+  rowsTotal: number;
+  header: string | null;
+  chunks: { name: string; text: string; rows: number }[];
+} {
   const perFile = Math.floor(options.rowsPerFile);
   if (perFile < 1) throw new ToolError('invalidInput');
 

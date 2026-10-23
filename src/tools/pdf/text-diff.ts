@@ -18,19 +18,13 @@ export function diffLines(before: string[], after: string[]): DiffLine[] {
   }
   let endBefore = before.length;
   let endAfter = after.length;
-  while (
-    endBefore > start &&
-    endAfter > start &&
-    before[endBefore - 1] === after[endAfter - 1]
-  ) {
+  while (endBefore > start && endAfter > start && before[endBefore - 1] === after[endAfter - 1]) {
     endBefore -= 1;
     endAfter -= 1;
   }
 
   const prefix = before.slice(0, start).map((text) => ({ type: 'same' as const, text }));
-  const suffix = before
-    .slice(endBefore)
-    .map((text) => ({ type: 'same' as const, text }));
+  const suffix = before.slice(endBefore).map((text) => ({ type: 'same' as const, text }));
   const midBefore = before.slice(start, endBefore);
   const midAfter = after.slice(start, endAfter);
 
@@ -117,7 +111,11 @@ export function formatDiffReport(nameA: string, nameB: string, diff: DiffLine[])
   ];
   const body = diff
     .map((line) =>
-      line.type === 'same' ? `  ${line.text}` : line.type === 'added' ? `+ ${line.text}` : `- ${line.text}`,
+      line.type === 'same'
+        ? `  ${line.text}`
+        : line.type === 'added'
+          ? `+ ${line.text}`
+          : `- ${line.text}`,
     )
     .join('\n');
   return `${head.join('\n')}${body}\n`;
