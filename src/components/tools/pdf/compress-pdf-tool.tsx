@@ -7,7 +7,7 @@ import { rasterizePdf } from '@/lib/pdf-render';
 import { JobTool, type JobFile } from '@/components/tools/job-tool';
 import { parsePageSelection } from '@/tools/pdf/page-ranges';
 import { Field, RangeField, selectClass } from './pdf-fields';
-import { PdfPagePreview } from './pdf-page-preview';
+import { PdfPreviewPanel } from './pdf-preview-panel';
 
 const PDF_ACCEPT = '.pdf,application/pdf';
 const PDF_MAX_BYTES = 100 * 1024 * 1024;
@@ -71,7 +71,7 @@ export function CompressPdfTool() {
         return [{ name: `${safeBaseName(first.file.name)}-compressed.pdf`, blob: result.blob }];
       }}
       renderOptions={({ files, options, updateOptions, pageCount }) => (
-        <div className="grid gap-5 lg:grid-cols-[1fr_12rem]">
+        <div className="grid gap-5 lg:grid-cols-[1fr_16rem]">
           <div className="grid gap-5">
             <fieldset>
               <legend className="text-sm font-medium text-foreground">{t('modeLabel')}</legend>
@@ -143,7 +143,7 @@ export function CompressPdfTool() {
               pageCount={pageCount}
             />
           </div>
-          {files[0] ? <PdfPagePreview file={files[0].file} /> : null}
+          {files[0] ? <PdfPreviewPanel file={files[0].file} pageCount={pageCount} /> : null}
         </div>
       )}
       dropTitle={t('dropTitle')}

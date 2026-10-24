@@ -19,6 +19,7 @@ import {
   inputClass,
   selectClass,
 } from './pdf-fields';
+import { PdfPreviewPanel } from './pdf-preview-panel';
 
 const PDF_ACCEPT = '.pdf,application/pdf';
 const PDF_MAX_BYTES = 100 * 1024 * 1024;
@@ -115,53 +116,56 @@ export function SplitPdfTool() {
           context.signal,
         )
       }
-      renderOptions={({ options, updateOptions, pageCount }) => (
-        <div className="grid gap-5">
-          <fieldset>
-            <legend className="text-sm font-medium text-foreground">{t('modeLabel')}</legend>
-            <div className="mt-2 grid gap-2 sm:grid-cols-2">
-              {(['ranges', 'each'] as const).map((mode) => (
-                <label
-                  key={mode}
-                  className={`flex cursor-pointer items-start gap-3 rounded-control border p-3 text-sm ${
-                    options.mode === mode
-                      ? 'border-primary bg-primary/5'
-                      : 'border-border bg-background hover:bg-surface'
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="split-mode"
-                    value={mode}
-                    checked={options.mode === mode}
-                    onChange={() => updateOptions({ mode })}
-                    className="mt-0.5 accent-primary"
-                  />
-                  <span>
-                    <span className="block font-medium text-foreground">{t(`mode.${mode}`)}</span>
-                    <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
-                      {t(`modeHint.${mode}`)}
+      renderOptions={({ options, updateOptions, files, pageCount }) => (
+        <div className="grid gap-5 lg:grid-cols-[1fr_16rem]">
+          <div className="grid gap-5">
+            <fieldset>
+              <legend className="text-sm font-medium text-foreground">{t('modeLabel')}</legend>
+              <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                {(['ranges', 'each'] as const).map((mode) => (
+                  <label
+                    key={mode}
+                    className={`flex cursor-pointer items-start gap-3 rounded-control border p-3 text-sm ${
+                      options.mode === mode
+                        ? 'border-primary bg-primary/5'
+                        : 'border-border bg-background hover:bg-surface'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="split-mode"
+                      value={mode}
+                      checked={options.mode === mode}
+                      onChange={() => updateOptions({ mode })}
+                      className="mt-0.5 accent-primary"
+                    />
+                    <span>
+                      <span className="block font-medium text-foreground">{t(`mode.${mode}`)}</span>
+                      <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+                        {t(`modeHint.${mode}`)}
+                      </span>
                     </span>
-                  </span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
 
-          {options.mode === 'ranges' ? (
-            <RangeField
-              kind="groups"
-              label={t('rangesLabel')}
-              hint={t('rangesHint')}
-              value={options.ranges}
-              onChange={(ranges) => updateOptions({ ranges })}
-              pageCount={pageCount}
-            />
-          ) : (
-            <p className="rounded-control border border-border bg-surface p-3 text-sm text-muted-foreground">
-              {t('eachHint', { count: pageCount })}
-            </p>
-          )}
+            {options.mode === 'ranges' ? (
+              <RangeField
+                kind="groups"
+                label={t('rangesLabel')}
+                hint={t('rangesHint')}
+                value={options.ranges}
+                onChange={(ranges) => updateOptions({ ranges })}
+                pageCount={pageCount}
+              />
+            ) : (
+              <p className="rounded-control border border-border bg-surface p-3 text-sm text-muted-foreground">
+                {t('eachHint', { count: pageCount })}
+              </p>
+            )}
+          </div>
+          {files[0] ? <PdfPreviewPanel file={files[0].file} pageCount={pageCount} /> : null}
         </div>
       )}
       dropTitle={t('dropTitle')}
@@ -205,7 +209,7 @@ export function RemovePagesPdfTool() {
           context.signal,
         )
       }
-      renderOptions={({ options, updateOptions, pageCount }) => {
+      renderOptions={({ options, updateOptions, files, pageCount }) => {
         let selected = 0;
         try {
           selected = parsePageSelection(options.pages, pageCount).length;
@@ -213,19 +217,22 @@ export function RemovePagesPdfTool() {
           selected = 0;
         }
         return (
-          <div className="grid gap-4">
-            <RangeField
-              label={t('pagesLabel')}
-              hint={t('pagesHint')}
-              value={options.pages}
-              onChange={(pages) => updateOptions({ pages })}
-              pageCount={pageCount}
-            />
-            {selected > 0 && selected < pageCount ? (
-              <p className="rounded-control border border-border bg-surface p-3 text-sm text-muted-foreground">
-                {t('preview', { kept: pageCount - selected, removed: selected })}
-              </p>
-            ) : null}
+          <div className="grid gap-5 lg:grid-cols-[1fr_16rem]">
+            <div className="grid gap-4">
+              <RangeField
+                label={t('pagesLabel')}
+                hint={t('pagesHint')}
+                value={options.pages}
+                onChange={(pages) => updateOptions({ pages })}
+                pageCount={pageCount}
+              />
+              {selected > 0 && selected < pageCount ? (
+                <p className="rounded-control border border-border bg-surface p-3 text-sm text-muted-foreground">
+                  {t('preview', { kept: pageCount - selected, removed: selected })}
+                </p>
+              ) : null}
+            </div>
+            {files[0] ? <PdfPreviewPanel file={files[0].file} pageCount={pageCount} /> : null}
           </div>
         );
       }}
@@ -270,7 +277,7 @@ export function ExtractPagesPdfTool() {
           context.signal,
         )
       }
-      renderOptions={({ options, updateOptions, pageCount }) => {
+      renderOptions={({ options, updateOptions, files, pageCount }) => {
         let selected = 0;
         try {
           selected = parsePageSelection(options.pages, pageCount).length;
@@ -278,19 +285,22 @@ export function ExtractPagesPdfTool() {
           selected = 0;
         }
         return (
-          <div className="grid gap-4">
-            <RangeField
-              label={t('pagesLabel')}
-              hint={t('pagesHint')}
-              value={options.pages}
-              onChange={(pages) => updateOptions({ pages })}
-              pageCount={pageCount}
-            />
-            {selected > 0 ? (
-              <p className="rounded-control border border-border bg-surface p-3 text-sm text-muted-foreground">
-                {t('preview', { count: selected })}
-              </p>
-            ) : null}
+          <div className="grid gap-5 lg:grid-cols-[1fr_16rem]">
+            <div className="grid gap-4">
+              <RangeField
+                label={t('pagesLabel')}
+                hint={t('pagesHint')}
+                value={options.pages}
+                onChange={(pages) => updateOptions({ pages })}
+                pageCount={pageCount}
+              />
+              {selected > 0 ? (
+                <p className="rounded-control border border-border bg-surface p-3 text-sm text-muted-foreground">
+                  {t('preview', { count: selected })}
+                </p>
+              ) : null}
+            </div>
+            {files[0] ? <PdfPreviewPanel file={files[0].file} pageCount={pageCount} /> : null}
           </div>
         );
       }}
@@ -335,12 +345,15 @@ export function OrganisePdfTool() {
           context.signal,
         )
       }
-      renderOptions={({ options, updateOptions, pageCount }) => (
-        <PageOrderEditor
-          order={options.order}
-          pageCount={pageCount}
-          onChange={(order) => updateOptions({ order })}
-        />
+      renderOptions={({ options, updateOptions, files, pageCount }) => (
+        <div className="grid gap-5 lg:grid-cols-[1fr_16rem]">
+          <PageOrderEditor
+            order={options.order}
+            pageCount={pageCount}
+            onChange={(order) => updateOptions({ order })}
+          />
+          {files[0] ? <PdfPreviewPanel file={files[0].file} pageCount={pageCount} /> : null}
+        </div>
       )}
       dropTitle={t('dropTitle')}
       dropHint={t('dropHint')}
@@ -383,34 +396,37 @@ export function RotatePdfTool() {
           context.signal,
         )
       }
-      renderOptions={({ options, updateOptions, pageCount }) => (
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Field id="rotate-angle" label={t('angleLabel')}>
-            <select
-              id="rotate-angle"
-              value={options.angle}
-              onChange={(event) =>
-                updateOptions({ angle: Number(event.target.value) as 90 | 180 | 270 })
-              }
-              className={selectClass}
-            >
-              <option value={90}>{t('angles.90')}</option>
-              <option value={180}>{t('angles.180')}</option>
-              <option value={270}>{t('angles.270')}</option>
-            </select>
-          </Field>
-          <div className="sm:col-span-2">
-            <RangeField
-              label={t('pagesLabel')}
-              hint={t('pagesHint')}
-              value={options.pages}
-              onChange={(pages) => updateOptions({ pages })}
-              pageCount={pageCount}
-            />
+      renderOptions={({ options, updateOptions, files, pageCount }) => (
+        <div className="grid gap-5 lg:grid-cols-[1fr_16rem]">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field id="rotate-angle" label={t('angleLabel')}>
+              <select
+                id="rotate-angle"
+                value={options.angle}
+                onChange={(event) =>
+                  updateOptions({ angle: Number(event.target.value) as 90 | 180 | 270 })
+                }
+                className={selectClass}
+              >
+                <option value={90}>{t('angles.90')}</option>
+                <option value={180}>{t('angles.180')}</option>
+                <option value={270}>{t('angles.270')}</option>
+              </select>
+            </Field>
+            <div className="sm:col-span-2">
+              <RangeField
+                label={t('pagesLabel')}
+                hint={t('pagesHint')}
+                value={options.pages}
+                onChange={(pages) => updateOptions({ pages })}
+                pageCount={pageCount}
+              />
+            </div>
+            <p className="rounded-control border border-border bg-surface p-3 text-sm text-muted-foreground sm:col-span-2">
+              {t('hint')}
+            </p>
           </div>
-          <p className="rounded-control border border-border bg-surface p-3 text-sm text-muted-foreground sm:col-span-2">
-            {t('hint')}
-          </p>
+          {files[0] ? <PdfPreviewPanel file={files[0].file} pageCount={pageCount} /> : null}
         </div>
       )}
       dropTitle={t('dropTitle')}
@@ -768,72 +784,75 @@ export function ProtectPdfTool() {
           context.signal,
         )
       }
-      renderOptions={({ options, updateOptions }) => (
-        <div className="grid gap-5">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field id="protect-password" label={t('passwordLabel')} hint={t('passwordHint')}>
-              <input
-                id="protect-password"
-                type="password"
-                autoComplete="new-password"
-                value={options.userPassword}
-                onChange={(event) => updateOptions({ userPassword: event.target.value })}
-                className={inputClass}
-              />
-            </Field>
-            <Field id="protect-confirm" label={t('confirmLabel')}>
-              <input
-                id="protect-confirm"
-                type="password"
-                autoComplete="new-password"
-                value={options.confirmPassword}
-                onChange={(event) => updateOptions({ confirmPassword: event.target.value })}
-                className={inputClass}
-              />
-            </Field>
-            <div className="sm:col-span-2">
-              <Field id="protect-owner" label={t('ownerLabel')} hint={t('ownerHint')}>
+      renderOptions={({ options, updateOptions, files, pageCount }) => (
+        <div className="grid gap-5 lg:grid-cols-[1fr_16rem]">
+          <div className="grid gap-5">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field id="protect-password" label={t('passwordLabel')} hint={t('passwordHint')}>
                 <input
-                  id="protect-owner"
+                  id="protect-password"
                   type="password"
                   autoComplete="new-password"
-                  value={options.ownerPassword}
-                  onChange={(event) => updateOptions({ ownerPassword: event.target.value })}
+                  value={options.userPassword}
+                  onChange={(event) => updateOptions({ userPassword: event.target.value })}
                   className={inputClass}
                 />
               </Field>
+              <Field id="protect-confirm" label={t('confirmLabel')}>
+                <input
+                  id="protect-confirm"
+                  type="password"
+                  autoComplete="new-password"
+                  value={options.confirmPassword}
+                  onChange={(event) => updateOptions({ confirmPassword: event.target.value })}
+                  className={inputClass}
+                />
+              </Field>
+              <div className="sm:col-span-2">
+                <Field id="protect-owner" label={t('ownerLabel')} hint={t('ownerHint')}>
+                  <input
+                    id="protect-owner"
+                    type="password"
+                    autoComplete="new-password"
+                    value={options.ownerPassword}
+                    onChange={(event) => updateOptions({ ownerPassword: event.target.value })}
+                    className={inputClass}
+                  />
+                </Field>
+              </div>
             </div>
-          </div>
 
-          <fieldset className="rounded-control border border-border bg-surface p-4">
-            <legend className="px-1 text-sm font-medium text-foreground">
-              {t('permissionsLabel')}
-            </legend>
-            <div className="mt-2 grid gap-3">
-              <Toggle
-                checked={options.allowPrinting}
-                onChange={(allowPrinting) => updateOptions({ allowPrinting })}
-                label={t('allowPrinting')}
-              />
-              <Toggle
-                checked={options.allowCopying}
-                onChange={(allowCopying) => updateOptions({ allowCopying })}
-                label={t('allowCopying')}
-              />
-              <Toggle
-                checked={options.allowModifying}
-                onChange={(allowModifying) => updateOptions({ allowModifying })}
-                label={t('allowModifying')}
-              />
-            </div>
-            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              {t('permissionsHint')}
+            <fieldset className="rounded-control border border-border bg-surface p-4">
+              <legend className="px-1 text-sm font-medium text-foreground">
+                {t('permissionsLabel')}
+              </legend>
+              <div className="mt-2 grid gap-3">
+                <Toggle
+                  checked={options.allowPrinting}
+                  onChange={(allowPrinting) => updateOptions({ allowPrinting })}
+                  label={t('allowPrinting')}
+                />
+                <Toggle
+                  checked={options.allowCopying}
+                  onChange={(allowCopying) => updateOptions({ allowCopying })}
+                  label={t('allowCopying')}
+                />
+                <Toggle
+                  checked={options.allowModifying}
+                  onChange={(allowModifying) => updateOptions({ allowModifying })}
+                  label={t('allowModifying')}
+                />
+              </div>
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                {t('permissionsHint')}
+              </p>
+            </fieldset>
+
+            <p className="rounded-control border border-border bg-surface p-3 text-xs leading-relaxed text-muted-foreground">
+              {t('recoveryWarning')}
             </p>
-          </fieldset>
-
-          <p className="rounded-control border border-border bg-surface p-3 text-xs leading-relaxed text-muted-foreground">
-            {t('recoveryWarning')}
-          </p>
+          </div>
+          {files[0] ? <PdfPreviewPanel file={files[0].file} pageCount={pageCount} /> : null}
         </div>
       )}
       dropTitle={t('dropTitle')}
@@ -865,21 +884,24 @@ export function UnlockPdfTool() {
           context.signal,
         )
       }
-      renderOptions={({ options, updateOptions }) => (
-        <div className="grid gap-4">
-          <Field id="unlock-password" label={t('passwordLabel')} hint={t('passwordHint')}>
-            <input
-              id="unlock-password"
-              type="password"
-              autoComplete="current-password"
-              value={options.password}
-              onChange={(event) => updateOptions({ password: event.target.value })}
-              className={inputClass}
-            />
-          </Field>
-          <p className="rounded-control border border-border bg-surface p-3 text-xs leading-relaxed text-muted-foreground">
-            {t('note')}
-          </p>
+      renderOptions={({ options, updateOptions, files, pageCount }) => (
+        <div className="grid gap-5 lg:grid-cols-[1fr_16rem]">
+          <div className="grid gap-4">
+            <Field id="unlock-password" label={t('passwordLabel')} hint={t('passwordHint')}>
+              <input
+                id="unlock-password"
+                type="password"
+                autoComplete="current-password"
+                value={options.password}
+                onChange={(event) => updateOptions({ password: event.target.value })}
+                className={inputClass}
+              />
+            </Field>
+            <p className="rounded-control border border-border bg-surface p-3 text-xs leading-relaxed text-muted-foreground">
+              {t('note')}
+            </p>
+          </div>
+          {files[0] ? <PdfPreviewPanel file={files[0].file} pageCount={pageCount} /> : null}
         </div>
       )}
       dropTitle={t('dropTitle')}

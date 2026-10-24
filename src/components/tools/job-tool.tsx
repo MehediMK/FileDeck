@@ -48,7 +48,7 @@ type JobToolProps<O> = {
   execute: (files: JobFile[], options: O, context: JobRunContext) => Promise<RawJobOutput[]>;
   validate?: (files: JobFile[], options: O) => string | null;
   renderOptions: (context: JobOptionsContext<O>) => ReactNode;
-  onFile?: (file: File) => void;
+  onFile?: (file: File, info: JobFileInfo) => void;
   onOptionsChange?: (files: JobFile[], options: O, updateOptions: (patch: Partial<O>) => void) => void;
   dropTitle: string;
   dropHint: string;
@@ -139,10 +139,6 @@ export function JobTool<O>({
   function applyFiles(nextFiles: JobFile[]) {
     setFiles(nextFiles);
     setOptionsState((current) => (syncOptions ? syncOptions(nextFiles, current) : current));
-    // Call onFile callback for the first file if available
-    if (onFile && nextFiles.length > 0) {
-      onFile(nextFiles[0]!.file);
-    }
   }
 
   function pickFiles() {
@@ -185,6 +181,10 @@ export function JobTool<O>({
       if (!mountedRef.current || inspectionRef.current !== inspection) return;
       const nextFiles = [...existing, ...inspected];
       applyFiles(nextFiles);
+      // Call onFile callback for the first file if available
+      if (onFile && nextFiles.length > 0) {
+        onFile(nextFiles[0]!.file, nextFiles[0]!.info);
+      }
       setStage('options');
       setErrorCode('failed');
     } catch (error) {
@@ -219,12 +219,13 @@ export function JobTool<O>({
   function updateOptions(patch: Partial<O>) {
     setOptionsState((current) => {
       const next = { ...current, ...patch };
+      setOptionError(null);
+      // Use setTimeout to avoid recursion issues
       if (onOptionsChange) {
-        onOptionsChange(files, next, updateOptions);
+        setTimeout(() => onOptionsChange(files, next, updateOptions), 0);
       }
       return next;
     });
-    setOptionError(null);
   }
 
   async function run() {
@@ -426,7 +427,7 @@ export function JobTool<O>({
 
   if (stage === 'options') {
     return (
-      <div>
+      <div className="w-full">
         <div className="rounded-card border border-border bg-card p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-base font-semibold text-foreground">{t('sourceTitle')}</h2>

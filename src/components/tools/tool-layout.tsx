@@ -9,10 +9,12 @@ export async function ToolLayout({
   tool,
   locale,
   children,
+  fullWidth = false,
 }: {
   tool: ToolMeta;
   locale: AppLocale;
   children: ReactNode;
+  fullWidth?: boolean;
 }) {
   const t = await getTranslations('ToolPage');
   const groups = await getTranslations('Tools.groups');
@@ -20,7 +22,7 @@ export async function ToolLayout({
   const related = relatedTools(tool);
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className={fullWidth ? 'mx-auto w-full px-4 py-10 sm:px-6 sm:py-14' : 'mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14'}>
       <nav aria-label={t('breadcrumbLabel')} className="text-sm text-muted-foreground">
         <ol className="flex flex-wrap items-center gap-2">
           <li>
@@ -78,39 +80,41 @@ export async function ToolLayout({
         </p>
       </header>
 
-      <div className="mt-8">{children}</div>
+      <div className={fullWidth ? 'mt-8 w-full' : 'mt-8'}>{children}</div>
 
       {related.length > 0 ? (
-        <aside className="mt-12 border-t border-border pt-8">
-          <h2 className="text-base font-semibold text-foreground">{t('related')}</h2>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-3">
-            {related.map((item) => (
-              <li key={item.slug}>
-                {item.status === 'ready' ? (
-                  <Link
-                    href={`/tools/${item.slug}`}
-                    className="flex min-h-11 items-center justify-between gap-2 rounded-control border border-border bg-card px-3 py-2 text-sm font-medium text-foreground hover:border-primary/50 hover:bg-surface-strong"
-                  >
-                    {item.name[locale]}
-                  </Link>
-                ) : (
-                  <div className="flex min-h-11 items-center justify-between gap-2 rounded-control border border-dashed border-border bg-card px-3 py-2 text-sm text-muted-foreground">
-                    <span>{item.name[locale]}</span>
-                    <span className="text-xs whitespace-nowrap">
-                      {t('phase', { phase: item.phase })}
-                    </span>
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
-          <Link
-            href="/tools"
-            className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline"
-          >
-            {t('backToTools')}
-          </Link>
-        </aside>
+        <div className={fullWidth ? 'mt-12 w-full' : 'mt-12 border-t border-border pt-8'}>
+          <div className={fullWidth ? 'mx-auto w-full max-w-6xl px-4 sm:px-6' : ''}>
+            <h2 className="text-base font-semibold text-foreground">{t('related')}</h2>
+            <ul className="mt-4 grid gap-2 sm:grid-cols-3">
+              {related.map((item) => (
+                <li key={item.slug}>
+                  {item.status === 'ready' ? (
+                    <Link
+                      href={`/tools/${item.slug}`}
+                      className="flex min-h-11 items-center justify-between gap-2 rounded-control border border-border bg-card px-3 py-2 text-sm font-medium text-foreground hover:border-primary/50 hover:bg-surface-strong"
+                    >
+                      {item.name[locale]}
+                    </Link>
+                  ) : (
+                    <div className="flex min-h-11 items-center justify-between gap-2 rounded-control border border-dashed border-border bg-card px-3 py-2 text-sm text-muted-foreground">
+                      <span>{item.name[locale]}</span>
+                      <span className="text-xs whitespace-nowrap">
+                        {t('phase', { phase: item.phase })}
+                      </span>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/tools"
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline"
+            >
+              {t('backToTools')}
+            </Link>
+          </div>
+        </div>
       ) : null}
     </div>
   );

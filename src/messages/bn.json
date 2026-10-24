@@ -1120,18 +1120,32 @@
       "chooseFile": "পিডিএফ বাছুন",
       "optionsTitle": "কাগজের আকার",
       "sheetLabel": "কাগজ",
+      "pagesLabel": "পাতা",
       "sheet": {
-        "a4": "এ৪",
+        "a3": "A৩",
+        "a4": "A৪",
+        "a5": "A৫",
         "letter": "আমেরিকান লেটার",
-        "legal": "আমেরিকান লিগ্যাল"
+        "legal": "আমেরিকান লিগ্যাল",
+        "custom": "কাস্টম"
       },
+      "customUnitLabel": "ইকাই",
+      "customWidthLabel": "প্রস্থ",
+      "customHeightLabel": "দৈর্ঘ্য",
       "orientationLabel": "গতির দিক",
       "orientation": {
         "portrait": "লম্বালম্বি",
         "landscape": "আড়াআড়ি"
       },
-      "marginLabel": "মার্জিন (pt)",
-      "marginHint": "০ দিলে ছবিটি কিনার ছোঁয়া আসবে।",
+      "fitLabel": "কিভাবে ফিট করবেন",
+      "fit": {
+        "fit": "ভেতরে ফিট",
+        "fill": "ভর্তি ও কাট",
+        "stretch": "টান করে"
+      },
+      "backgroundColorLabel": "পৃষ্ঠার রং",
+      "marginLabel": "মার্জিন",
+      "marginHint": "বিষয়বস্তুর চারিপাশে স্পেস। ০ মিমি হলে ছবি কিনার ছোঁয়া আসবে।",
       "run": "পাতার আকার বদলান",
       "doneNote": "প্রতিটি মূল পাতা একটি নতুন কাগজে মাপা হয়; টেক্সট ছবিতে রূপান্তরিত হয়।"
     },

@@ -115,6 +115,7 @@ export type ToolMeta = {
   phase: 2 | 3 | 4 | 6 | 7;
   componentKey?: ToolComponentKey;
   popular?: boolean;
+  fullWidth?: boolean;
   seo: {
     title: Localized;
     description: Localized;
@@ -1151,6 +1152,7 @@ export const tools: readonly ToolMeta[] = [
     status: 'ready',
     phase: 7,
     componentKey: 'page-size',
+    fullWidth: true,
   }),
   defineTool({
     slug: 'n-up',

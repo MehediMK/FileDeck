@@ -70,7 +70,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
   };
 
   return (
-    <ToolLayout tool={tool} locale={appLocale}>
+    <ToolLayout tool={tool} locale={appLocale} fullWidth={tool.fullWidth}>
       <JsonLd data={structuredData} />
       <ToolLoader componentKey={componentKey} slug={slug} />
     </ToolLayout>

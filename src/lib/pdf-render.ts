@@ -1,4 +1,4 @@
-import { PDFDocument } from '@cantoo/pdf-lib';
+import { PDFDocument, rgb } from '@cantoo/pdf-lib';
 import {
   GlobalWorkerOptions,
   getDocument,
@@ -77,6 +77,23 @@ function canvasBlob(canvas: HTMLCanvasElement, type: string, quality?: number): 
       quality,
     );
   });
+}
+
+function hexToPdfColor(hex: string): ReturnType<typeof rgb> {
+  const value = hex.replace('#', '').trim();
+  let r = 1;
+  let g = 1;
+  let b = 1;
+  if (value.length === 3) {
+    r = parseInt(value.charAt(0) + value.charAt(0), 16) / 255;
+    g = parseInt(value.charAt(1) + value.charAt(1), 16) / 255;
+    b = parseInt(value.charAt(2) + value.charAt(2), 16) / 255;
+  } else if (value.length >= 6) {
+    r = parseInt(value.slice(0, 2), 16) / 255;
+    g = parseInt(value.slice(2, 4), 16) / 255;
+    b = parseInt(value.slice(4, 6), 16) / 255;
+  }
+  return rgb(r, g, b);
 }
 
 async function renderPage(
@@ -236,6 +253,44 @@ export async function drawPdfPreview(
   }
 }
 
+/** Draws a specific page into a thumbnail canvas. */
+export async function drawPageThumbnail(
+  file: File,
+  pageNumber: number,
+  canvas: HTMLCanvasElement,
+  maxWidth: number,
+  maxHeight: number,
+  signal: AbortSignal,
+): Promise<void> {
+  const { pdf, destroy } = await openPdfDocument(file);
+  let page: PDFPageProxy | null = null;
+  try {
+    if (pageNumber < 1 || pageNumber > pdf.numPages) throw new ToolError('invalidRange');
+    page = await pdf.getPage(pageNumber);
+    const base = page.getViewport({ scale: 1 });
+    const scale = Math.min(maxWidth / base.width, maxHeight / base.height);
+    const safe = safeCanvasSize(base.width, base.height, scale);
+    const viewport = page.getViewport({ scale: safe.scale });
+    canvas.width = safe.width;
+    canvas.height = safe.height;
+    const context = canvas.getContext('2d', { alpha: false });
+    if (!context) throw new ToolError('outOfMemory');
+    context.fillStyle = '#ffffff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    const task = page.render({ canvas, viewport, background: '#ffffff' });
+    const onAbort = () => task.cancel();
+    signal.addEventListener('abort', onAbort, { once: true });
+    try {
+      await task.promise;
+    } finally {
+      signal.removeEventListener('abort', onAbort);
+    }
+  } finally {
+    page?.cleanup();
+    await destroy();
+  }
+}
+
 export async function rasterizePdf(
   file: File,
   options: { pages: number[]; dpi: number; quality: number; grayscale?: boolean },
@@ -278,13 +333,25 @@ export async function rasterizePdf(
 }
 
 /** Sheet sizes in PDF points. */
-export type SheetSize = 'a4' | 'letter' | 'legal';
+export type SheetSize =
+  | 'a3'
+  | 'a4'
+  | 'a5'
+  | 'letter'
+  | 'legal'
+  | 'custom';
 
 const SHEET_DIMENSIONS_IN_POINTS: Record<SheetSize, { width: number; height: number }> = {
+  a3: { width: 841.89, height: 1190.55 },
   a4: { width: 595.28, height: 841.89 },
+  a5: { width: 419.53, height: 595.28 },
   letter: { width: 612, height: 792 },
   legal: { width: 612, height: 1008 },
+  custom: { width: 595.28, height: 841.89 },
 };
+
+/** How the source page maps onto the target sheet. */
+export type FitMode = 'fit' | 'fill' | 'stretch';
 
 /**
  * Re-renders each page and places it on a sheet of the requested size,
@@ -295,10 +362,15 @@ export async function reflowPdf(
   options: {
     pages: number[];
     sheetSize: SheetSize;
+    customWidth: number;
+    customHeight: number;
+    customUnit: 'mm' | 'in';
     orientation: 'portrait' | 'landscape';
+    fit: FitMode;
     margin: number;
     dpi: number;
     quality: number;
+    backgroundColor: string;
   },
   onProgress: (value: number) => void,
   signal: AbortSignal,
@@ -306,7 +378,16 @@ export async function reflowPdf(
   const { pdf, destroy } = await openPdfDocument(file);
   const output = await PDFDocument.create();
   const scale = dpiToScale(options.dpi);
-  const base = SHEET_DIMENSIONS_IN_POINTS[options.sheetSize] ?? SHEET_DIMENSIONS_IN_POINTS.a4;
+  let base: { width: number; height: number };
+  if (options.sheetSize === 'custom') {
+    const factor = options.customUnit === 'in' ? 72 : 72 / 25.4;
+    base = {
+      width: options.customWidth * factor,
+      height: options.customHeight * factor,
+    };
+  } else {
+    base = SHEET_DIMENSIONS_IN_POINTS[options.sheetSize] ?? SHEET_DIMENSIONS_IN_POINTS.a4;
+  }
   const sheet =
     options.orientation === 'landscape'
       ? { width: Math.max(base.width, base.height), height: Math.min(base.width, base.height) }
@@ -323,9 +404,33 @@ export async function reflowPdf(
       const outputPage = output.addPage([sheet.width, sheet.height]);
       const innerWidth = Math.max(1, sheet.width - margin * 2);
       const innerHeight = Math.max(1, sheet.height - margin * 2);
-      const fit = Math.min(innerWidth / rendered.width, innerHeight / rendered.height);
-      const drawWidth = rendered.width * fit;
-      const drawHeight = rendered.height * fit;
+
+      let drawWidth: number;
+      let drawHeight: number;
+      if (options.fit === 'stretch') {
+        drawWidth = innerWidth;
+        drawHeight = innerHeight;
+      } else if (options.fit === 'fill') {
+        const fill = Math.max(innerWidth / rendered.width, innerHeight / rendered.height);
+        drawWidth = rendered.width * fill;
+        drawHeight = rendered.height * fill;
+      } else {
+        const fit = Math.min(innerWidth / rendered.width, innerHeight / rendered.height);
+        drawWidth = rendered.width * fit;
+        drawHeight = rendered.height * fit;
+      }
+
+      // Fill background if not white
+      if (options.backgroundColor && options.backgroundColor !== '#ffffff') {
+        outputPage.drawRectangle({
+          x: 0,
+          y: 0,
+          width: sheet.width,
+          height: sheet.height,
+          color: hexToPdfColor(options.backgroundColor),
+        });
+      }
+
       outputPage.drawImage(image, {
         x: margin + (innerWidth - drawWidth) / 2,
         y: margin + (innerHeight - drawHeight) / 2,

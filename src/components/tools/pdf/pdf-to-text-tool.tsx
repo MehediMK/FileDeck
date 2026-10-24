@@ -7,7 +7,7 @@ import { extractPdfText } from '@/lib/pdf-render';
 import { JobTool } from '@/components/tools/job-tool';
 import { parsePageSelection } from '@/tools/pdf/page-ranges';
 import { RangeField } from './pdf-fields';
-import { PdfPagePreview } from './pdf-page-preview';
+import { PdfPreviewPanel } from './pdf-preview-panel';
 
 type TextOptions = { pages: string };
 
@@ -50,7 +50,7 @@ export function PdfToTextTool() {
         ];
       }}
       renderOptions={({ files, options, updateOptions, pageCount }) => (
-        <div className="grid gap-5 lg:grid-cols-[1fr_12rem]">
+        <div className="grid gap-5 lg:grid-cols-[1fr_16rem]">
           <RangeField
             label={t('pagesLabel')}
             hint={t('pagesHint')}
@@ -58,7 +58,7 @@ export function PdfToTextTool() {
             onChange={(pages) => updateOptions({ pages })}
             pageCount={pageCount}
           />
-          {files[0] ? <PdfPagePreview file={files[0].file} /> : null}
+          {files[0] ? <PdfPreviewPanel file={files[0].file} pageCount={pageCount} /> : null}
         </div>
       )}
       dropTitle={t('dropTitle')}

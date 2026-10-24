@@ -6,7 +6,7 @@ import { renderPdfPages } from '@/lib/pdf-render';
 import { JobTool } from '@/components/tools/job-tool';
 import { parsePageSelection } from '@/tools/pdf/page-ranges';
 import { Field, RangeField, selectClass } from './pdf-fields';
-import { PdfPagePreview } from './pdf-page-preview';
+import { PdfPreviewPanel } from './pdf-preview-panel';
 
 const PDF_ACCEPT = '.pdf,application/pdf';
 
@@ -52,7 +52,7 @@ function PdfToImagesTool({ format }: PdfToImagesToolProps) {
         return rendered.map((page) => ({ name: page.name, blob: page.blob }));
       }}
       renderOptions={({ files, options, updateOptions, pageCount }) => (
-        <div className="grid gap-5 lg:grid-cols-[1fr_12rem]">
+        <div className="grid gap-5 lg:grid-cols-[1fr_16rem]">
           <div className="grid gap-4 sm:grid-cols-2">
             <Field id="images-dpi" label={t('dpiLabel')} hint={t('dpiHint')}>
               <select
@@ -97,7 +97,7 @@ function PdfToImagesTool({ format }: PdfToImagesToolProps) {
               />
             </div>
           </div>
-          {files[0] ? <PdfPagePreview file={files[0].file} /> : null}
+          {files[0] ? <PdfPreviewPanel file={files[0].file} pageCount={pageCount} /> : null}
         </div>
       )}
       dropTitle={t('dropTitle', { format: formatLabel })}

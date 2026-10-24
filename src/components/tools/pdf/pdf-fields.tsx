@@ -266,3 +266,34 @@ export function SchematicPage({ label, text, position, watermark }: SchematicPag
     </figure>
   );
 }
+
+type ColorFieldProps = {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  hint?: string;
+};
+
+export function ColorField({ id, label, value, onChange, hint }: ColorFieldProps) {
+  return (
+    <Field id={id} label={label} hint={hint}>
+      <div className="flex items-center gap-2">
+        <input
+          id={id}
+          type="color"
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          className="h-11 w-16 cursor-pointer rounded-control border border-border bg-background p-1"
+        />
+        <input
+          type="text"
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          className={`${inputClass} mt-0`}
+          placeholder="#ffffff"
+        />
+      </div>
+    </Field>
+  );
+}
