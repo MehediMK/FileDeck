@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
 import { drawPageThumbnail } from '@/lib/pdf-render';
 
 type PdfPreviewPanelProps = {
@@ -14,7 +13,7 @@ type PdfPreviewPanelProps = {
 };
 
 /**
- * Reusable page-preview panel: a scrollable sidebar of page thumbnails plus a
+ * Reusable page-preview panel: a scrollable grid of page thumbnails plus a
  * large canvas showing the selected page. Drop this into any PDF tool's
  * `renderOptions` to give users a live preview of the source PDF.
  */
@@ -26,13 +25,10 @@ export function PdfPreviewPanel({
   previewMaxWidth = 420,
   previewMaxHeight = 580,
 }: PdfPreviewPanelProps) {
-  const t = useTranslations('PdfTools.preview');
   const [selectedPage, setSelectedPage] = useState(1);
-  const [isPreviewing, setIsPreviewing] = useState(false);
   const previewAbortRef = useRef<AbortController | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const thumbnailRefs = useRef<Map<number, HTMLCanvasElement>>(new Map());
-  const [renderVersion, setRenderVersion] = useState(0);
 
   useEffect(() => {
     return () => {
@@ -65,7 +61,6 @@ export function PdfPreviewPanel({
     const controller = new AbortController();
     previewAbortRef.current?.abort();
     previewAbortRef.current = controller;
-    setIsPreviewing(true);
     const canvas = canvasRef.current;
     if (canvas) {
       void drawPageThumbnail(
@@ -75,22 +70,11 @@ export function PdfPreviewPanel({
         previewMaxWidth,
         previewMaxHeight,
         controller.signal,
-      )
-        .catch(() => {
-          // Preview failed, but that's not critical
-        })
-        .finally(() => {
-          if (previewAbortRef.current === controller) {
-            setIsPreviewing(false);
-            previewAbortRef.current = null;
-          }
-        });
-    } else {
-      setIsPreviewing(false);
-      previewAbortRef.current = null;
+      ).catch(() => {
+        // Preview failed, but that's not critical
+      });
     }
   }, [
-    renderVersion,
     pageCount,
     selectedPage,
     file,
@@ -108,7 +92,6 @@ export function PdfPreviewPanel({
           className="max-h-[50vh] w-full max-w-md rounded-card border border-border bg-white"
           style={{ aspectRatio: '1 / 1.414' }}
         />
-        {isPreviewing && <p className="mt-2 text-xs text-muted-foreground">{t('loading')}</p>}
       </div>
       <div className="max-h-72 overflow-y-auto">
         <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">

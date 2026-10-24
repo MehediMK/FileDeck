@@ -9,8 +9,6 @@ import {
   rasterizePdf,
   reflowPdf,
   type SheetSize,
-  type FitMode,
-  drawPdfPreview,
   drawPageThumbnail,
 } from '@/lib/pdf-render';
 import { JobTool } from '@/components/tools/job-tool';
@@ -206,7 +204,7 @@ export function PageSizePdfTool() {
         // Trigger rendering after DOM mounts
         setRenderVersion((v) => v + 1);
       }}
-      onOptionsChange={(files, options, updateOptions) => {
+      onOptionsChange={(files, _options, _updateOptions) => {
         const file = files[0]?.file;
         if (file && fileRef.current === file) {
           setRenderVersion((v) => v + 1);
@@ -239,7 +237,7 @@ export function PageSizePdfTool() {
           { name: `${safeBaseName(first.file.name)}-${options.sheetSize}.pdf`, blob: result.blob },
         ];
       }}
-      renderOptions={({ options, updateOptions, files }) => (
+      renderOptions={({ options, updateOptions }) => (
         <div className="grid gap-5 lg:grid-cols-[16rem_1fr_18rem]">
           <aside className="flex flex-col">
             <h3 className="text-sm font-semibold text-foreground">{t('pagesLabel')}</h3>
