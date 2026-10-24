@@ -149,11 +149,20 @@ export async function nUp(
 
 export type FormFieldType = 'text' | 'checkbox' | 'dropdown' | 'radio' | 'unknown';
 
+export type FormFieldRect = {
+  page: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
+
 export type FormFieldInfo = {
   name: string;
   type: FormFieldType;
   value: string;
   options: string[];
+  rects: FormFieldRect[];
 };
 
 export async function readFormFields(bytes: Uint8Array): Promise<FormFieldInfo[]> {
@@ -164,6 +173,9 @@ export async function readFormFields(bytes: Uint8Array): Promise<FormFieldInfo[]
     throw new ToolError('invalidPdf');
   }
   const form = doc.getForm();
+  const pageByRef = new Map(
+    doc.getPages().map((page, index) => [page.ref.toString(), index + 1] as const),
+  );
   const fields: FormFieldInfo[] = [];
   for (const field of form.getFields()) {
     const name = field.getName();
@@ -185,7 +197,22 @@ export async function readFormFields(bytes: Uint8Array): Promise<FormFieldInfo[]
       value = field.getSelected() ?? '';
       options = field.getOptions();
     }
-    fields.push({ name, type, value, options });
+
+    const rects: FormFieldRect[] = [];
+    try {
+      for (const widget of field.acroField.getWidgets()) {
+        const pageRef = widget.P();
+        const page = pageRef ? pageByRef.get(pageRef.toString()) : undefined;
+        if (!page) continue;
+        const box = widget.getRectangle();
+        if (box.width <= 0 || box.height <= 0) continue;
+        rects.push({ page, ...box });
+      }
+    } catch {
+      // A malformed widget should not prevent the remaining fields from loading.
+    }
+
+    fields.push({ name, type, value, options, rects });
   }
   return fields;
 }

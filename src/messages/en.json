@@ -788,7 +788,10 @@
       "pagePreview": "First page preview",
       "loading": "Loading preview…",
       "unavailable": "Preview unavailable. The file can still be processed.",
-      "firstPage": "First page (preview)"
+      "firstPage": "First page (preview)",
+      "previousPage": "Previous page",
+      "nextPage": "Next page",
+      "pageOf": "Page {page} of {total}"
     },
     "merge": {
       "dropTitle": "Drop PDFs to merge",
@@ -1059,7 +1062,20 @@
       "run": "Remove and cover",
       "doneNote": "{count} text runs were removed and covered with black boxes.",
       "doneNoteZero": "Ready. No removable text remains on the analysed pages.",
-      "verifyWarning": "Flattened scans or images are not covered. Always open the output and check every page before sharing."
+      "verifyWarning": "Flattened scans or images are not covered. Always open the output and check every page before sharing.",
+      "previewTitle": "Page preview",
+      "drawBox": "Draw box",
+      "selectMode": "Select",
+      "clearBoxes": "Clear drawn boxes",
+      "removeBox": "Remove selected box",
+      "drawHint": "In Draw box mode, drag over the page to cover signatures, photos or scans that are not in the text layer.",
+      "boxesTitle": "{count, plural, one {# drawn area} other {# drawn areas}}",
+      "hitToggle": "Include “{text}”",
+      "viewPage": "View page {page}",
+      "selectNone": "Select none",
+      "resizeBox": "Resize box",
+      "doneNoteBoxes": "{count} drawn areas were covered with black as well.",
+      "note": "A drawn box covers everything underneath it in the exported file, but it does not remove hidden text from the PDF unless that text also matches a search term."
     },
     "compare": {
       "dropTitle": "Drop two PDFs to compare",
@@ -1174,7 +1190,12 @@
       "flattenLabel": "Flatten after filling",
       "flattenHint": "Bakes the values in; fewer viewers can change them afterwards. Not every form allows this.",
       "run": "Fill fields",
-      "doneNote": "Fields were filled ({count} total). Open the file to confirm every value looks right."
+      "doneNote": "Fields were filled ({count} total). Open the file to confirm every value looks right.",
+      "previewTitle": "Page preview",
+      "fieldsPreviewHint": "Click a highlighted field to jump to its control.",
+      "fieldOnPage": "Field: {name}",
+      "noFieldsOnPage": "No form fields on this page.",
+      "fieldAction": "Edit this field"
     },
     "scanToPdf": {
       "dropTitle": "Drop the page photos to scan",

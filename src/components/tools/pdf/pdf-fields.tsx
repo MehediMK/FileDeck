@@ -33,9 +33,10 @@ type ToggleProps = {
   onChange: (checked: boolean) => void;
   label: string;
   hint?: string;
+  onFocus?: () => void;
 };
 
-export function Toggle({ checked, onChange, label, hint }: ToggleProps) {
+export function Toggle({ checked, onChange, label, hint, onFocus }: ToggleProps) {
   const id = useId();
   return (
     <div className="flex items-start gap-3">
@@ -44,6 +45,7 @@ export function Toggle({ checked, onChange, label, hint }: ToggleProps) {
         type="checkbox"
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
+        onFocus={onFocus}
         className="mt-0.5 size-4 shrink-0 accent-primary"
       />
       <label htmlFor={id} className="text-sm text-foreground">
