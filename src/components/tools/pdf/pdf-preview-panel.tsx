@@ -49,7 +49,14 @@ export function PdfPreviewPanel({
       const canvas = thumbnailRefs.current.get(i);
       if (!canvas) continue;
       const controller = new AbortController();
-      void drawPageThumbnail(file, i, canvas, thumbnailWidth, thumbnailHeight, controller.signal).catch(() => {
+      void drawPageThumbnail(
+        file,
+        i,
+        canvas,
+        thumbnailWidth,
+        thumbnailHeight,
+        controller.signal,
+      ).catch(() => {
         // Thumbnail failed, not critical
       });
     }
@@ -61,7 +68,14 @@ export function PdfPreviewPanel({
     setIsPreviewing(true);
     const canvas = canvasRef.current;
     if (canvas) {
-      void drawPageThumbnail(file, selectedPage, canvas, previewMaxWidth, previewMaxHeight, controller.signal)
+      void drawPageThumbnail(
+        file,
+        selectedPage,
+        canvas,
+        previewMaxWidth,
+        previewMaxHeight,
+        controller.signal,
+      )
         .catch(() => {
           // Preview failed, but that's not critical
         })
@@ -75,7 +89,16 @@ export function PdfPreviewPanel({
       setIsPreviewing(false);
       previewAbortRef.current = null;
     }
-  }, [renderVersion, pageCount, selectedPage, file, thumbnailWidth, thumbnailHeight, previewMaxWidth, previewMaxHeight]);
+  }, [
+    renderVersion,
+    pageCount,
+    selectedPage,
+    file,
+    thumbnailWidth,
+    thumbnailHeight,
+    previewMaxWidth,
+    previewMaxHeight,
+  ]);
 
   return (
     <div className="flex flex-col gap-3">
@@ -85,9 +108,7 @@ export function PdfPreviewPanel({
           className="max-h-[50vh] w-full max-w-md rounded-card border border-border bg-white"
           style={{ aspectRatio: '1 / 1.414' }}
         />
-        {isPreviewing && (
-          <p className="mt-2 text-xs text-muted-foreground">{t('loading')}</p>
-        )}
+        {isPreviewing && <p className="mt-2 text-xs text-muted-foreground">{t('loading')}</p>}
       </div>
       <div className="max-h-72 overflow-y-auto">
         <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">

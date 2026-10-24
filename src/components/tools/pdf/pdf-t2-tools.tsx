@@ -4,7 +4,15 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { safeBaseName } from '@/lib/download';
 import { inspectPdfFile, runPdfJob } from '@/lib/pdf-job';
-import { extractPdfText, rasterizePdf, reflowPdf, type SheetSize, type FitMode, drawPdfPreview, drawPageThumbnail } from '@/lib/pdf-render';
+import {
+  extractPdfText,
+  rasterizePdf,
+  reflowPdf,
+  type SheetSize,
+  type FitMode,
+  drawPdfPreview,
+  drawPageThumbnail,
+} from '@/lib/pdf-render';
 import { JobTool } from '@/components/tools/job-tool';
 import { parsePageSelection } from '@/tools/pdf/page-ranges';
 import { diffLines, formatDiffReport } from '@/tools/pdf/text-diff';
@@ -117,9 +125,9 @@ type PageSizeOptions = {
 export function PageSizePdfTool() {
   const t = useTranslations('PdfTools.pageSize');
   const common = useTranslations('PdfTools');
-  const [pageCount,setPageCount] = useState(0);
-  const [selectedPage,setSelectedPage] = useState(1);
-  const [isPreviewing,setIsPreviewing] = useState(false);
+  const [pageCount, setPageCount] = useState(0);
+  const [selectedPage, setSelectedPage] = useState(1);
+  const [isPreviewing, setIsPreviewing] = useState(false);
   const previewAbortRef = useRef<AbortController | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileRef = useRef<File | null>(null);
@@ -154,14 +162,16 @@ export function PageSizePdfTool() {
     setIsPreviewing(true);
     const canvas = canvasRef.current;
     if (canvas) {
-      void drawPageThumbnail(file, selectedPage, canvas, 480, 680, controller.signal).catch(() => {
-        // Preview failed, but that's not critical
-      }).finally(() => {
-        if (previewAbortRef.current === controller) {
-          setIsPreviewing(false);
-          previewAbortRef.current = null;
-        }
-      });
+      void drawPageThumbnail(file, selectedPage, canvas, 480, 680, controller.signal)
+        .catch(() => {
+          // Preview failed, but that's not critical
+        })
+        .finally(() => {
+          if (previewAbortRef.current === controller) {
+            setIsPreviewing(false);
+            previewAbortRef.current = null;
+          }
+        });
     } else {
       setIsPreviewing(false);
       previewAbortRef.current = null;
@@ -263,7 +273,9 @@ export function PageSizePdfTool() {
             <canvas
               ref={canvasRef}
               className="max-h-[calc(100vh-8rem)] w-full max-w-4xl rounded-card border border-border bg-white"
-              style={{ aspectRatio: options.orientation === 'landscape' ? '1.414 / 1' : '1 / 1.414' }}
+              style={{
+                aspectRatio: options.orientation === 'landscape' ? '1.414 / 1' : '1 / 1.414',
+              }}
             />
             {isPreviewing && (
               <p className="mt-2 text-xs text-muted-foreground">{t('previewing')}</p>
@@ -276,7 +288,9 @@ export function PageSizePdfTool() {
                 <select
                   id="page-size-sheet"
                   value={options.sheetSize}
-                  onChange={(event) => updateOptions({ sheetSize: event.target.value as SheetSize })}
+                  onChange={(event) =>
+                    updateOptions({ sheetSize: event.target.value as SheetSize })
+                  }
                   className={selectClass}
                 >
                   <option value="a3">{t('sheet.a3')}</option>
@@ -293,7 +307,9 @@ export function PageSizePdfTool() {
                     <select
                       id="page-size-custom-unit"
                       value={options.customUnit}
-                      onChange={(event) => updateOptions({ customUnit: event.target.value as 'mm' | 'in' })}
+                      onChange={(event) =>
+                        updateOptions({ customUnit: event.target.value as 'mm' | 'in' })
+                      }
                       className={selectClass}
                     >
                       <option value="mm">mm</option>
@@ -306,7 +322,9 @@ export function PageSizePdfTool() {
                       type="number"
                       min={1}
                       value={options.customWidth}
-                      onChange={(event) => updateOptions({ customWidth: Number(event.target.value) })}
+                      onChange={(event) =>
+                        updateOptions({ customWidth: Number(event.target.value) })
+                      }
                       className={`${inputClass} mt-2`}
                     />
                   </Field>
@@ -316,7 +334,9 @@ export function PageSizePdfTool() {
                       type="number"
                       min={1}
                       value={options.customHeight}
-                      onChange={(event) => updateOptions({ customHeight: Number(event.target.value) })}
+                      onChange={(event) =>
+                        updateOptions({ customHeight: Number(event.target.value) })
+                      }
                       className={`${inputClass} mt-2`}
                     />
                   </Field>
@@ -339,7 +359,9 @@ export function PageSizePdfTool() {
                 <select
                   id="page-size-fit"
                   value={options.fit}
-                  onChange={(event) => updateOptions({ fit: event.target.value as 'fit' | 'fill' | 'stretch' })}
+                  onChange={(event) =>
+                    updateOptions({ fit: event.target.value as 'fit' | 'fill' | 'stretch' })
+                  }
                   className={selectClass}
                 >
                   <option value="fit">{t('fit.fit')}</option>
@@ -500,7 +522,9 @@ export function NUpPdfTool() {
               <select
                 id="nup-per"
                 value={options.per}
-                onChange={(event) => updateOptions({ per: Number(event.target.value) as 2 | 4 | 6 })}
+                onChange={(event) =>
+                  updateOptions({ per: Number(event.target.value) as 2 | 4 | 6 })
+                }
                 className={selectClass}
               >
                 <option value="2">{t('per.two')}</option>

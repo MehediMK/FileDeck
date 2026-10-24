@@ -49,7 +49,11 @@ type JobToolProps<O> = {
   validate?: (files: JobFile[], options: O) => string | null;
   renderOptions: (context: JobOptionsContext<O>) => ReactNode;
   onFile?: (file: File, info: JobFileInfo) => void;
-  onOptionsChange?: (files: JobFile[], options: O, updateOptions: (patch: Partial<O>) => void) => void;
+  onOptionsChange?: (
+    files: JobFile[],
+    options: O,
+    updateOptions: (patch: Partial<O>) => void,
+  ) => void;
   dropTitle: string;
   dropHint: string;
   optionsTitle: string;

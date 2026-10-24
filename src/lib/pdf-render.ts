@@ -333,13 +333,7 @@ export async function rasterizePdf(
 }
 
 /** Sheet sizes in PDF points. */
-export type SheetSize =
-  | 'a3'
-  | 'a4'
-  | 'a5'
-  | 'letter'
-  | 'legal'
-  | 'custom';
+export type SheetSize = 'a3' | 'a4' | 'a5' | 'letter' | 'legal' | 'custom';
 
 const SHEET_DIMENSIONS_IN_POINTS: Record<SheetSize, { width: number; height: number }> = {
   a3: { width: 841.89, height: 1190.55 },
