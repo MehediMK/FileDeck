@@ -1,9 +1,10 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { safeBaseName } from '@/lib/download';
 import { inspectPdfFile, runPdfJob } from '@/lib/pdf-job';
-import { extractPdfText, rasterizePdf, reflowPdf, type SheetSize } from '@/lib/pdf-render';
+import { extractPdfText, rasterizePdf, reflowPdf, type SheetSize, drawPdfPreview } from '@/lib/pdf-render';
 import { JobTool } from '@/components/tools/job-tool';
 import { parsePageSelection } from '@/tools/pdf/page-ranges';
 import { diffLines, formatDiffReport } from '@/tools/pdf/text-diff';
@@ -107,6 +108,36 @@ type PageSizeOptions = {
 export function PageSizePdfTool() {
   const t = useTranslations('PdfTools.pageSize');
   const common = useTranslations('PdfTools');
+  const [previewCanvas, setPreviewCanvas] = useState<HTMLCanvasElement | null>(null);
+  const [isPreviewing, setIsPreviewing] = useState(false);
+  const previewAbortRef = useRef<AbortController | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const fileRef = useRef<File | null>(null);
+
+  useEffect(() => {
+    return () => {
+      previewAbortRef.current?.abort();
+    };
+  }, []);
+
+  async function updatePreview(file: File, options: PageSizeOptions) {
+    previewAbortRef.current?.abort();
+    const controller = new AbortController();
+    previewAbortRef.current = controller;
+    setIsPreviewing(true);
+    try {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      await drawPdfPreview(file, canvas, 280, 380, controller.signal);
+    } catch {
+      // Preview failed, but that's not critical
+    } finally {
+      if (previewAbortRef.current === controller) {
+        setIsPreviewing(false);
+        previewAbortRef.current = null;
+      }
+    }
+  }
 
   return (
     <JobTool<PageSizeOptions>
@@ -123,6 +154,24 @@ export function PageSizePdfTool() {
       validate={(_files, options) =>
         options.margin >= 0 && options.margin <= 120 ? null : common('validation.invalidSettings')
       }
+      onFile={(file) => {
+        fileRef.current = file;
+        if (file) {
+          updatePreview(file, {
+            sheetSize: 'a4',
+            orientation: 'portrait',
+            margin: 24,
+            dpi: 150,
+            quality: 0.75,
+          });
+        }
+      }}
+      onOptionsChange={(files, options, updateOptions) => {
+        const file = files[0]?.file;
+        if (file && fileRef.current === file) {
+          updatePreview(file, options);
+        }
+      }}
       execute={async (files, options, context) => {
         const first = files[0];
         if (!first) return [];
@@ -145,44 +194,56 @@ export function PageSizePdfTool() {
           { name: `${safeBaseName(first.file.name)}-${options.sheetSize}.pdf`, blob: result.blob },
         ];
       }}
-      renderOptions={({ options, updateOptions }) => (
-        <div className="grid gap-5 sm:grid-cols-3">
-          <Field id="page-size-sheet" label={t('sheetLabel')} hint={t('sheetHint')}>
-            <select
-              id="page-size-sheet"
-              value={options.sheetSize}
-              onChange={(event) => updateOptions({ sheetSize: event.target.value as SheetSize })}
-              className={selectClass}
-            >
-              <option value="a4">{t('sheet.a4')}</option>
-              <option value="letter">{t('sheet.letter')}</option>
-              <option value="legal">{t('sheet.legal')}</option>
-            </select>
-          </Field>
-          <Field id="page-size-orientation" label={t('orientationLabel')}>
-            <select
-              id="page-size-orientation"
-              value={options.orientation}
-              onChange={(event) =>
-                updateOptions({ orientation: event.target.value as 'portrait' | 'landscape' })
-              }
-              className={selectClass}
-            >
-              <option value="portrait">{t('orientation.portrait')}</option>
-              <option value="landscape">{t('orientation.landscape')}</option>
-            </select>
-          </Field>
-          <Field id="page-size-margin" label={t('marginLabel')} hint={t('marginHint')}>
-            <input
-              id="page-size-margin"
-              type="number"
-              min={0}
-              max={120}
-              value={options.margin}
-              onChange={(event) => updateOptions({ margin: Number(event.target.value) })}
-              className={`${inputClass} mt-2`}
+      renderOptions={({ options, updateOptions, files }) => (
+        <div className="grid gap-5 lg:grid-cols-[1fr_16rem]">
+          <div className="grid gap-5 sm:grid-cols-3">
+            <Field id="page-size-sheet" label={t('sheetLabel')} hint={t('sheetHint')}>
+              <select
+                id="page-size-sheet"
+                value={options.sheetSize}
+                onChange={(event) => updateOptions({ sheetSize: event.target.value as SheetSize })}
+                className={selectClass}
+              >
+                <option value="a4">{t('sheet.a4')}</option>
+                <option value="letter">{t('sheet.letter')}</option>
+                <option value="legal">{t('sheet.legal')}</option>
+              </select>
+            </Field>
+            <Field id="page-size-orientation" label={t('orientationLabel')}>
+              <select
+                id="page-size-orientation"
+                value={options.orientation}
+                onChange={(event) =>
+                  updateOptions({ orientation: event.target.value as 'portrait' | 'landscape' })
+                }
+                className={selectClass}
+              >
+                <option value="portrait">{t('orientation.portrait')}</option>
+                <option value="landscape">{t('orientation.landscape')}</option>
+              </select>
+            </Field>
+            <Field id="page-size-margin" label={t('marginLabel')} hint={t('marginHint')}>
+              <input
+                id="page-size-margin"
+                type="number"
+                min={0}
+                max={120}
+                value={options.margin}
+                onChange={(event) => updateOptions({ margin: Number(event.target.value) })}
+                className={`${inputClass} mt-2`}
+              />
+            </Field>
+          </div>
+          <div className="flex flex-col items-center">
+            <canvas
+              ref={canvasRef}
+              className="max-h-96 w-full max-w-md rounded-card border border-border bg-white"
+              style={{ aspectRatio: '1 / 1.414' }}
             />
-          </Field>
+            {isPreviewing && (
+              <p className="mt-2 text-xs text-muted-foreground">{t('previewing')}</p>
+            )}
+          </div>
         </div>
       )}
       dropTitle={t('dropTitle')}

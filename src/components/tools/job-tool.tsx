@@ -48,6 +48,8 @@ type JobToolProps<O> = {
   execute: (files: JobFile[], options: O, context: JobRunContext) => Promise<RawJobOutput[]>;
   validate?: (files: JobFile[], options: O) => string | null;
   renderOptions: (context: JobOptionsContext<O>) => ReactNode;
+  onFile?: (file: File) => void;
+  onOptionsChange?: (files: JobFile[], options: O, updateOptions: (patch: Partial<O>) => void) => void;
   dropTitle: string;
   dropHint: string;
   optionsTitle: string;
@@ -72,6 +74,8 @@ export function JobTool<O>({
   execute,
   validate,
   renderOptions,
+  onFile,
+  onOptionsChange,
   dropTitle,
   dropHint,
   optionsTitle,
@@ -135,6 +139,10 @@ export function JobTool<O>({
   function applyFiles(nextFiles: JobFile[]) {
     setFiles(nextFiles);
     setOptionsState((current) => (syncOptions ? syncOptions(nextFiles, current) : current));
+    // Call onFile callback for the first file if available
+    if (onFile && nextFiles.length > 0) {
+      onFile(nextFiles[0]!.file);
+    }
   }
 
   function pickFiles() {
@@ -209,7 +217,13 @@ export function JobTool<O>({
   }
 
   function updateOptions(patch: Partial<O>) {
-    setOptionsState((current) => ({ ...current, ...patch }));
+    setOptionsState((current) => {
+      const next = { ...current, ...patch };
+      if (onOptionsChange) {
+        onOptionsChange(files, next, updateOptions);
+      }
+      return next;
+    });
     setOptionError(null);
   }
 
